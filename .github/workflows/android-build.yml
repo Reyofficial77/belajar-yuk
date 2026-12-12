@@ -1,0 +1,99 @@
+name: Android CI & Build APK
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  ci-check:
+    name: TypeCheck & Security Audit
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: mobile/package-lock.json
+
+      - name: Install Mobile Dependencies
+        working-directory: mobile
+        run: npm ci
+
+      - name: TypeScript Check
+        working-directory: mobile
+        run: npx tsc --noEmit
+
+      - name: Audit Keamanan (Pastikan Tidak Ada Kredensial DB di Mobile)
+        run: |
+          if grep -rnE "DATABASE_URL|postgresql://|postgres://" mobile/src mobile/app.json 2>/dev/null; then
+            echo "ERROR: Kredensial database ditemukan di folder mobile/!"
+            exit 1
+          fi
+          echo "Audit keamanan lolos: tidak ada kredensial database di mobile/."
+
+      - name: Verifikasi Sumber Kurasi (_audit) Tidak Bocor ke Data Publik
+        run: |
+          if [ -d "mobile/src/assets/data" ] && grep -rn '"_audit"' mobile/src/assets/data 2>/dev/null; then
+            echo "ERROR: Field _audit ditemukan di data publik mobile/!"
+            exit 1
+          fi
+          echo "Audit data publik lolos: tidak ada metadata _audit."
+
+  build-android-apk:
+    name: Build Android APK
+    needs: ci-check
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: mobile/package-lock.json
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Gradle Cache
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Install Mobile Dependencies
+        working-directory: mobile
+        run: npm ci
+
+      - name: Expo Prebuild (Android)
+        working-directory: mobile
+        env:
+          EXPO_PUBLIC_API_URL: ${{ vars.EXPO_PUBLIC_API_URL }}
+        run: npx expo prebuild --platform android --non-interactive
+
+      - name: Build Release APK
+        working-directory: mobile/android
+        env:
+          EXPO_PUBLIC_API_URL: ${{ vars.EXPO_PUBLIC_API_URL }}
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease
+
+      - name: Upload APK ke GitHub Actions Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: belajar-yuk-android-apk
+          path: mobile/android/app/build/outputs/apk/release/*.apk
+          retention-days: 30

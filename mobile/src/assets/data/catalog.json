@@ -1,0 +1,971 @@
+{
+  "version": "1.0.0",
+  "updated_at": "2026-12-12T00:00:00Z",
+  "subjects": [
+    {
+      "id": "sub-bahasa-inggris",
+      "pillar": "bahasa",
+      "title": "Bahasa Inggris",
+      "subtitle": "Tata bahasa, kosakata harian & pelafalan",
+      "education_levels": [
+        "SD",
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "total_topics": 2
+    },
+    {
+      "id": "sub-bahasa-indonesia",
+      "pillar": "bahasa",
+      "title": "Bahasa Indonesia",
+      "subtitle": "EYD V, kalimat efektif & teks eksposisi",
+      "education_levels": [
+        "SD",
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "total_topics": 1
+    },
+    {
+      "id": "sub-mapel-koding-ka",
+      "pillar": "mapel",
+      "title": "Koding & Kecerdasan Artifisial",
+      "subtitle": "Kurikulum Merdeka 2025–2026 • Berpikir komputasional & KA",
+      "education_levels": [
+        "SD",
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "total_topics": 2
+    },
+    {
+      "id": "sub-mapel-matematika",
+      "pillar": "mapel",
+      "title": "Matematika",
+      "subtitle": "Aljabar, teorema Pythagoras & statistika",
+      "education_levels": [
+        "SD",
+        "SMP",
+        "SMA/SMK"
+      ],
+      "total_topics": 1
+    },
+    {
+      "id": "sub-mapel-ipa",
+      "pillar": "mapel",
+      "title": "IPA & Biologi",
+      "subtitle": "Fotosintesis, ekosistem & sel makhluk hidup",
+      "education_levels": [
+        "SD",
+        "SMP",
+        "SMA/SMK"
+      ],
+      "total_topics": 1
+    },
+    {
+      "id": "sub-sejarah-indonesia",
+      "pillar": "sejarah",
+      "title": "Sejarah Indonesia",
+      "subtitle": "Peristiwa Rengasdengklok hingga Proklamasi 1945",
+      "education_levels": [
+        "SD",
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "total_topics": 2
+    },
+    {
+      "id": "sub-sejarah-dunia",
+      "pillar": "sejarah",
+      "title": "Sejarah Dunia",
+      "subtitle": "Revolusi Industri & perubahan peradaban modern",
+      "education_levels": [
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "total_topics": 1
+    }
+  ],
+  "topics": [
+    {
+      "id": "top-eng-present-simple",
+      "subject_id": "sub-bahasa-inggris",
+      "title": "Simple Present Tense untuk Kebiasaan & Fakta",
+      "read_minutes": 4,
+      "education_levels": [
+        "SD",
+        "SMP",
+        "SMA/SMK"
+      ],
+      "summary": "Memahami pola kalimat Simple Present Tense untuk menyatakan rutinitas harian dan kebenaran umum dalam bahasa Inggris.",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Konsep Inti",
+          "body": "Simple Present Tense digunakan untuk menyatakan kebiasaan yang berulang, jadwal tetap, serta fakta ilmiah yang selalu benar. Pola dasarnya adalah Subjek + Kata Kerja bentuk pertama (V1)."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Aturan Akhiran -s / -es",
+          "body": "Apabila subjek berupa orang ketiga tunggal (he, she, it, atau satu nama benda/orang), kata kerja ditambahkan akhiran -s atau -es. Contohnya: 'She reads a book every night' dan 'Water boils at 100 degrees Celsius'."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Kalimat Negatif & Tanya",
+          "body": "Untuk kalimat negatif dan tanya, gunakan kata bantu 'do' (untuk I, you, we, they) atau 'does' (untuk he, she, it), lalu kembalikan kata kerja utama ke bentuk dasar tanpa -s. Contoh: 'Does he study history every morning?'"
+        },
+        {
+          "id": "sec-4",
+          "heading": "Rangkuman",
+          "body": "Ingat dua kunci utama: gunakan V1 untuk I/you/we/they, tambahkan -s/-es untuk he/she/it pada kalimat positif, dan gunakan do/does pada kalimat negatif serta pertanyaan."
+        }
+      ],
+      "vocabulary": [
+        {
+          "term": "Every morning",
+          "pronunciation": "/ˈev.ri ˈmɔːr.nɪŋ/",
+          "meaning": "Setiap pagi"
+        },
+        {
+          "term": "Study",
+          "pronunciation": "/ˈstʌd.i/",
+          "meaning": "Belajar"
+        },
+        {
+          "term": "Boil",
+          "pronunciation": "/bɔɪl/",
+          "meaning": "Mendidih"
+        },
+        {
+          "term": "Routine",
+          "pronunciation": "/ruːˈtiːn/",
+          "meaning": "Rutinitas / kebiasaan tetap"
+        }
+      ],
+      "audio_url": "",
+      "audio_duration": 95,
+      "audio_timestamps": [
+        [
+          "sec-1",
+          0,
+          24
+        ],
+        [
+          "sec-2",
+          24,
+          50
+        ],
+        [
+          "sec-3",
+          50,
+          74
+        ],
+        [
+          "sec-4",
+          74,
+          95
+        ]
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "top-eng-past-simple",
+      "subject_id": "sub-bahasa-inggris",
+      "title": "Simple Past Tense & Kata Kerja Beraturan",
+      "read_minutes": 4,
+      "education_levels": [
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Cara menceritakan kejadian yang sudah selesai di masa lampau dengan regular dan irregular verbs.",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Konsep Inti",
+          "body": "Simple Past Tense menyatakan tindakan atau peristiwa yang dimulai dan berakhir pada waktu tertentu di masa lampau, seperti yesterday, last week, atau in 1945."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Regular vs Irregular Verbs",
+          "body": "Kata kerja beraturan (regular verbs) membentuk V2 dengan akhiran -ed, misalnya walk menjadi walked dan study menjadi studied. Kata kerja tidak beraturan (irregular verbs) berubah bentuk secara khusus, seperti go menjadi went dan write menjadi wrote."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Penggunaan Did",
+          "body": "Pada kalimat negatif dan tanya, seluruh subjek memakai kata bantu 'did' diikuti kata kerja bentuk dasar (V1). Contoh: 'They did not visit the museum yesterday'."
+        }
+      ],
+      "vocabulary": [
+        {
+          "term": "Yesterday",
+          "pronunciation": "/ˈjes.tə.deɪ/",
+          "meaning": "Kemarin"
+        },
+        {
+          "term": "Wrote",
+          "pronunciation": "/roʊt/",
+          "meaning": "Menulis (bentuk lampau dari write)"
+        },
+        {
+          "term": "Visited",
+          "pronunciation": "/ˈvɪz.ɪ.tɪd/",
+          "meaning": "Mengunjungi (bentuk lampau)"
+        }
+      ],
+      "audio_url": "",
+      "audio_duration": 80,
+      "audio_timestamps": [
+        [
+          "sec-1",
+          0,
+          26
+        ],
+        [
+          "sec-2",
+          26,
+          56
+        ],
+        [
+          "sec-3",
+          56,
+          80
+        ]
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "top-ind-kalimat-efektif",
+      "subject_id": "sub-bahasa-indonesia",
+      "title": "Ciri Kalimat Efektif & EYD Edisi V",
+      "read_minutes": 4,
+      "education_levels": [
+        "SD",
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Menyusun kalimat bahasa Indonesia yang lugas, hemat kata, dan sesuai kaidah Ejaan yang Disempurnakan Edisi V.",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Konsep Inti",
+          "body": "Kalimat efektif adalah kalimat yang mampu menyampaikan gagasan penulis secara tepat, jelas, dan mudah dipahami pembaca tanpa menimbulkan makna ganda."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Syarat Utama Kalimat Efektif",
+          "body": "Kalimat efektif memenuhi kesepadanan struktur (memiliki subjek dan predikat yang jelas), kehematan kata (menghindari pengulangan makna seperti 'para siswa-siswa'), keparalelan bentuk kata, dan ketepatan ejaan."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Contoh Perbaikan",
+          "body": "Kalimat 'Bagi semua peserta diharapkan hadir tepat waktu' tidak efektif karena subjek didahului kata depan 'bagi'. Perbaikan yang efektif adalah 'Semua peserta diharapkan hadir tepat waktu'."
+        }
+      ],
+      "vocabulary": [
+        {
+          "term": "Kesepadanan",
+          "pronunciation": "/ke-se-pa-dan-an/",
+          "meaning": "Keseimbangan antara gagasan dan struktur bahasa"
+        },
+        {
+          "term": "Pleonasme",
+          "pronunciation": "/ple-o-nas-me/",
+          "meaning": "Pemakaian kata berlebih yang bermakna sama"
+        }
+      ],
+      "audio_url": "",
+      "audio_duration": 78,
+      "audio_timestamps": [
+        [
+          "sec-1",
+          0,
+          24
+        ],
+        [
+          "sec-2",
+          24,
+          54
+        ],
+        [
+          "sec-3",
+          54,
+          78
+        ]
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "top-kka-berpikir-komputasional",
+      "subject_id": "sub-mapel-koding-ka",
+      "title": "Berpikir Komputasional: 4 Pilar Pemecahan Masalah",
+      "read_minutes": 5,
+      "education_levels": [
+        "SD",
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Fondasi mata pelajaran Koding dan Kecerdasan Artifisial dalam Kurikulum Merdeka 2025–2026 untuk memecahkan masalah secara sistematis.",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Konsep Inti",
+          "body": "Berpikir komputasional (computational thinking) adalah cara merumuskan dan memecahkan masalah secara terstruktur sehingga solusinya dapat dijalankan oleh manusia maupun komputer."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Empat Pilar Utama",
+          "body": "Terdapat empat pilar utama: (1) Dekomposisi, yaitu memecah masalah besar menjadi bagian kecil; (2) Pengenalan Pola, yaitu mencari kesamaan antarbagian; (3) Abstraksi, yaitu menyaring detail penting dan mengabaikan yang tidak relevan; serta (4) Algoritma, yaitu menyusun langkah penyelesaian secara berurutan."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Contoh Penerapan Harian",
+          "body": "Saat menyiapkan jadwal belajar ujian, kita memecah materi per bab (dekomposisi), mengelompokkan topik sulit yang sering muncul (pengenalan pola), fokus pada tujuan belajar inti (abstraksi), lalu menulis urutan belajar harian (algoritma)."
+        }
+      ],
+      "audio_url": "",
+      "audio_duration": 96,
+      "audio_timestamps": [
+        [
+          "sec-1",
+          0,
+          26
+        ],
+        [
+          "sec-2",
+          26,
+          66
+        ],
+        [
+          "sec-3",
+          66,
+          96
+        ]
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "top-kka-dasar-ka",
+      "subject_id": "sub-mapel-koding-ka",
+      "title": "Pengenalan Kecerdasan Artifisial & Etika Data",
+      "read_minutes": 5,
+      "education_levels": [
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Bagaimana sistem kecerdasan artifisial belajar dari data, mengenal batasannya, dan prinsip penggunaan yang bertanggung jawab.",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Apa Itu Kecerdasan Artifisial?",
+          "body": "Kecerdasan Artifisial (KA) adalah bidang ilmu komputer yang merancang sistem agar mampu mengenali pola, memproses bahasa, atau mengambil keputusan berdasarkan data latih."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Peran Data Latih & Bias",
+          "body": "Kualitas keluaran sistem KA sangat bergantung pada kualitas data latihnya. Jika data tidak seimbang atau mengandung kesalahan, sistem dapat menghasilkan prediksi yang bias atau keliru."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Etika Penggunaan KA bagi Pelajar",
+          "body": "Penggunaan KA secara etis mencakup menjaga privasi data pribadi, selalu memverifikasi kebenaran fakta sebelum mengutip hasil KA, serta tidak menggunakan KA untuk plagiarisme."
+        }
+      ],
+      "audio_url": "",
+      "audio_duration": 88,
+      "audio_timestamps": [
+        [
+          "sec-1",
+          0,
+          28
+        ],
+        [
+          "sec-2",
+          28,
+          58
+        ],
+        [
+          "sec-3",
+          58,
+          88
+        ]
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "top-mtk-pythagoras",
+      "subject_id": "sub-mapel-matematika",
+      "title": "Teorema Pythagoras pada Segitiga Siku-Siku",
+      "read_minutes": 4,
+      "education_levels": [
+        "SMP",
+        "SMA/SMK"
+      ],
+      "summary": "Hubungan panjang sisi siku-siku dan sisi miring (hipotenusa) beserta penerapannya dalam pengukuran jarak.",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Bunyi Teorema",
+          "body": "Pada setiap segitiga siku-siku, kuadrat panjang sisi miring (hipotenusa) sama dengan jumlah kuadrat panjang kedua sisi penyikunya: a² + b² = c²."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Tripel Pythagoras",
+          "body": "Tiga bilangan bulat positif yang memenuhi persamaan a² + b² = c² disebut Tripel Pythagoras. Contoh paling umum adalah (3, 4, 5), (5, 12, 13), dan (8, 15, 17)."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Contoh Perhitungan",
+          "body": "Jika sebuah tangga bersandar pada dinding dengan jarak kaki tangga ke dinding 6 meter dan tinggi ujung tangga 8 meter, maka panjang tangga adalah akar dari (6² + 8²) = akar(36 + 64) = akar(100) = 10 meter."
+        }
+      ],
+      "audio_url": "",
+      "audio_duration": 84,
+      "audio_timestamps": [
+        [
+          "sec-1",
+          0,
+          26
+        ],
+        [
+          "sec-2",
+          26,
+          54
+        ],
+        [
+          "sec-3",
+          54,
+          84
+        ]
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "top-ipa-fotosintesis",
+      "subject_id": "sub-mapel-ipa",
+      "title": "Proses Fotosintesis pada Tumbuhan Hijau",
+      "read_minutes": 4,
+      "education_levels": [
+        "SD",
+        "SMP",
+        "SMA/SMK"
+      ],
+      "summary": "Bagaimana klorofil menangkap energi cahaya matahari untuk mengubah air dan karbon dioksida menjadi glukosa dan oksigen.",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Konsep Inti",
+          "body": "Fotosintesis adalah proses biokimia pada tumbuhan hijau, alga, dan sebagian bakteri untuk membentuk zat makanan (glukosa) dengan bantuan energi cahaya matahari."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Bahan & Hasil Fotosintesis",
+          "body": "Tumbuhan menyerap air (H2O) melalui akar dan karbon dioksida (CO2) melalui stomata daun. Di dalam kloroplas yang mengandung klorofil, energi cahaya mengubah keduanya menjadi glukosa (C6H12O6) dan gas oksigen (O2)."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Peran bagi Ekosistem",
+          "body": "Fotosintesis merupakan sumber utama oksigen di atmosfer Bumi sekaligus dasar rantai makanan karena tumbuhan berperan sebagai produsen."
+        }
+      ],
+      "audio_url": "",
+      "audio_duration": 82,
+      "audio_timestamps": [
+        [
+          "sec-1",
+          0,
+          26
+        ],
+        [
+          "sec-2",
+          26,
+          56
+        ],
+        [
+          "sec-3",
+          56,
+          82
+        ]
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "top-sej-rengasdengklok",
+      "subject_id": "sub-sejarah-indonesia",
+      "title": "Peristiwa Rengasdengklok",
+      "read_minutes": 5,
+      "education_levels": [
+        "SD",
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Latar belakang, jalannya peristiwa pengamanan Soekarno dan Mohammad Hatta pada 16 Agustus 1945, serta kesepakatan menuju Proklamasi.",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Latar Belakang Peristiwa",
+          "body": "Peristiwa Rengasdengklok merupakan peristiwa pengamanan yang dilakukan oleh sejumlah tokoh golongan muda terhadap Soekarno dan Mohammad Hatta pada tanggal 16 Agustus 1945. Para pemuda, termasuk Chaerul Saleh, Sukarni, dan Wikana, membawa kedua tokoh tersebut ke Rengasdengklok, Karawang, Jawa Barat, untuk menjauhkan mereka dari pengaruh Jepang."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Tujuan & Kesepakatan",
+          "body": "Tindakan ini bertujuan untuk mendesak Soekarno dan Hatta agar segera memproklamasikan kemerdekaan Indonesia tanpa campur tangan dari pihak Jepang setelah Jepang menyerah kepada Sekutu pada 15 Agustus 1945. Melalui perundingan yang ditengahi Ahmad Soebardjo, disepakati bahwa proklamasi akan dilaksanakan di Jakarta selambat-lambatnya pada 17 Agustus 1945."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Penyusunan Teks Proklamasi",
+          "body": "Pada malam 16 Agustus 1945, rombongan kembali ke Jakarta dan menuju rumah Laksamana Tadashi Maeda di Jalan Imam Bonjol No. 1. Di ruang makan rumah tersebut, Soekarno, Mohammad Hatta, dan Ahmad Soebardjo merumuskan naskah Proklamasi yang kemudian diketik oleh Sayuti Melik."
+        }
+      ],
+      "timeline": [
+        {
+          "year": "15 Agu 1945",
+          "event": "Jepang menyerah tanpa syarat kepada Sekutu; golongan muda mendesak proklamasi segera."
+        },
+        {
+          "year": "16 Agu 1945 (04.00)",
+          "event": "Soekarno dan Mohammad Hatta dibawa golongan muda ke Rengasdengklok, Karawang."
+        },
+        {
+          "year": "16 Agu 1945 (Malam)",
+          "event": "Ahmad Soebardjo menjemput Soekarno-Hatta kembali ke Jakarta; naskah dirumuskan di rumah Laksamana Maeda."
+        },
+        {
+          "year": "17 Agu 1945 (10.00)",
+          "event": "Proklamasi Kemerdekaan Indonesia dibacakan di Jalan Pegangsaan Timur No. 56, Jakarta."
+        }
+      ],
+      "audio_url": "",
+      "audio_duration": 110,
+      "audio_timestamps": [
+        [
+          "sec-1",
+          0,
+          38
+        ],
+        [
+          "sec-2",
+          38,
+          76
+        ],
+        [
+          "sec-3",
+          76,
+          110
+        ]
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "top-sej-proklamasi",
+      "subject_id": "sub-sejarah-indonesia",
+      "title": "Detik-Detik Proklamasi 17 Agustus 1945",
+      "read_minutes": 4,
+      "education_levels": [
+        "SD",
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Kronologi pembacaan teks Proklamasi Kemerdekaan Indonesia, pengibaran Sang Saka Merah Putih, dan penyebaran berita ke seluruh dunia.",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Pembacaan Naskah Proklamasi",
+          "body": "Pada hari Jumat, 17 Agustus 1945 pukul 10.00 WIB, Ir. Soekarno didampingi Drs. Mohammad Hatta membacakan naskah Proklamasi Kemerdekaan Indonesia di halaman rumah Soekarno di Jalan Pegangsaan Timur No. 56, Jakarta."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Pengibaran Bendera Merah Putih",
+          "body": "Setelah pembacaan teks, bendera Merah Putih yang dijahit oleh Ibu Fatmawati dikibarkan oleh Latief Hendraningrat dan Suhud Sastro Kusumo, diiringi lagu kebangsaan Indonesia Raya yang dinyanyikan secara serentak oleh hadirin."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Penyebaran Berita Kemerdekaan",
+          "body": "Berita Proklamasi segera disiarkan melalui kantor berita Domei dan pemancar radio oleh para pemuda pejuang pers agar seluruh rakyat Indonesia dan dunia internasional mengetahui berdirinya Republik Indonesia."
+        }
+      ],
+      "timeline": [
+        {
+          "year": "17 Agu 1945 (04.00)",
+          "event": "Naskah Proklamasi selesai diketik Sayuti Melik dan ditandatangani Soekarno-Hatta atas nama bangsa Indonesia."
+        },
+        {
+          "year": "17 Agu 1945 (10.00)",
+          "event": "Pembacaan teks Proklamasi di Jalan Pegangsaan Timur No. 56, Jakarta."
+        },
+        {
+          "year": "18 Agu 1945",
+          "event": "PPKI mengesahkan UUD 1945 serta menetapkan Soekarno sebagai Presiden dan Mohammad Hatta sebagai Wakil Presiden."
+        }
+      ],
+      "audio_url": "",
+      "audio_duration": 96,
+      "audio_timestamps": [
+        [
+          "sec-1",
+          0,
+          32
+        ],
+        [
+          "sec-2",
+          32,
+          66
+        ],
+        [
+          "sec-3",
+          66,
+          96
+        ]
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "top-sej-revolusi-industri",
+      "subject_id": "sub-sejarah-dunia",
+      "title": "Revolusi Industri Pertama di Inggris",
+      "read_minutes": 5,
+      "education_levels": [
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Peralihan produksi dari tenaga tangan dan hewan menuju mesin uap yang mengubah struktur ekonomi serta sosial dunia sejak abad ke-18.",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Konsep Inti",
+          "body": "Revolusi Industri pertama dimulai di Inggris sekitar pertengahan abad ke-18 (sekitar tahun 1760). Perubahan utamanya adalah mekanisasi industri tekstil dan penggunaan mesin uap secara luas."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Inovasi Kunci",
+          "body": "James Watt menyempurnakan mesin uap pada tahun 1769 sehingga jauh lebih efisien untuk menggerakkan pabrik, lokomotif kereta api, dan kapal uap. Sebelumnya, penemuan mesin pemintal Spinning Jenny oleh James Hargreaves telah melipatgandakan produksi benang."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Dampak Sosial & Ekonomi",
+          "body": "Produksi barang menjadi lebih cepat dan murah, kota-kota industri berkembang pesat akibat urbanisasi, dan jaringan transportasi kereta api mempercepat perdagangan global."
+        }
+      ],
+      "timeline": [
+        {
+          "year": "1764",
+          "event": "James Hargreaves menciptakan Spinning Jenny untuk mempercepat pemintalan benang."
+        },
+        {
+          "year": "1769",
+          "event": "James Watt mematenkan penyempurnaan mesin uap berkondensor terpisah."
+        },
+        {
+          "year": "1825",
+          "event": "Pembukaan jalur kereta api umum Stockton–Darlington di Inggris."
+        }
+      ],
+      "audio_url": "",
+      "audio_duration": 92,
+      "audio_timestamps": [
+        [
+          "sec-1",
+          0,
+          30
+        ],
+        [
+          "sec-2",
+          30,
+          64
+        ],
+        [
+          "sec-3",
+          64,
+          92
+        ]
+      ],
+      "version": "1.0.0"
+    }
+  ],
+  "quiz_items": [
+    {
+      "id": "q-eng-1",
+      "topic_id": "top-eng-present-simple",
+      "type": "word_bank",
+      "prompt": "Susun kalimat bahasa Inggris yang tepat untuk: \"Saya belajar sejarah setiap pagi.\"",
+      "audio_clip_text": "I study history every morning.",
+      "options": [
+        "I",
+        "study",
+        "history",
+        "every",
+        "morning",
+        "book",
+        "read"
+      ],
+      "correct_answer": [
+        "I",
+        "study",
+        "history",
+        "every",
+        "morning"
+      ],
+      "fact_explanation": "Dengan subjek 'I', Simple Present Tense memakai kata kerja dasar (V1) 'study' tanpa akhiran -s."
+    },
+    {
+      "id": "q-eng-2",
+      "topic_id": "top-eng-present-simple",
+      "type": "fill_blank",
+      "prompt": "Lengkapi kalimat fakta berikut: Water ____ at 100 degrees Celsius.",
+      "options": [
+        "boil",
+        "boils",
+        "boiling",
+        "boiled"
+      ],
+      "correct_answer": "boils",
+      "fact_explanation": "'Water' adalah kata benda tunggal (setara 'it'), sehingga kata kerja pada Simple Present Tense mendapat akhiran -s menjadi 'boils'."
+    },
+    {
+      "id": "q-eng-3",
+      "topic_id": "top-eng-present-simple",
+      "type": "matching",
+      "prompt": "Pasangkan kosakata bahasa Inggris dengan arti yang tepat:",
+      "options": [
+        {
+          "left": "Study",
+          "right": "Belajar"
+        },
+        {
+          "left": "Boil",
+          "right": "Mendidih"
+        },
+        {
+          "left": "Routine",
+          "right": "Kebiasaan tetap"
+        }
+      ],
+      "correct_answer": {
+        "Study": "Belajar",
+        "Boil": "Mendidih",
+        "Routine": "Kebiasaan tetap"
+      },
+      "fact_explanation": "Ketiga kata tersebut sering muncul dalam kalimat Simple Present Tense untuk menyatakan rutinitas dan fakta ilmiah."
+    },
+    {
+      "id": "q-eng-4",
+      "topic_id": "top-eng-present-simple",
+      "type": "audio_guess",
+      "prompt": "Dengarkan audio pelafalan, lalu pilih kalimat yang diucapkan:",
+      "audio_clip_text": "She reads a book every night.",
+      "options": [
+        "She reads a book every night.",
+        "She read a book yesterday.",
+        "He writes a letter every morning.",
+        "They read books at school."
+      ],
+      "correct_answer": "She reads a book every night.",
+      "fact_explanation": "Subjek 'She' diikuti kata kerja berakhiran -s ('reads') untuk menyatakan kebiasaan setiap malam."
+    },
+    {
+      "id": "q-eng-past-1",
+      "topic_id": "top-eng-past-simple",
+      "type": "fill_blank",
+      "prompt": "Lengkapi kalimat lampau berikut: They ____ the museum yesterday.",
+      "options": [
+        "visit",
+        "visits",
+        "visited",
+        "visiting"
+      ],
+      "correct_answer": "visited",
+      "fact_explanation": "'Visit' adalah kata kerja beraturan (regular verb), sehingga bentuk lampaunya (V2) ditambah akhiran -ed menjadi 'visited'."
+    },
+    {
+      "id": "q-ind-1",
+      "topic_id": "top-ind-kalimat-efektif",
+      "type": "word_bank",
+      "prompt": "Susun perbaikan kalimat efektif yang tepat:",
+      "options": [
+        "Semua",
+        "peserta",
+        "diharapkan",
+        "hadir",
+        "tepat",
+        "waktu",
+        "Bagi"
+      ],
+      "correct_answer": [
+        "Semua",
+        "peserta",
+        "diharapkan",
+        "hadir",
+        "tepat",
+        "waktu"
+      ],
+      "fact_explanation": "Menghapus kata depan 'Bagi' di awal kalimat membuat subjek 'Semua peserta' menjadi jelas sesuai syarat kesepadanan."
+    },
+    {
+      "id": "q-kka-1",
+      "topic_id": "top-kka-berpikir-komputasional",
+      "type": "matching",
+      "prompt": "Pasangkan pilar berpikir komputasional dengan maknanya:",
+      "options": [
+        {
+          "left": "Dekomposisi",
+          "right": "Memecah masalah besar"
+        },
+        {
+          "left": "Abstraksi",
+          "right": "Menyaring detail penting"
+        },
+        {
+          "left": "Algoritma",
+          "right": "Urutan langkah solusi"
+        }
+      ],
+      "correct_answer": {
+        "Dekomposisi": "Memecah masalah besar",
+        "Abstraksi": "Menyaring detail penting",
+        "Algoritma": "Urutan langkah solusi"
+      },
+      "fact_explanation": "Dekomposisi, pengenalan pola, abstraksi, dan algoritma adalah 4 pilar inti berpikir komputasional."
+    },
+    {
+      "id": "q-kka-2",
+      "topic_id": "top-kka-berpikir-komputasional",
+      "type": "fill_blank",
+      "prompt": "Langkah menyusun instruksi penyelesaian masalah secara berurutan disebut ____.",
+      "options": [
+        "Abstraksi",
+        "Algoritma",
+        "Dekomposisi",
+        "Pengenalan Pola"
+      ],
+      "correct_answer": "Algoritma",
+      "fact_explanation": "Algoritma adalah rangkaian langkah logis dan terurut yang dirancang untuk menyelesaikan suatu masalah."
+    },
+    {
+      "id": "q-kka-3",
+      "topic_id": "top-kka-dasar-ka",
+      "type": "fill_blank",
+      "prompt": "Jika data latih sistem KA tidak seimbang, hasil prediksinya berisiko mengalami ____.",
+      "options": [
+        "Bias",
+        "Kompresi",
+        "Enkripsi",
+        "Dekomposisi"
+      ],
+      "correct_answer": "Bias",
+      "fact_explanation": "Data latih yang tidak mewakili keragaman kondisi nyata dapat menyebabkan sistem KA menghasilkan keputusan yang bias."
+    },
+    {
+      "id": "q-mtk-1",
+      "topic_id": "top-mtk-pythagoras",
+      "type": "fill_blank",
+      "prompt": "Jika sisi penyiku segitiga siku-siku adalah 6 m dan 8 m, panjang sisi miringnya adalah ____ m.",
+      "options": [
+        "9",
+        "10",
+        "12",
+        "14"
+      ],
+      "correct_answer": "10",
+      "fact_explanation": "Berdasarkan a² + b² = c², diperoleh 6² + 8² = 36 + 64 = 100, sehingga c = akar(100) = 10 meter."
+    },
+    {
+      "id": "q-ipa-1",
+      "topic_id": "top-ipa-fotosintesis",
+      "type": "word_bank",
+      "prompt": "Susun hasil utama proses fotosintesis pada tumbuhan hijau:",
+      "options": [
+        "Glukosa",
+        "dan",
+        "oksigen",
+        "karbon dioksida",
+        "nitrogen"
+      ],
+      "correct_answer": [
+        "Glukosa",
+        "dan",
+        "oksigen"
+      ],
+      "fact_explanation": "Fotosintesis mengubah air dan karbon dioksida dengan bantuan cahaya menjadi glukosa (C6H12O6) dan gas oksigen (O2)."
+    },
+    {
+      "id": "q-sej-1",
+      "topic_id": "top-sej-rengasdengklok",
+      "type": "fill_blank",
+      "prompt": "Peristiwa Rengasdengklok terjadi pada tanggal ____.",
+      "options": [
+        "14 Agustus 1945",
+        "15 Agustus 1945",
+        "16 Agustus 1945",
+        "17 Agustus 1945"
+      ],
+      "correct_answer": "16 Agustus 1945",
+      "fact_explanation": "Golongan muda membawa Soekarno dan Mohammad Hatta ke Rengasdengklok pada 16 Agustus 1945, sehari sebelum Proklamasi."
+    },
+    {
+      "id": "q-sej-2",
+      "topic_id": "top-sej-rengasdengklok",
+      "type": "matching",
+      "prompt": "Pasangkan tokoh dengan perannya menjelang Proklamasi:",
+      "options": [
+        {
+          "left": "Ahmad Soebardjo",
+          "right": "Penengah di Rengasdengklok"
+        },
+        {
+          "left": "Sayuti Melik",
+          "right": "Pengetik naskah Proklamasi"
+        },
+        {
+          "left": "Laksamana Maeda",
+          "right": "Pemilik rumah perumusan teks"
+        }
+      ],
+      "correct_answer": {
+        "Ahmad Soebardjo": "Penengah di Rengasdengklok",
+        "Sayuti Melik": "Pengetik naskah Proklamasi",
+        "Laksamana Maeda": "Pemilik rumah perumusan teks"
+      },
+      "fact_explanation": "Ketiga tokoh ini berperan penting pada malam 16 Agustus 1945 dalam memastikan teks Proklamasi selesai dirumuskan."
+    },
+    {
+      "id": "q-sej-3",
+      "topic_id": "top-sej-proklamasi",
+      "type": "audio_guess",
+      "prompt": "Dengarkan fakta sejarah berikut, lalu pilih lokasi pembacaan Proklamasi yang tepat:",
+      "audio_clip_text": "Proklamasi dibacakan di Jalan Pegangsaan Timur Nomor 56 Jakarta.",
+      "options": [
+        "Jalan Pegangsaan Timur No. 56, Jakarta",
+        "Jalan Imam Bonjol No. 1, Jakarta",
+        "Lapangan Ikada, Jakarta",
+        "Rengasdengklok, Karawang"
+      ],
+      "correct_answer": "Jalan Pegangsaan Timur No. 56, Jakarta",
+      "fact_explanation": "Ir. Soekarno membacakan teks Proklamasi pada 17 Agustus 1945 pukul 10.00 WIB di halaman rumahnya, Jalan Pegangsaan Timur No. 56."
+    },
+    {
+      "id": "q-sej-4",
+      "topic_id": "top-sej-revolusi-industri",
+      "type": "fill_blank",
+      "prompt": "Tokoh yang menyempurnakan mesin uap pada tahun 1769 adalah ____.",
+      "options": [
+        "James Watt",
+        "Isaac Newton",
+        "Galileo Galilei",
+        "Thomas Edison"
+      ],
+      "correct_answer": "James Watt",
+      "fact_explanation": "James Watt mematenkan penyempurnaan mesin uap dengan kondensor terpisah pada 1769 yang mendorong Revolusi Industri."
+    }
+  ]
+}

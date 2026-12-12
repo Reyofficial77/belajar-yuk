@@ -1,0 +1,244 @@
+import React, { useCallback, useEffect, useState } from 'react';
+import {
+  FlatList,
+  Pressable,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { Ionicons } from '@expo/vector-icons';
+import { useAudioPlayer } from '../context/AudioContext';
+import { searchTopicsLocal } from '../db/database';
+import type { RootStackParamList } from '../navigation/types';
+import { colors, radius, spacing, typography } from '../theme/tokens';
+import type { PillarType, Topic } from '../types';
+
+const FILTERS: Array<{ id: PillarType | 'all'; label: string }> = [
+  { id: 'all', label: 'Semua' },
+  { id: 'bahasa', label: 'Bahasa' },
+  { id: 'mapel', label: 'Mata Pelajaran' },
+  { id: 'sejarah', label: 'Sejarah' },
+];
+
+type SearchResultItem = Topic & { subject_title: string; pillar: PillarType };
+
+export const ExploreScreen: React.FC = () => {
+  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+  const { currentTopic } = useAudioPlayer();
+  const [query, setQuery] = useState('');
+  const [pillar, setPillar] = useState<PillarType | 'all'>('all');
+  const [results, setResults] = useState<SearchResultItem[]>([]);
+
+  const runSearch = useCallback(async (q: string, p: PillarType | 'all') => {
+    const rows = await searchTopicsLocal(q, p);
+    setResults(rows);
+  }, []);
+
+  useEffect(() => {
+    runSearch(query, pillar).catch(() => undefined);
+  }, [query, pillar, runSearch]);
+
+  return (
+    <SafeAreaView edges={['top']} style={styles.safe}>
+      <View style={styles.headerBlock}>
+        <Text style={styles.title}>Eksplorasi Materi</Text>
+        <Text style={styles.subtitle}>Pencarian instan dari database SQLite lokal</Text>
+
+        <View style={styles.searchBox}>
+          <Ionicons name="search-outline" size={20} color={colors.text.muted} />
+          <TextInput
+            value={query}
+            onChangeText={setQuery}
+            placeholder="Cari topik, bab, atau kata kunci..."
+            placeholderTextColor={colors.text.muted}
+            style={styles.searchInput}
+          />
+          {query.length > 0 ? (
+            <Pressable onPress={() => setQuery('')} hitSlop={8}>
+              <Ionicons name="close-circle" size={18} color={colors.text.muted} />
+            </Pressable>
+          ) : null}
+        </View>
+
+        <View style={styles.filterRow}>
+          {FILTERS.map((f) => {
+            const active = f.id === pillar;
+            return (
+              <Pressable
+                key={f.id}
+                onPress={() => setPillar(f.id)}
+                style={[styles.chip, active && styles.chipActive]}
+              >
+                <Text style={[styles.chipText, active && styles.chipTextActive]}>
+                  {f.label}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </View>
+      </View>
+
+      <FlatList
+        data={results}
+        keyExtractor={(item) => item.id}
+        contentContainerStyle={[
+          styles.listContent,
+          { paddingBottom: currentTopic ? 96 : 24 },
+        ]}
+        ListEmptyComponent={
+          <View style={styles.emptyBox}>
+            <Ionicons name="search-outline" size={32} color={colors.text.muted} />
+            <Text style={styles.emptyTitle}>Materi tidak ditemukan</Text>
+            <Text style={styles.emptySub}>
+              Coba kata kunci lain atau ubah filter kategori.
+            </Text>
+          </View>
+        }
+        renderItem={({ item }) => (
+          <Pressable
+            onPress={() => navigation.navigate('LearnDetail', { topicId: item.id })}
+            style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}
+          >
+            <View style={styles.cardTop}>
+              <View style={styles.badge}>
+                <Text style={styles.badgeText}>{item.subject_title}</Text>
+              </View>
+              <Text style={styles.meta}>{item.read_minutes} mnt baca</Text>
+            </View>
+            <Text style={styles.cardTitle}>{item.title}</Text>
+            <Text numberOfLines={2} style={styles.cardSummary}>
+              {item.summary}
+            </Text>
+          </Pressable>
+        )}
+      />
+    </SafeAreaView>
+  );
+};
+
+const styles = StyleSheet.create({
+  safe: {
+    flex: 1,
+    backgroundColor: colors.bg.canvas,
+  },
+  headerBlock: {
+    paddingHorizontal: spacing.screenHorizontal,
+    paddingTop: spacing.lg,
+    paddingBottom: spacing.md,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.border.default,
+  },
+  title: {
+    ...typography.h1,
+  },
+  subtitle: {
+    ...typography.caption,
+    marginTop: 2,
+    marginBottom: 14,
+  },
+  searchBox: {
+    height: 48,
+    borderRadius: radius.card,
+    borderWidth: 1,
+    borderColor: colors.border.default,
+    backgroundColor: colors.bg.surface,
+    paddingHorizontal: 14,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    marginBottom: 12,
+  },
+  searchInput: {
+    flex: 1,
+    fontSize: 15,
+    color: colors.text.primary,
+  },
+  filterRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+  },
+  chip: {
+    minHeight: 36,
+    paddingHorizontal: 14,
+    borderRadius: radius.pill,
+    borderWidth: 1,
+    borderColor: colors.border.default,
+    backgroundColor: colors.bg.canvas,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  chipActive: {
+    backgroundColor: colors.accent.soft,
+    borderColor: colors.accent.primary,
+  },
+  chipText: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: colors.text.secondary,
+  },
+  chipTextActive: {
+    color: colors.accent.primary,
+  },
+  listContent: {
+    paddingHorizontal: spacing.screenHorizontal,
+    paddingTop: spacing.lg,
+    gap: spacing.md,
+  },
+  card: {
+    backgroundColor: colors.bg.canvas,
+    borderWidth: 1,
+    borderColor: colors.border.default,
+    borderRadius: radius.card,
+    padding: spacing.lg,
+  },
+  cardPressed: {
+    backgroundColor: colors.bg.surface,
+  },
+  cardTop: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 8,
+  },
+  badge: {
+    backgroundColor: colors.accent.soft,
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+    borderRadius: radius.pill,
+  },
+  badgeText: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: colors.accent.primary,
+  },
+  meta: {
+    ...typography.caption,
+  },
+  cardTitle: {
+    ...typography.h3,
+    marginBottom: 4,
+  },
+  cardSummary: {
+    ...typography.body,
+    fontSize: 14,
+    lineHeight: 20,
+  },
+  emptyBox: {
+    alignItems: 'center',
+    paddingVertical: 48,
+    gap: 6,
+  },
+  emptyTitle: {
+    ...typography.h3,
+    marginTop: 8,
+  },
+  emptySub: {
+    ...typography.caption,
+    textAlign: 'center',
+  },
+});
