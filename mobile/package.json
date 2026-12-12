@@ -15,7 +15,9 @@
     "@react-navigation/native": "^6.1.18",
     "@react-navigation/native-stack": "^6.11.0",
     "expo": "~52.0.23",
+    "expo-asset": "~11.0.5",
     "expo-av": "~15.0.1",
+    "expo-constants": "~17.0.8",
     "expo-file-system": "~18.0.6",
     "expo-font": "~13.0.4",
     "expo-image-picker": "~16.0.3",
@@ -30,7 +32,9 @@
     "react-native-svg": "15.8.0"
   },
   "overrides": {
-    "expo-font": "~13.0.4"
+    "expo-font": "~13.0.4",
+    "expo-asset": "~11.0.5",
+    "expo-constants": "~17.0.8"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",
