@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { NavigationContainer, createNavigationContainerRef } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { BottomTabBar, createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
 import { StickyMiniPlayer } from '../components/StickyMiniPlayer';
 import { useUser } from '../context/UserContext';
@@ -23,18 +24,41 @@ const Stack = createNativeStackNavigator<RootStackParamList>();
 const Tab = createBottomTabNavigator<MainTabParamList>();
 const navigationRef = createNavigationContainerRef<RootStackParamList>();
 
+const ROUTES_WITH_TAB_MINIPLAYER = new Set([
+  'MainTabs',
+  'Beranda',
+  'Eksplorasi',
+  'Tersimpan',
+  'Pengaturan',
+  'Onboarding',
+]);
+
+function openTopicFromMiniPlayer(topicId: string) {
+  if (navigationRef.isReady()) {
+    navigationRef.navigate('LearnDetail', { topicId });
+  }
+}
+
 const MainTabs: React.FC = () => {
+  const insets = useSafeAreaInsets();
+
   return (
     <View style={{ flex: 1 }}>
       <Tab.Navigator
+        tabBar={(props) => (
+          <View>
+            <StickyMiniPlayer onOpenTopic={openTopicFromMiniPlayer} />
+            <BottomTabBar {...props} />
+          </View>
+        )}
         screenOptions={({ route }) => ({
           headerShown: false,
           tabBarActiveTintColor: colors.accent.primary,
           tabBarInactiveTintColor: colors.text.muted,
           tabBarStyle: {
-            height: 64,
+            height: 64 + insets.bottom,
             paddingTop: 6,
-            paddingBottom: 8,
+            paddingBottom: 8 + insets.bottom,
             backgroundColor: colors.bg.canvas,
             borderTopWidth: 1,
             borderTopColor: colors.border.default,
@@ -70,6 +94,7 @@ const MainTabs: React.FC = () => {
 
 export const RootNavigator: React.FC = () => {
   const { profile, isReady } = useUser();
+  const [activeRouteName, setActiveRouteName] = useState<string | undefined>(undefined);
 
   if (!isReady) {
     return (
@@ -79,9 +104,18 @@ export const RootNavigator: React.FC = () => {
     );
   }
 
+  const showStackMiniPlayer =
+    Boolean(profile) &&
+    Boolean(activeRouteName) &&
+    !ROUTES_WITH_TAB_MINIPLAYER.has(activeRouteName as string);
+
   return (
     <View style={styles.root}>
-      <NavigationContainer ref={navigationRef}>
+      <NavigationContainer
+        ref={navigationRef}
+        onReady={() => setActiveRouteName(navigationRef.getCurrentRoute()?.name)}
+        onStateChange={() => setActiveRouteName(navigationRef.getCurrentRoute()?.name)}
+      >
         <Stack.Navigator screenOptions={{ headerShown: false }}>
           {!profile ? (
             <>
@@ -100,13 +134,9 @@ export const RootNavigator: React.FC = () => {
           )}
         </Stack.Navigator>
       </NavigationContainer>
-      <StickyMiniPlayer
-        onOpenTopic={(topicId) => {
-          if (navigationRef.isReady()) {
-            navigationRef.navigate('LearnDetail', { topicId });
-          }
-        }}
-      />
+      {showStackMiniPlayer ? (
+        <StickyMiniPlayer withBottomSafeArea onOpenTopic={openTopicFromMiniPlayer} />
+      ) : null}
     </View>
   );
 };

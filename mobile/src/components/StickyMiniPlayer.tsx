@@ -1,8 +1,9 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useAudioPlayer } from '../context/AudioContext';
-import { colors, flatStyle, radius, spacing, typography } from '../theme/tokens';
+import { colors, flatStyle, iconSize, radius, spacing, touchTarget, typography } from '../theme/tokens';
 
 function formatTime(sec: number): string {
   const safe = Math.max(0, Math.floor(sec));
@@ -13,9 +14,14 @@ function formatTime(sec: number): string {
 
 interface StickyMiniPlayerProps {
   onOpenTopic?: (topicId: string) => void;
+  withBottomSafeArea?: boolean;
 }
 
-export const StickyMiniPlayer: React.FC<StickyMiniPlayerProps> = ({ onOpenTopic }) => {
+export const StickyMiniPlayer: React.FC<StickyMiniPlayerProps> = ({
+  onOpenTopic,
+  withBottomSafeArea = false,
+}) => {
+  const insets = useSafeAreaInsets();
   const {
     playbackMode,
     currentTopic,
@@ -46,9 +52,10 @@ export const StickyMiniPlayer: React.FC<StickyMiniPlayerProps> = ({ onOpenTopic 
 
   const activeHeading =
     currentTopic.sections[currentSectionIndex]?.heading || currentTopic.title;
+  const bottomPad = withBottomSafeArea ? insets.bottom : 0;
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, { paddingBottom: bottomPad }]}>
       {/* Seekbar / progress bar nyata 3dp di tepi atas */}
       <View style={styles.seekTrack}>
         <View style={[styles.seekFill, { width: `${Math.round(ratio * 100)}%` }]} />
@@ -59,11 +66,12 @@ export const StickyMiniPlayer: React.FC<StickyMiniPlayerProps> = ({ onOpenTopic 
           onPress={togglePlayPause}
           accessibilityRole="button"
           accessibilityLabel={isPlaying ? 'Jeda narasi' : 'Putar narasi'}
-          style={styles.playButton}
+          hitSlop={touchTarget.hitSlop}
+          style={({ pressed }) => [styles.playButton, pressed && styles.playButtonPressed]}
         >
           <Ionicons
             name={isPlaying ? 'pause' : 'play'}
-            size={20}
+            size={iconSize.md}
             color={colors.text.inverse}
           />
         </Pressable>
@@ -75,7 +83,12 @@ export const StickyMiniPlayer: React.FC<StickyMiniPlayerProps> = ({ onOpenTopic 
               disabled={currentSectionIndex <= 0}
               accessibilityRole="button"
               accessibilityLabel="Bagian sebelumnya"
-              style={styles.seekBtn}
+              accessibilityState={{ disabled: currentSectionIndex <= 0 }}
+              hitSlop={touchTarget.hitSlop}
+              style={({ pressed }) => [
+                styles.seekBtn,
+                pressed && currentSectionIndex > 0 && styles.iconBtnPressed,
+              ]}
             >
               <Ionicons
                 name="play-skip-back"
@@ -88,7 +101,12 @@ export const StickyMiniPlayer: React.FC<StickyMiniPlayerProps> = ({ onOpenTopic 
               disabled={currentSectionIndex + 1 >= totalSections}
               accessibilityRole="button"
               accessibilityLabel="Bagian berikutnya"
-              style={styles.seekBtn}
+              accessibilityState={{ disabled: currentSectionIndex + 1 >= totalSections }}
+              hitSlop={touchTarget.hitSlop}
+              style={({ pressed }) => [
+                styles.seekBtn,
+                pressed && currentSectionIndex + 1 < totalSections && styles.iconBtnPressed,
+              ]}
             >
               <Ionicons
                 name="play-skip-forward"
@@ -107,7 +125,8 @@ export const StickyMiniPlayer: React.FC<StickyMiniPlayerProps> = ({ onOpenTopic 
               onPress={() => seekBy(-10)}
               accessibilityRole="button"
               accessibilityLabel="Mundur 10 detik"
-              style={styles.seekBtn}
+              hitSlop={touchTarget.hitSlop}
+              style={({ pressed }) => [styles.seekBtn, pressed && styles.iconBtnPressed]}
             >
               <Text style={styles.seekText}>-10s</Text>
             </Pressable>
@@ -115,7 +134,8 @@ export const StickyMiniPlayer: React.FC<StickyMiniPlayerProps> = ({ onOpenTopic 
               onPress={() => seekBy(10)}
               accessibilityRole="button"
               accessibilityLabel="Maju 10 detik"
-              style={styles.seekBtn}
+              hitSlop={touchTarget.hitSlop}
+              style={({ pressed }) => [styles.seekBtn, pressed && styles.iconBtnPressed]}
             >
               <Text style={styles.seekText}>+10s</Text>
             </Pressable>
@@ -124,7 +144,7 @@ export const StickyMiniPlayer: React.FC<StickyMiniPlayerProps> = ({ onOpenTopic 
 
         <Pressable
           onPress={() => onOpenTopic?.(currentTopic.id)}
-          style={styles.info}
+          style={({ pressed }) => [styles.info, pressed && styles.infoPressed]}
           accessibilityRole="button"
           accessibilityLabel={`Buka materi ${currentTopic.title}`}
         >
@@ -141,8 +161,9 @@ export const StickyMiniPlayer: React.FC<StickyMiniPlayerProps> = ({ onOpenTopic 
         <Pressable
           onPress={cycleSpeed}
           accessibilityRole="button"
-          accessibilityLabel="Ubah kecepatan narasi"
-          style={styles.speedPill}
+          accessibilityLabel={`Kecepatan narasi ${speed}x, ketuk untuk ubah`}
+          hitSlop={touchTarget.hitSlop}
+          style={({ pressed }) => [styles.speedPill, pressed && styles.speedPillPressed]}
         >
           <Text style={styles.speedText}>{speed}x</Text>
         </Pressable>
@@ -151,7 +172,8 @@ export const StickyMiniPlayer: React.FC<StickyMiniPlayerProps> = ({ onOpenTopic 
           onPress={stopAudio}
           accessibilityRole="button"
           accessibilityLabel="Tutup pemutar narasi"
-          style={styles.closeBtn}
+          hitSlop={touchTarget.hitSlop}
+          style={({ pressed }) => [styles.closeBtn, pressed && styles.iconBtnPressed]}
         >
           <Ionicons name="close" size={18} color={colors.text.muted} />
         </Pressable>
@@ -162,7 +184,7 @@ export const StickyMiniPlayer: React.FC<StickyMiniPlayerProps> = ({ onOpenTopic 
 
 const styles = StyleSheet.create({
   container: {
-    height: 68,
+    minHeight: 68,
     backgroundColor: colors.bg.canvas,
     borderTopWidth: 1,
     borderTopColor: colors.border.default,
@@ -178,11 +200,11 @@ const styles = StyleSheet.create({
     backgroundColor: colors.accent.primary,
   },
   row: {
-    flex: 1,
+    height: 65,
     paddingHorizontal: spacing.md,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: 6,
   },
   playButton: {
     width: 40,
@@ -192,11 +214,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  playButtonPressed: {
+    backgroundColor: colors.accent.pressed,
+  },
   seekBtn: {
-    minWidth: 34,
-    minHeight: 40,
+    minWidth: 36,
+    height: 44,
+    borderRadius: radius.button,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  iconBtnPressed: {
+    backgroundColor: colors.accent.soft,
   },
   seekText: {
     fontSize: 12,
@@ -205,7 +234,13 @@ const styles = StyleSheet.create({
   },
   info: {
     flex: 1,
+    minHeight: 44,
+    borderRadius: radius.button,
+    paddingHorizontal: 4,
     justifyContent: 'center',
+  },
+  infoPressed: {
+    backgroundColor: colors.bg.surface,
   },
   title: {
     fontSize: 13,
@@ -218,7 +253,7 @@ const styles = StyleSheet.create({
   },
   speedPill: {
     paddingHorizontal: 10,
-    height: 30,
+    height: 34,
     borderRadius: radius.pill,
     borderWidth: 1,
     borderColor: colors.border.default,
@@ -226,14 +261,19 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  speedPillPressed: {
+    backgroundColor: colors.accent.soft,
+    borderColor: colors.accent.primary,
+  },
   speedText: {
     fontSize: 12,
     fontWeight: '600',
     color: colors.text.primary,
   },
   closeBtn: {
-    width: 32,
-    height: 40,
+    width: 36,
+    height: 44,
+    borderRadius: radius.button,
     alignItems: 'center',
     justifyContent: 'center',
   },

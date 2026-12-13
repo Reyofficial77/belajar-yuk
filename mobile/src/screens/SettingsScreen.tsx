@@ -22,7 +22,7 @@ import {
   apiFetchCatalogManifest,
   isApiConfigured,
 } from '../services/api';
-import { colors, radius, spacing, typography } from '../theme/tokens';
+import { colors, iconSize, layout, radius, spacing, typography } from '../theme/tokens';
 import type { CatalogCounts } from '../types';
 
 export const SettingsScreen: React.FC = () => {
@@ -132,115 +132,124 @@ export const SettingsScreen: React.FC = () => {
           { paddingBottom: currentTopic ? 96 : 28 },
         ]}
       >
-        <Text style={styles.title}>Pengaturan & Sync</Text>
-        <Text style={styles.subtitle}>Kelola profil, akun opsional, dan katalog offline</Text>
+        <View style={styles.inner}>
+          <Text style={styles.title}>Pengaturan & Sync</Text>
+          <Text style={styles.subtitle}>Kelola profil, akun opsional, dan katalog offline</Text>
 
-        {/* Kartu Profil */}
-        <Pressable
-          onPress={() => navigation.navigate('EditProfile')}
-          style={styles.profileCard}
-        >
-          <Avatar
-            type={profile?.avatar_type || 'preset'}
-            uri={profile?.avatar_uri || 'male_1'}
-            size={56}
-          />
-          <View style={{ flex: 1 }}>
-            <Text style={styles.profileName}>{profile?.name || 'Pelajar'}</Text>
-            <Text style={styles.profileMeta}>
-              {profile?.education_level || 'SMP'} • {profile?.age || 14} tahun
+          {/* Kartu Profil */}
+          <Pressable
+            onPress={() => navigation.navigate('EditProfile')}
+            accessibilityRole="button"
+            accessibilityLabel={`Edit profil ${profile?.name || 'Pelajar'}`}
+            style={({ pressed }) => [
+              styles.profileCard,
+              pressed && styles.profileCardPressed,
+            ]}
+          >
+            <Avatar
+              type={profile?.avatar_type || 'preset'}
+              uri={profile?.avatar_uri || 'male_1'}
+              size={56}
+            />
+            <View style={{ flex: 1 }}>
+              <Text style={styles.profileName}>{profile?.name || 'Pelajar'}</Text>
+              <Text style={styles.profileMeta}>
+                {profile?.education_level || 'SMP'} • {profile?.age || 14} tahun
+              </Text>
+            </View>
+            <View style={styles.editBadge}>
+              <Text style={styles.editBadgeText}>Edit</Text>
+            </View>
+          </Pressable>
+
+          {/* Pembaruan Katalog Materi Offline */}
+          <Card style={styles.cardBlock}>
+            <View style={styles.cardHeaderRow}>
+              <Ionicons name="cloud-download-outline" size={iconSize.md} color={colors.accent.primary} />
+              <Text style={styles.cardTitle}>Katalog Materi Offline</Text>
+            </View>
+            <Text style={styles.cardDesc}>
+              Versi katalog: <Text style={styles.bold}>v{catalogVersion}</Text>. Tersimpan di
+              SQLite lokal: <Text style={styles.bold}>{counts.subjects} Mata Pelajaran</Text> •{' '}
+              <Text style={styles.bold}>{counts.topics} Topik</Text> •{' '}
+              <Text style={styles.bold}>{counts.quizzes} Soal Kuis</Text>.
             </Text>
-          </View>
-          <View style={styles.editBadge}>
-            <Text style={styles.editBadgeText}>Edit</Text>
-          </View>
-        </Pressable>
-
-        {/* Pembaruan Katalog Materi Offline */}
-        <Card style={styles.cardBlock}>
-          <View style={styles.cardHeaderRow}>
-            <Ionicons name="cloud-download-outline" size={20} color={colors.accent.primary} />
-            <Text style={styles.cardTitle}>Katalog Materi Offline</Text>
-          </View>
-          <Text style={styles.cardDesc}>
-            Versi katalog: <Text style={styles.bold}>v{catalogVersion}</Text>. Tersimpan di
-            SQLite lokal: <Text style={styles.bold}>{counts.subjects} Mata Pelajaran</Text> •{' '}
-            <Text style={styles.bold}>{counts.topics} Topik</Text> •{' '}
-            <Text style={styles.bold}>{counts.quizzes} Soal Kuis</Text>.
-          </Text>
-          <Button
-            title="Cek Pembaruan Materi"
-            variant="secondary"
-            loading={checkingUpdate}
-            onPress={handleCheckCatalogUpdate}
-          />
-        </Card>
-
-        {/* Akun & Sinkronisasi Cloud Opsional */}
-        <Card style={styles.cardBlock}>
-          <View style={styles.cardHeaderRow}>
-            <Ionicons name="sync-outline" size={20} color={colors.accent.primary} />
-            <Text style={styles.cardTitle}>Akun & Sinkronisasi Cloud</Text>
-          </View>
-          {token ? (
-            <>
-              <Text style={styles.cardDesc}>
-                Masuk sebagai <Text style={styles.bold}>{profile?.email || 'Akun Terdaftar'}</Text>.
-                Progres kuis dan bookmark dapat disinkronkan lintas perangkat.
-              </Text>
-              <View style={styles.actionStack}>
-                <Button
-                  title="Sinkronkan Progres Sekarang"
-                  loading={syncingCloud}
-                  onPress={handleSyncCloud}
-                />
-                <Button
-                  title="Keluar dari Akun"
-                  variant="secondary"
-                  onPress={handleLogout}
-                />
-              </View>
-            </>
-          ) : (
-            <>
-              <Text style={styles.cardDesc}>
-                Anda sedang menggunakan mode lokal (tanpa akun). Masuk atau daftar akun secara
-                opsional jika ingin mencadangkan progres ke cloud.
-              </Text>
-              <Button
-                title="Masuk / Daftar Akun"
-                onPress={() => navigation.navigate('Auth', { mode: 'login' })}
-              />
-            </>
-          )}
-        </Card>
-
-        {/* Manajemen Data Lokal */}
-        <Card style={styles.cardBlock}>
-          <View style={styles.cardHeaderRow}>
-            <Ionicons name="trash-outline" size={20} color={colors.status.error} />
-            <Text style={styles.cardTitle}>Data Progres Lokal</Text>
-          </View>
-          <Text style={styles.cardDesc}>
-            Hapus riwayat baca, bookmark, dan nilai kuis yang tersimpan di perangkat ini jika
-            ingin mengulang dari awal.
-          </Text>
-          <Button
-            title="Reset Progres Belajar Lokal"
-            variant="secondary"
-            onPress={handleResetProgress}
-          />
-        </Card>
-
-        {statusMessage ? (
-          <Card surface style={styles.statusBox}>
-            <Text style={styles.statusText}>{statusMessage}</Text>
+            <Button
+              title="Cek Pembaruan Materi"
+              variant="secondary"
+              loading={checkingUpdate}
+              onPress={handleCheckCatalogUpdate}
+            />
           </Card>
-        ) : null}
 
-        <Text style={styles.footerInfo}>
-          Belajar Yuk! v{appVersion} (Katalog v{catalogVersion}) • Open-Source (Apache-2.0 / MIT & CC BY-SA 4.0)
-        </Text>
+          {/* Akun & Sinkronisasi Cloud Opsional */}
+          <Card style={styles.cardBlock}>
+            <View style={styles.cardHeaderRow}>
+              <Ionicons name="sync-outline" size={iconSize.md} color={colors.accent.primary} />
+              <Text style={styles.cardTitle}>Akun & Sinkronisasi Cloud</Text>
+            </View>
+            {token ? (
+              <>
+                <Text style={styles.cardDesc}>
+                  Masuk sebagai <Text style={styles.bold}>{profile?.email || 'Akun Terdaftar'}</Text>.
+                  Progres kuis dan bookmark dapat disinkronkan lintas perangkat.
+                </Text>
+                <View style={styles.actionStack}>
+                  <Button
+                    title="Sinkronkan Progres Sekarang"
+                    loading={syncingCloud}
+                    onPress={handleSyncCloud}
+                  />
+                  <Button
+                    title="Keluar dari Akun"
+                    variant="secondary"
+                    onPress={handleLogout}
+                  />
+                </View>
+              </>
+            ) : (
+              <>
+                <Text style={styles.cardDesc}>
+                  Anda sedang menggunakan mode lokal (tanpa akun). Masuk atau daftar akun secara
+                  opsional jika ingin mencadangkan progres ke cloud.
+                </Text>
+                <Button
+                  title="Masuk / Daftar Akun"
+                  onPress={() => navigation.navigate('Auth', { mode: 'login' })}
+                />
+              </>
+            )}
+          </Card>
+
+          {/* Manajemen Data Lokal */}
+          <Card style={styles.cardBlock}>
+            <View style={styles.cardHeaderRow}>
+              <Ionicons name="trash-outline" size={iconSize.md} color={colors.status.error} />
+              <Text style={styles.cardTitle}>Data Progres Lokal</Text>
+            </View>
+            <Text style={styles.cardDesc}>
+              Hapus riwayat baca, bookmark, dan nilai kuis yang tersimpan di perangkat ini jika
+              ingin mengulang dari awal.
+            </Text>
+            <Button
+              title="Reset Progres Belajar Lokal"
+              variant="danger"
+              onPress={handleResetProgress}
+            />
+          </Card>
+
+          {statusMessage ? (
+            <Card surface style={styles.statusBox}>
+              <Text accessibilityLiveRegion="polite" style={styles.statusText}>
+                {statusMessage}
+              </Text>
+            </Card>
+          ) : null}
+
+          <Text style={styles.footerInfo}>
+            Belajar Yuk! v{appVersion} (Katalog v{catalogVersion}) • Open-Source (Apache-2.0 / MIT & CC BY-SA 4.0)
+          </Text>
+        </View>
       </ScrollView>
     </SafeAreaView>
   );
@@ -254,6 +263,11 @@ const styles = StyleSheet.create({
   content: {
     paddingHorizontal: spacing.screenHorizontal,
     paddingTop: spacing.lg,
+  },
+  inner: {
+    width: '100%',
+    maxWidth: layout.maxContentWidth,
+    alignSelf: 'center',
   },
   title: {
     ...typography.h1,
@@ -274,6 +288,9 @@ const styles = StyleSheet.create({
     backgroundColor: colors.bg.canvas,
     marginBottom: 16,
   },
+  profileCardPressed: {
+    backgroundColor: colors.bg.surface,
+  },
   profileName: {
     ...typography.h3,
   },
@@ -283,7 +300,7 @@ const styles = StyleSheet.create({
   },
   editBadge: {
     paddingHorizontal: 14,
-    height: 34,
+    height: 36,
     borderRadius: radius.pill,
     backgroundColor: colors.accent.soft,
     borderWidth: 1,

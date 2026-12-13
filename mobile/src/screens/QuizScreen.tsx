@@ -19,7 +19,15 @@ import {
   upsertTopicProgress,
 } from '../db/database';
 import type { RootStackParamList } from '../navigation/types';
-import { colors, radius, spacing, typography } from '../theme/tokens';
+import {
+  colors,
+  iconSize,
+  layout,
+  radius,
+  spacing,
+  touchTarget,
+  typography,
+} from '../theme/tokens';
 import type { MatchingPair, QuizItem, Topic } from '../types';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Quiz'>;
@@ -246,49 +254,51 @@ export const QuizScreen: React.FC<Props> = ({ navigation, route }) => {
     return (
       <SafeAreaView style={styles.safe}>
         <View style={styles.summaryWrap}>
-          <View style={styles.summaryIcon}>
-            <Ionicons
-              name={accuracy >= 70 ? 'trophy-outline' : 'refresh-outline'}
-              size={36}
-              color={colors.accent.primary}
-            />
-          </View>
-          <Text style={styles.summaryTitle}>Sesi Kuis Selesai!</Text>
-          <Text style={styles.summarySub}>{topic?.title}</Text>
-
-          <Card style={styles.summaryCard}>
-            <View style={styles.statRow}>
-              <View style={styles.statBox}>
-                <Text style={styles.statValue}>{accuracy}%</Text>
-                <Text style={styles.statLabel}>Akurasi</Text>
-              </View>
-              <View style={styles.statDivider} />
-              <View style={styles.statBox}>
-                <Text style={styles.statValue}>
-                  {correctCount}/{questions.length}
-                </Text>
-                <Text style={styles.statLabel}>Jawaban Benar</Text>
-              </View>
-            </View>
-          </Card>
-
-          <View style={styles.summaryActions}>
-            {wrongIds.length > 0 ? (
-              <Button
-                title={`Ulangi ${wrongIds.length} Soal yang Salah`}
-                variant="secondary"
-                onPress={handleRetryWrong}
+          <View style={styles.summaryInner}>
+            <View style={styles.summaryIcon}>
+              <Ionicons
+                name={accuracy >= 70 ? 'trophy-outline' : 'refresh-outline'}
+                size={36}
+                color={colors.accent.primary}
               />
-            ) : null}
-            <Button
-              title="Ulangi Seluruh Kuis"
-              variant="secondary"
-              onPress={handleRestartAll}
-            />
-            <Button
-              title="Selesai & Kembali"
-              onPress={() => navigation.goBack()}
-            />
+            </View>
+            <Text style={styles.summaryTitle}>Sesi Kuis Selesai!</Text>
+            <Text style={styles.summarySub}>{topic?.title}</Text>
+
+            <Card style={styles.summaryCard}>
+              <View style={styles.statRow}>
+                <View style={styles.statBox}>
+                  <Text style={styles.statValue}>{accuracy}%</Text>
+                  <Text style={styles.statLabel}>Akurasi</Text>
+                </View>
+                <View style={styles.statDivider} />
+                <View style={styles.statBox}>
+                  <Text style={styles.statValue}>
+                    {correctCount}/{questions.length}
+                  </Text>
+                  <Text style={styles.statLabel}>Jawaban Benar</Text>
+                </View>
+              </View>
+            </Card>
+
+            <View style={styles.summaryActions}>
+              {wrongIds.length > 0 ? (
+                <Button
+                  title={`Ulangi ${wrongIds.length} Soal yang Salah`}
+                  variant="secondary"
+                  onPress={handleRetryWrong}
+                />
+              ) : null}
+              <Button
+                title="Ulangi Seluruh Kuis"
+                variant="secondary"
+                onPress={handleRestartAll}
+              />
+              <Button
+                title="Selesai & Kembali"
+                onPress={() => navigation.goBack()}
+              />
+            </View>
           </View>
         </View>
       </SafeAreaView>
@@ -305,12 +315,21 @@ export const QuizScreen: React.FC<Props> = ({ navigation, route }) => {
           onPress={() => navigation.goBack()}
           accessibilityRole="button"
           accessibilityLabel="Tutup kuis"
-          style={styles.closeBtn}
+          hitSlop={touchTarget.hitSlop}
+          style={({ pressed }) => [styles.closeBtn, pressed && styles.closeBtnPressed]}
         >
-          <Ionicons name="close" size={24} color={colors.text.primary} />
+          <Ionicons name="close" size={iconSize.lg} color={colors.text.primary} />
         </Pressable>
 
-        <View style={styles.progressTrack}>
+        <View
+          accessibilityRole="progressbar"
+          accessibilityValue={{
+            min: 0,
+            max: 100,
+            now: Math.round(progressRatio * 100),
+          }}
+          style={styles.progressTrack}
+        >
           <View
             style={[
               styles.progressFill,
@@ -319,225 +338,291 @@ export const QuizScreen: React.FC<Props> = ({ navigation, route }) => {
           />
         </View>
 
-        <View style={styles.heartsRow}>
-          <Ionicons name="heart" size={20} color={colors.accent.primary} />
+        <View accessibilityLabel={`Sisa ${hearts} kesempatan`} style={styles.heartsRow}>
+          <Ionicons name="heart" size={iconSize.md} color={colors.accent.primary} />
           <Text style={styles.heartsText}>{hearts}</Text>
         </View>
       </View>
 
       <ScrollView contentContainerStyle={styles.body}>
-        <View style={styles.badgeRow}>
-          <View style={styles.typeBadge}>
-            <Text style={styles.typeBadgeText}>
-              {currentQuestion.type === 'word_bank'
-                ? 'Susun Kata'
-                : currentQuestion.type === 'fill_blank'
-                ? 'Lengkapi Kalimat'
-                : currentQuestion.type === 'matching'
-                ? 'Pasangkan Kartu'
-                : 'Tebak Audio'}
+        <View style={styles.inner}>
+          <View style={styles.badgeRow}>
+            <View style={styles.typeBadge}>
+              <Text numberOfLines={1} style={styles.typeBadgeText}>
+                {currentQuestion.type === 'word_bank'
+                  ? 'Susun Kata'
+                  : currentQuestion.type === 'fill_blank'
+                  ? 'Lengkapi Kalimat'
+                  : currentQuestion.type === 'matching'
+                  ? 'Pasangkan Kartu'
+                  : 'Tebak Audio'}
+              </Text>
+            </View>
+            <Text style={styles.questionCounter}>
+              Soal {currentIndex + 1} / {questions.length}
             </Text>
           </View>
-          <Text style={styles.questionCounter}>
-            Soal {currentIndex + 1} / {questions.length}
-          </Text>
-        </View>
 
-        <Text style={styles.prompt}>{currentQuestion.prompt}</Text>
+          <Text style={styles.prompt}>{currentQuestion.prompt}</Text>
 
-        {/* Tombol Putar Audio untuk Audio Guess atau Word Bank dengan audio */}
-        {currentQuestion.audio_clip_text || currentQuestion.audio_clip_url ? (
-          <Pressable onPress={handlePlayClip} style={styles.audioCard}>
-            <View style={styles.audioIconCircle}>
-              <Ionicons name="volume-high" size={20} color={colors.accent.primary} />
+          {/* Tombol Putar Audio */}
+          {currentQuestion.audio_clip_text || currentQuestion.audio_clip_url ? (
+            <Pressable
+              onPress={handlePlayClip}
+              accessibilityRole="button"
+              accessibilityLabel="Putar audio soal"
+              style={({ pressed }) => [styles.audioCard, pressed && styles.audioCardPressed]}
+            >
+              <View style={styles.audioIconCircle}>
+                <Ionicons name="volume-high" size={iconSize.md} color={colors.accent.primary} />
+              </View>
+              <Text style={styles.audioCardText}>Ketuk untuk mendengarkan audio soal</Text>
+            </Pressable>
+          ) : null}
+
+          {/* 1. WORD BANK */}
+          {currentQuestion.type === 'word_bank' ? (
+            <View>
+              <View style={styles.answerZone}>
+                {selectedWords.length === 0 ? (
+                  <Text style={styles.answerPlaceholder}>
+                    Ketuk kata di bawah untuk menyusun jawaban...
+                  </Text>
+                ) : (
+                  <View style={styles.chipWrap}>
+                    {selectedWords.map((wordIdx, pos) => {
+                      const word = (currentQuestion.options as string[])[wordIdx];
+                      return (
+                        <Pressable
+                          key={`${wordIdx}-${pos}`}
+                          disabled={!!feedback}
+                          onPress={() => {
+                            if (feedback) return;
+                            setSelectedWords((prev) =>
+                              prev.filter((_, i) => i !== pos)
+                            );
+                          }}
+                          accessibilityRole="button"
+                          accessibilityLabel={`Hapus kata ${word} dari jawaban`}
+                          hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
+                          style={({ pressed }) => [
+                            styles.wordChipSelected,
+                            pressed && !feedback && styles.chipPressed,
+                          ]}
+                        >
+                          <Text style={styles.wordChipSelectedText}>{word}</Text>
+                        </Pressable>
+                      );
+                    })}
+                  </View>
+                )}
+              </View>
+
+              <View style={styles.chipWrap}>
+                {(currentQuestion.options as string[]).map((word, idx) => {
+                  const used = selectedWords.includes(idx);
+                  return (
+                    <Pressable
+                      key={`${word}-${idx}`}
+                      disabled={used || !!feedback}
+                      onPress={() => setSelectedWords((prev) => [...prev, idx])}
+                      accessibilityRole="button"
+                      accessibilityLabel={`Pilih kata ${word}`}
+                      accessibilityState={{ disabled: used || !!feedback, selected: used }}
+                      hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
+                      style={({ pressed }) => [
+                        styles.wordChip,
+                        used && styles.wordChipUsed,
+                        pressed && !used && !feedback && styles.chipPressed,
+                      ]}
+                    >
+                      <Text style={[styles.wordChipText, used && styles.wordChipTextHidden]}>
+                        {word}
+                      </Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
             </View>
-            <Text style={styles.audioCardText}>Ketuk untuk mendengarkan audio soal</Text>
-          </Pressable>
-        ) : null}
+          ) : null}
 
-        {/* 1. WORD BANK */}
-        {currentQuestion.type === 'word_bank' ? (
-          <View>
-            <View style={styles.answerZone}>
-              {selectedWords.length === 0 ? (
-                <Text style={styles.answerPlaceholder}>
-                  Ketuk kata di bawah untuk menyusun jawaban...
-                </Text>
-              ) : (
-                <View style={styles.chipWrap}>
-                  {selectedWords.map((wordIdx, pos) => {
-                    const word = (currentQuestion.options as string[])[wordIdx];
-                    return (
-                      <Pressable
-                        key={`${wordIdx}-${pos}`}
-                        onPress={() => {
-                          if (feedback) return;
-                          setSelectedWords((prev) =>
-                            prev.filter((_, i) => i !== pos)
-                          );
-                        }}
-                        style={styles.wordChipSelected}
-                      >
-                        <Text style={styles.wordChipSelectedText}>{word}</Text>
-                      </Pressable>
-                    );
-                  })}
-                </View>
-              )}
-            </View>
-
-            <View style={styles.chipWrap}>
-              {(currentQuestion.options as string[]).map((word, idx) => {
-                const used = selectedWords.includes(idx);
+          {/* 2. FILL BLANK & AUDIO GUESS */}
+          {currentQuestion.type === 'fill_blank' ||
+          currentQuestion.type === 'audio_guess' ? (
+            <View style={styles.choiceList}>
+              {(currentQuestion.options as string[]).map((opt) => {
+                const active = selectedChoice === opt;
                 return (
                   <Pressable
-                    key={`${word}-${idx}`}
-                    disabled={used || !!feedback}
-                    onPress={() => setSelectedWords((prev) => [...prev, idx])}
-                    style={[styles.wordChip, used && styles.wordChipUsed]}
+                    key={opt}
+                    disabled={!!feedback}
+                    onPress={() => setSelectedChoice(opt)}
+                    accessibilityRole="button"
+                    accessibilityLabel={opt}
+                    accessibilityState={{ selected: active, disabled: !!feedback }}
+                    style={({ pressed }) => [
+                      styles.choiceCard,
+                      active && styles.choiceCardActive,
+                      pressed && !active && !feedback && styles.cardPressed,
+                    ]}
                   >
-                    <Text style={[styles.wordChipText, used && styles.wordChipTextUsed]}>
-                      {word}
+                    <Text style={[styles.choiceText, active && styles.choiceTextActive]}>
+                      {opt}
                     </Text>
                   </Pressable>
                 );
               })}
             </View>
-          </View>
-        ) : null}
+          ) : null}
 
-        {/* 2. FILL BLANK & AUDIO GUESS */}
-        {currentQuestion.type === 'fill_blank' ||
-        currentQuestion.type === 'audio_guess' ? (
-          <View style={styles.choiceList}>
-            {(currentQuestion.options as string[]).map((opt) => {
-              const active = selectedChoice === opt;
-              return (
-                <Pressable
-                  key={opt}
-                  disabled={!!feedback}
-                  onPress={() => setSelectedChoice(opt)}
-                  style={[styles.choiceCard, active && styles.choiceCardActive]}
-                >
-                  <Text style={[styles.choiceText, active && styles.choiceTextActive]}>
-                    {opt}
-                  </Text>
-                </Pressable>
-              );
-            })}
-          </View>
-        ) : null}
+          {/* 3. MATCHING PAIRS */}
+          {currentQuestion.type === 'matching' ? (
+            <View style={styles.matchingGrid}>
+              <View style={styles.matchingCol}>
+                {(currentQuestion.options as MatchingPair[]).map((pair) => {
+                  const isSelected = selectedLeft === pair.left;
+                  const pairedRight = matchedPairs[pair.left];
+                  return (
+                    <Pressable
+                      key={pair.left}
+                      disabled={!!feedback}
+                      onPress={() => {
+                        if (pairedRight && !isSelected) {
+                          setMatchedPairs((prev) => {
+                            const next = { ...prev };
+                            delete next[pair.left];
+                            return next;
+                          });
+                        }
+                        setSelectedLeft(pair.left);
+                      }}
+                      accessibilityRole="button"
+                      accessibilityLabel={
+                        pairedRight
+                          ? `${pair.left} dipasangkan dengan ${pairedRight}`
+                          : `Pilih ${pair.left}`
+                      }
+                      accessibilityState={{ selected: isSelected, disabled: !!feedback }}
+                      style={({ pressed }) => [
+                        styles.matchCard,
+                        isSelected && styles.matchCardActive,
+                        pairedRight ? styles.matchCardPaired : undefined,
+                        pressed && !feedback && styles.cardPressed,
+                      ]}
+                    >
+                      <View style={styles.matchHeadRow}>
+                        <Text style={[styles.matchText, { flex: 1 }]}>{pair.left}</Text>
+                        {pairedRight ? (
+                          <Ionicons
+                            name="checkmark-circle"
+                            size={iconSize.sm}
+                            color={colors.accent.primary}
+                          />
+                        ) : null}
+                      </View>
+                      {pairedRight ? (
+                        <Text style={styles.matchSub}>→ {pairedRight} (ketuk untuk ubah)</Text>
+                      ) : null}
+                    </Pressable>
+                  );
+                })}
+              </View>
 
-        {/* 3. MATCHING PAIRS */}
-        {currentQuestion.type === 'matching' ? (
-          <View style={styles.matchingGrid}>
-            <View style={styles.matchingCol}>
-              {(currentQuestion.options as MatchingPair[]).map((pair) => {
-                const isSelected = selectedLeft === pair.left;
-                const pairedRight = matchedPairs[pair.left];
-                return (
-                  <Pressable
-                    key={pair.left}
-                    disabled={!!feedback}
-                    onPress={() => {
-                      if (pairedRight && !isSelected) {
+              <View style={styles.matchingCol}>
+                {shuffledRightOptions.map((rightVal) => {
+                  const alreadyUsed = Object.values(matchedPairs).includes(rightVal);
+                  return (
+                    <Pressable
+                      key={rightVal}
+                      disabled={!!feedback || !selectedLeft}
+                      onPress={() => {
+                        if (!selectedLeft) return;
                         setMatchedPairs((prev) => {
                           const next = { ...prev };
-                          delete next[pair.left];
+                          for (const [k, v] of Object.entries(next)) {
+                            if (v === rightVal) delete next[k];
+                          }
+                          next[selectedLeft] = rightVal;
                           return next;
                         });
-                      }
-                      setSelectedLeft(pair.left);
-                    }}
-                    style={[
-                      styles.matchCard,
-                      isSelected && styles.matchCardActive,
-                      pairedRight ? styles.matchCardPaired : undefined,
-                    ]}
-                  >
-                    <Text style={styles.matchText}>{pair.left}</Text>
-                    {pairedRight ? (
-                      <Text style={styles.matchSub}>→ {pairedRight} (ketuk untuk ubah)</Text>
-                    ) : null}
-                  </Pressable>
-                );
-              })}
+                        setSelectedLeft(null);
+                      }}
+                      accessibilityRole="button"
+                      accessibilityLabel={`Pasangan ${rightVal}`}
+                      accessibilityState={{
+                        selected: alreadyUsed,
+                        disabled: !!feedback || !selectedLeft,
+                      }}
+                      style={({ pressed }) => [
+                        styles.matchCard,
+                        alreadyUsed && styles.matchCardPaired,
+                        pressed && !feedback && selectedLeft && styles.cardPressed,
+                      ]}
+                    >
+                      <View style={styles.matchHeadRow}>
+                        <Text style={[styles.matchText, { flex: 1 }]}>{rightVal}</Text>
+                        {alreadyUsed ? (
+                          <Ionicons
+                            name="link-outline"
+                            size={iconSize.sm}
+                            color={colors.accent.primary}
+                          />
+                        ) : null}
+                      </View>
+                    </Pressable>
+                  );
+                })}
+              </View>
             </View>
-
-            <View style={styles.matchingCol}>
-              {shuffledRightOptions.map((rightVal) => {
-                const alreadyUsed = Object.values(matchedPairs).includes(rightVal);
-                return (
-                  <Pressable
-                    key={rightVal}
-                    disabled={!!feedback || !selectedLeft}
-                    onPress={() => {
-                      if (!selectedLeft) return;
-                      setMatchedPairs((prev) => {
-                        const next = { ...prev };
-                        // Hapus pasangan lama jika nilai kanan ini sebelumnya dipakai kartu kiri lain
-                        for (const [k, v] of Object.entries(next)) {
-                          if (v === rightVal) delete next[k];
-                        }
-                        next[selectedLeft] = rightVal;
-                        return next;
-                      });
-                      setSelectedLeft(null);
-                    }}
-                    style={[
-                      styles.matchCard,
-                      alreadyUsed && styles.matchCardPaired,
-                    ]}
-                  >
-                    <Text style={styles.matchText}>{rightVal}</Text>
-                  </Pressable>
-                );
-              })}
-            </View>
-          </View>
-        ) : null}
+          ) : null}
+        </View>
       </ScrollView>
 
       {/* Footer: Tombol Periksa ATAU Panel Umpan Balik Instan */}
       {feedback ? (
         <View
+          accessibilityLiveRegion="polite"
           style={[
             styles.feedbackPanel,
             feedback.isCorrect ? styles.feedbackSuccess : styles.feedbackError,
           ]}
         >
-          <View style={styles.feedbackHead}>
-            <Ionicons
-              name={feedback.isCorrect ? 'checkmark-circle' : 'close-circle'}
-              size={22}
-              color={feedback.isCorrect ? colors.status.success : colors.status.error}
+          <View style={styles.inner}>
+            <View style={styles.feedbackHead}>
+              <Ionicons
+                name={feedback.isCorrect ? 'checkmark-circle' : 'close-circle'}
+                size={22}
+                color={feedback.isCorrect ? colors.status.success : colors.status.error}
+              />
+              <Text
+                style={[
+                  styles.feedbackTitle,
+                  {
+                    color: feedback.isCorrect
+                      ? colors.status.success
+                      : colors.status.error,
+                  },
+                ]}
+              >
+                {feedback.isCorrect ? 'Jawaban Tepat!' : 'Belum Tepat'}
+              </Text>
+            </View>
+            <Text style={styles.feedbackText}>{feedback.explanation}</Text>
+            <Button
+              title={
+                currentIndex + 1 >= questions.length || hearts === 0
+                  ? 'Lihat Ringkasan'
+                  : 'Lanjut'
+              }
+              onPress={handleNext}
             />
-            <Text
-              style={[
-                styles.feedbackTitle,
-                {
-                  color: feedback.isCorrect
-                    ? colors.status.success
-                    : colors.status.error,
-                },
-              ]}
-            >
-              {feedback.isCorrect ? 'Jawaban Tepat!' : 'Belum Tepat'}
-            </Text>
           </View>
-          <Text style={styles.feedbackText}>{feedback.explanation}</Text>
-          <Button
-            title={
-              currentIndex + 1 >= questions.length || hearts === 0
-                ? 'Lihat Ringkasan'
-                : 'Lanjut'
-            }
-            onPress={handleNext}
-          />
         </View>
       ) : (
         <View style={styles.footerBar}>
-          <Button title="Periksa" onPress={handleCheck} disabled={!canCheck} />
+          <View style={styles.inner}>
+            <Button title="Periksa" onPress={handleCheck} disabled={!canCheck} />
+          </View>
         </View>
       )}
     </SafeAreaView>
@@ -551,16 +636,20 @@ const styles = StyleSheet.create({
   },
   topBar: {
     height: 56,
-    paddingHorizontal: spacing.lg,
+    paddingHorizontal: spacing.md,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
+    gap: 10,
   },
   closeBtn: {
-    width: 40,
-    height: 40,
+    width: touchTarget.min,
+    height: touchTarget.min,
+    borderRadius: radius.button,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  closeBtnPressed: {
+    backgroundColor: colors.bg.surface,
   },
   progressTrack: {
     flex: 1,
@@ -578,6 +667,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
+    paddingHorizontal: 6,
   },
   heartsText: {
     fontSize: 15,
@@ -588,6 +678,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.screenHorizontal,
     paddingTop: spacing.md,
     paddingBottom: 24,
+  },
+  inner: {
+    width: '100%',
+    maxWidth: layout.maxContentWidth,
+    alignSelf: 'center',
   },
   badgeRow: {
     flexDirection: 'row',
@@ -620,12 +715,17 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
+    minHeight: touchTarget.min,
     padding: 14,
     borderRadius: radius.card,
     borderWidth: 1,
     borderColor: colors.border.default,
     backgroundColor: colors.bg.surface,
     marginBottom: 18,
+  },
+  audioCardPressed: {
+    backgroundColor: colors.accent.soft,
+    borderColor: colors.accent.primary,
   },
   audioIconCircle: {
     width: 38,
@@ -658,10 +758,10 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   wordChip: {
-    minHeight: 42,
+    minHeight: 44,
     paddingHorizontal: 14,
     borderRadius: radius.button,
-    borderWidth: 1,
+    borderWidth: 1.5,
     borderColor: colors.border.default,
     backgroundColor: colors.bg.canvas,
     alignItems: 'center',
@@ -670,17 +770,21 @@ const styles = StyleSheet.create({
   wordChipUsed: {
     backgroundColor: colors.bg.surface,
     borderColor: colors.border.default,
+    borderStyle: 'dashed',
+  },
+  chipPressed: {
+    backgroundColor: colors.accent.soft,
   },
   wordChipText: {
     fontSize: 15,
     fontWeight: '500',
     color: colors.text.primary,
   },
-  wordChipTextUsed: {
-    color: colors.border.default,
+  wordChipTextHidden: {
+    opacity: 0,
   },
   wordChipSelected: {
-    minHeight: 42,
+    minHeight: 44,
     paddingHorizontal: 14,
     borderRadius: radius.button,
     borderWidth: 1.5,
@@ -702,15 +806,17 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 14,
     borderRadius: radius.card,
-    borderWidth: 1,
+    borderWidth: 1.5,
     borderColor: colors.border.default,
     backgroundColor: colors.bg.canvas,
     justifyContent: 'center',
   },
   choiceCardActive: {
-    borderWidth: 1.5,
     borderColor: colors.accent.primary,
     backgroundColor: colors.accent.soft,
+  },
+  cardPressed: {
+    backgroundColor: colors.bg.surface,
   },
   choiceText: {
     fontSize: 15,
@@ -729,22 +835,26 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   matchCard: {
-    minHeight: 56,
+    minHeight: 58,
     padding: 12,
     borderRadius: radius.button,
-    borderWidth: 1,
+    borderWidth: 1.5,
     borderColor: colors.border.default,
     backgroundColor: colors.bg.canvas,
     justifyContent: 'center',
   },
   matchCardActive: {
-    borderWidth: 1.5,
     borderColor: colors.accent.primary,
     backgroundColor: colors.accent.soft,
   },
   matchCardPaired: {
     borderColor: colors.accent.primary,
     backgroundColor: colors.bg.surface,
+  },
+  matchHeadRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
   },
   matchText: {
     fontSize: 14,
@@ -766,7 +876,6 @@ const styles = StyleSheet.create({
     padding: spacing.screenHorizontal,
     borderTopWidth: 1,
     borderTopColor: colors.border.default,
-    gap: 10,
   },
   feedbackSuccess: {
     backgroundColor: colors.status.successBg,
@@ -778,6 +887,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
+    marginBottom: 8,
   },
   feedbackTitle: {
     fontSize: 16,
@@ -787,6 +897,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 20,
     color: colors.text.primary,
+    marginBottom: 12,
   },
   emptyWrap: {
     flex: 1,
@@ -803,6 +914,11 @@ const styles = StyleSheet.create({
     flex: 1,
     padding: spacing.screenHorizontal,
     justifyContent: 'center',
+    alignItems: 'center',
+  },
+  summaryInner: {
+    width: '100%',
+    maxWidth: layout.maxContentWidth,
     alignItems: 'center',
   },
   summaryIcon: {

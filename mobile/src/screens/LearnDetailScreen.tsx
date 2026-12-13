@@ -26,7 +26,15 @@ import {
 } from '../db/database';
 import type { RootStackParamList } from '../navigation/types';
 import { downloadTopicAudio } from '../services/storage';
-import { colors, radius, spacing, typography } from '../theme/tokens';
+import {
+  colors,
+  iconSize,
+  layout,
+  radius,
+  spacing,
+  touchTarget,
+  typography,
+} from '../theme/tokens';
 import type { Subject, Topic, UserProgress } from '../types';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'LearnDetail'>;
@@ -213,8 +221,10 @@ export const LearnDetailScreen: React.FC<Props> = ({ navigation, route }) => {
           <Pressable
             onPress={handleToggleBookmark}
             accessibilityRole="button"
-            accessibilityLabel="Simpan bookmark"
-            style={styles.iconBtn}
+            accessibilityLabel={progress?.is_bookmarked ? 'Hapus bookmark' : 'Simpan bookmark'}
+            accessibilityState={{ selected: Boolean(progress?.is_bookmarked) }}
+            hitSlop={touchTarget.hitSlop}
+            style={({ pressed }) => [styles.iconBtn, pressed && styles.iconBtnPressed]}
           >
             <Ionicons
               name={progress?.is_bookmarked ? 'bookmark' : 'bookmark-outline'}
@@ -234,173 +244,219 @@ export const LearnDetailScreen: React.FC<Props> = ({ navigation, route }) => {
           { paddingBottom: currentTopic ? 104 : 36 },
         ]}
       >
-        <View style={styles.badge}>
-          <Text style={styles.badgeText}>{subject?.title || 'Materi'}</Text>
-        </View>
-
-        <Text style={styles.title}>{topic.title}</Text>
-        <Text style={styles.meta}>
-          {topic.education_levels.join(', ')} • {topic.read_minutes} mnt baca •{' '}
-          {topic.sections.length} bagian
-        </Text>
-
-        {/* Tombol Dengarkan Materi + Status / Unduh Audio Nyata */}
-        <View style={styles.audioActionRow}>
-          <Pressable
-            onPress={handleListen}
-            style={({ pressed }) => [
-              styles.listenBtn,
-              pressed && styles.listenBtnPressed,
-            ]}
-          >
-            <Ionicons
-              name={isThisTopicPlaying ? 'pause-circle-outline' : 'volume-high-outline'}
-              size={20}
-              color={colors.accent.primary}
-            />
-            <Text style={styles.listenBtnText}>
-              {isThisTopicPlaying
-                ? 'Jeda Narasi'
-                : isThisTopicActive
-                ? 'Lanjutkan Narasi'
-                : hasRemoteAudioFile
-                ? `Dengarkan Materi • ${formatDuration(topic.audio_duration)}`
-                : 'Dengarkan Narasi'}
+        <View style={styles.inner}>
+          <View style={styles.badge}>
+            <Text numberOfLines={1} style={styles.badgeText}>
+              {subject?.title || 'Materi'}
             </Text>
-          </Pressable>
+          </View>
 
-          {hasRemoteAudioFile ? (
+          <Text style={styles.title}>{topic.title}</Text>
+          <Text style={styles.meta}>
+            {topic.education_levels.join(', ')} • {topic.read_minutes} mnt baca •{' '}
+            {topic.sections.length} bagian
+          </Text>
+
+          {/* Tombol Dengarkan Materi + Status / Unduh Audio Nyata */}
+          <View style={styles.audioActionRow}>
             <Pressable
-              onPress={handleDownloadAudio}
-              disabled={downloadingAudio}
+              onPress={handleListen}
               accessibilityRole="button"
-              accessibilityLabel="Unduh audio offline"
-              style={styles.downloadIconBtn}
+              accessibilityLabel={
+                isThisTopicPlaying ? 'Jeda narasi materi' : 'Dengarkan narasi materi'
+              }
+              style={({ pressed }) => [
+                styles.listenBtn,
+                pressed && styles.listenBtnPressed,
+              ]}
             >
               <Ionicons
-                name={progress?.audio_local_uri ? 'checkmark-done-outline' : 'download-outline'}
-                size={20}
+                name={isThisTopicPlaying ? 'pause-circle-outline' : 'volume-high-outline'}
+                size={iconSize.md}
                 color={colors.accent.primary}
               />
+              <Text style={styles.listenBtnText}>
+                {isThisTopicPlaying
+                  ? 'Jeda Narasi'
+                  : isThisTopicActive
+                  ? 'Lanjutkan Narasi'
+                  : hasRemoteAudioFile
+                  ? `Dengarkan Materi • ${formatDuration(topic.audio_duration)}`
+                  : 'Dengarkan Narasi'}
+              </Text>
             </Pressable>
-          ) : (
-            <View style={styles.ttsBadge}>
-              <Ionicons name="mic-outline" size={14} color={colors.accent.primary} />
-              <Text style={styles.ttsBadgeText}>TTS Offline</Text>
-            </View>
-          )}
-        </View>
 
-        {/* Uraian Materi Terstruktur + Sorotan Paragraf Aktif + Dengarkan per Bagian */}
-        <View style={styles.sectionList}>
-          {topic.sections.map((sec, idx) => {
-            const highlighted = isThisTopicActive && activeSectionId === sec.id;
-            return (
-              <View
-                key={sec.id}
-                onLayout={(e) => {
-                  sectionOffsetsRef.current[sec.id] = e.nativeEvent.layout.y;
-                }}
-                style={[styles.sectionBlock, highlighted && styles.sectionHighlighted]}
+            {hasRemoteAudioFile ? (
+              <Pressable
+                onPress={handleDownloadAudio}
+                disabled={downloadingAudio}
+                accessibilityRole="button"
+                accessibilityLabel={
+                  progress?.audio_local_uri ? 'Audio sudah tersimpan offline' : 'Unduh audio offline'
+                }
+                accessibilityState={{ disabled: downloadingAudio }}
+                hitSlop={touchTarget.hitSlop}
+                style={({ pressed }) => [
+                  styles.downloadIconBtn,
+                  pressed && styles.downloadBtnPressed,
+                ]}
               >
-                <View style={styles.sectionHeadRow}>
-                  <Text style={styles.sectionHeading}>{sec.heading}</Text>
-                  <Pressable
-                    onPress={() => {
-                      playSection(topic, idx, progress?.audio_local_uri).catch(() => undefined);
-                      markSectionsRead([sec.id]).catch(() => undefined);
-                    }}
-                    accessibilityRole="button"
-                    accessibilityLabel={`Dengarkan bagian ${sec.heading}`}
-                    hitSlop={8}
-                    style={styles.sectionPlayBtn}
-                  >
-                    <Ionicons
-                      name={highlighted && isPlaying ? 'volume-high' : 'volume-medium-outline'}
-                      size={18}
-                      color={colors.accent.primary}
-                    />
-                  </Pressable>
-                </View>
-                <Text style={styles.sectionBody}>{sec.body}</Text>
+                <Ionicons
+                  name={progress?.audio_local_uri ? 'checkmark-done-outline' : 'download-outline'}
+                  size={iconSize.md}
+                  color={colors.accent.primary}
+                />
+              </Pressable>
+            ) : (
+              <View style={styles.ttsBadge}>
+                <Ionicons name="mic-outline" size={iconSize.xs} color={colors.accent.primary} />
+                <Text numberOfLines={1} style={styles.ttsBadgeText}>
+                  TTS Offline
+                </Text>
               </View>
-            );
-          })}
-        </View>
+            )}
+          </View>
 
-        {/* Linimasa Khusus Sejarah */}
-        {topic.timeline && topic.timeline.length > 0 ? (
-          <Card surface style={styles.extraCard}>
-            <Text style={styles.extraTitle}>Linimasa Kronologis</Text>
-            <View style={styles.timelineList}>
-              {topic.timeline.map((item, idx) => (
-                <View key={idx} style={styles.timelineItem}>
-                  <View style={styles.timelineDot} />
-                  <View style={{ flex: 1 }}>
-                    <Text style={styles.timelineYear}>{item.year}</Text>
-                    <Text style={styles.timelineEvent}>{item.event}</Text>
+          {/* Uraian Materi Terstruktur + Sorotan Tanpa Pergeseran Layout */}
+          <View style={styles.sectionList}>
+            {topic.sections.map((sec, idx) => {
+              const highlighted = isThisTopicActive && activeSectionId === sec.id;
+              return (
+                <View
+                  key={sec.id}
+                  onLayout={(e) => {
+                    sectionOffsetsRef.current[sec.id] = e.nativeEvent.layout.y;
+                  }}
+                  style={[styles.sectionBlock, highlighted && styles.sectionHighlighted]}
+                >
+                  <View style={styles.sectionHeadRow}>
+                    <Text style={styles.sectionHeading}>{sec.heading}</Text>
+                    <Pressable
+                      onPress={() => {
+                        playSection(topic, idx, progress?.audio_local_uri).catch(() => undefined);
+                        markSectionsRead([sec.id]).catch(() => undefined);
+                      }}
+                      accessibilityRole="button"
+                      accessibilityLabel={`Dengarkan bagian ${sec.heading}`}
+                      hitSlop={touchTarget.hitSlop}
+                      style={({ pressed }) => [
+                        styles.sectionPlayBtn,
+                        pressed && styles.sectionPlayBtnPressed,
+                      ]}
+                    >
+                      <Ionicons
+                        name={highlighted && isPlaying ? 'volume-high' : 'volume-medium-outline'}
+                        size={18}
+                        color={colors.accent.primary}
+                      />
+                    </Pressable>
                   </View>
+                  <Text style={styles.sectionBody}>{sec.body}</Text>
                 </View>
-              ))}
-            </View>
-          </Card>
-        ) : null}
+              );
+            })}
+          </View>
 
-        {/* Kosakata & Pelafalan Interaktif */}
-        {topic.vocabulary && topic.vocabulary.length > 0 ? (
-          <Card surface style={styles.extraCard}>
-            <Text style={styles.extraTitle}>Kosakata & Pelafalan</Text>
-            <View style={styles.vocabList}>
-              {topic.vocabulary.map((v, idx) => (
-                <View key={idx} style={styles.vocabRow}>
-                  <Pressable
-                    onPress={() => handlePronounceVocab(v.term, v.lang)}
-                    accessibilityRole="button"
-                    accessibilityLabel={`Dengarkan pelafalan ${v.term}`}
-                    style={styles.vocabSpeakBtn}
-                  >
-                    <Ionicons name="volume-medium-outline" size={18} color={colors.accent.primary} />
-                  </Pressable>
-                  <View style={{ flex: 1 }}>
-                    <Text style={styles.vocabTerm}>{v.term}</Text>
-                    <Text style={styles.vocabPron}>{v.pronunciation}</Text>
+          {/* Linimasa Khusus Sejarah */}
+          {topic.timeline && topic.timeline.length > 0 ? (
+            <Card surface style={styles.extraCard}>
+              <Text style={styles.extraTitle}>Linimasa Kronologis</Text>
+              <View style={styles.timelineList}>
+                {topic.timeline.map((item, idx) => (
+                  <View key={idx} style={styles.timelineItem}>
+                    <View style={styles.timelineDot} />
+                    <View style={{ flex: 1 }}>
+                      <Text style={styles.timelineYear}>{item.year}</Text>
+                      <Text style={styles.timelineEvent}>{item.event}</Text>
+                    </View>
                   </View>
-                  <Text style={styles.vocabMeaning}>{v.meaning}</Text>
-                </View>
-              ))}
-            </View>
-          </Card>
-        ) : null}
-
-        {/* Aksi Akhir Materi */}
-        <View style={styles.footerActions}>
-          <Button
-            title={`Mulai Kuis Interaktif (${quizCount} Soal)`}
-            onPress={() => navigation.navigate('Quiz', { topicId: topic.id })}
-            leftIcon={<Ionicons name="help-circle-outline" size={20} color={colors.text.inverse} />}
-          />
-
-          <Button
-            title={progress?.is_completed ? 'Materi Ditandai Selesai' : 'Tandai Materi Selesai'}
-            variant="secondary"
-            onPress={handleToggleCompleted}
-            leftIcon={
-              <Ionicons
-                name={progress?.is_completed ? 'checkmark-circle' : 'checkmark-circle-outline'}
-                size={20}
-                color={colors.accent.primary}
-              />
-            }
-          />
-
-          {nextTopic ? (
-            <Button
-              title={`Materi Berikutnya: ${nextTopic.title}`}
-              variant="ghost"
-              onPress={() => navigation.replace('LearnDetail', { topicId: nextTopic.id })}
-              leftIcon={<Ionicons name="arrow-forward-circle-outline" size={20} color={colors.accent.primary} />}
-            />
+                ))}
+              </View>
+            </Card>
           ) : null}
+
+          {/* Kosakata & Pelafalan Interaktif */}
+          {topic.vocabulary && topic.vocabulary.length > 0 ? (
+            <Card surface style={styles.extraCard}>
+              <Text style={styles.extraTitle}>Kosakata & Pelafalan</Text>
+              <View style={styles.vocabList}>
+                {topic.vocabulary.map((v, idx) => (
+                  <View
+                    key={idx}
+                    style={[
+                      styles.vocabRow,
+                      idx === (topic.vocabulary?.length ?? 0) - 1 && styles.vocabRowLast,
+                    ]}
+                  >
+                    <Pressable
+                      onPress={() => handlePronounceVocab(v.term, v.lang)}
+                      accessibilityRole="button"
+                      accessibilityLabel={`Dengarkan pelafalan ${v.term}`}
+                      hitSlop={touchTarget.hitSlop}
+                      style={({ pressed }) => [
+                        styles.vocabSpeakBtn,
+                        pressed && styles.vocabSpeakBtnPressed,
+                      ]}
+                    >
+                      <Ionicons name="volume-medium-outline" size={18} color={colors.accent.primary} />
+                    </Pressable>
+                    <View style={{ flex: 1 }}>
+                      <Text style={styles.vocabTerm}>{v.term}</Text>
+                      <Text style={styles.vocabPron}>{v.pronunciation}</Text>
+                    </View>
+                    <Text style={styles.vocabMeaning}>{v.meaning}</Text>
+                  </View>
+                ))}
+              </View>
+            </Card>
+          ) : null}
+
+          {/* Aksi Akhir Materi */}
+          <View style={styles.footerActions}>
+            <Button
+              title={`Mulai Kuis Interaktif (${quizCount} Soal)`}
+              onPress={() => navigation.navigate('Quiz', { topicId: topic.id })}
+              leftIcon={
+                <Ionicons
+                  name="help-circle-outline"
+                  size={iconSize.md}
+                  color={colors.text.inverse}
+                />
+              }
+            />
+
+            <Button
+              title={progress?.is_completed ? 'Materi Ditandai Selesai' : 'Tandai Materi Selesai'}
+              variant="secondary"
+              onPress={handleToggleCompleted}
+              leftIcon={
+                <Ionicons
+                  name={progress?.is_completed ? 'checkmark-circle' : 'checkmark-circle-outline'}
+                  size={iconSize.md}
+                  color={colors.accent.primary}
+                />
+              }
+            />
+
+            {nextTopic ? (
+              <Pressable
+                onPress={() => navigation.replace('LearnDetail', { topicId: nextTopic.id })}
+                accessibilityRole="button"
+                accessibilityLabel={`Materi berikutnya: ${nextTopic.title}`}
+                style={({ pressed }) => [styles.nextCard, pressed && styles.nextCardPressed]}
+              >
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.nextCaption}>Materi Berikutnya</Text>
+                  <Text style={styles.nextTitle}>{nextTopic.title}</Text>
+                </View>
+                <Ionicons
+                  name="arrow-forward-circle-outline"
+                  size={iconSize.lg}
+                  color={colors.accent.primary}
+                />
+              </Pressable>
+            ) : null}
+          </View>
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -418,14 +474,23 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   iconBtn: {
-    width: 48,
-    height: 48,
+    width: touchTarget.min,
+    height: touchTarget.min,
+    borderRadius: radius.button,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  iconBtnPressed: {
+    backgroundColor: colors.accent.soft,
   },
   content: {
     paddingHorizontal: spacing.screenHorizontal,
     paddingTop: spacing.lg,
+  },
+  inner: {
+    width: '100%',
+    maxWidth: layout.maxContentWidth,
+    alignSelf: 'center',
   },
   badge: {
     alignSelf: 'flex-start',
@@ -455,16 +520,16 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     flexWrap: 'wrap',
     gap: 10,
-    marginBottom: 22,
+    marginBottom: 20,
   },
   listenBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    minHeight: 44,
+    minHeight: touchTarget.min,
     paddingHorizontal: 16,
     borderRadius: radius.button,
-    borderWidth: 1,
+    borderWidth: 1.5,
     borderColor: colors.accent.primary,
     backgroundColor: colors.bg.canvas,
   },
@@ -477,14 +542,18 @@ const styles = StyleSheet.create({
     color: colors.accent.primary,
   },
   downloadIconBtn: {
-    width: 44,
-    height: 44,
+    width: touchTarget.min,
+    height: touchTarget.min,
     borderRadius: radius.button,
     borderWidth: 1,
     borderColor: colors.border.default,
     backgroundColor: colors.bg.surface,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  downloadBtnPressed: {
+    backgroundColor: colors.accent.soft,
+    borderColor: colors.accent.primary,
   },
   ttsBadge: {
     flexDirection: 'row',
@@ -503,16 +572,18 @@ const styles = StyleSheet.create({
     color: colors.accent.primary,
   },
   sectionList: {
-    gap: 16,
+    gap: 12,
     marginBottom: 20,
   },
   sectionBlock: {
-    padding: 6,
-    borderRadius: radius.button,
+    padding: 12,
+    borderRadius: radius.card,
+    borderWidth: 1,
+    borderColor: 'transparent',
   },
   sectionHighlighted: {
     backgroundColor: colors.accent.soft,
-    padding: 12,
+    borderColor: colors.border.default,
   },
   sectionHeadRow: {
     flexDirection: 'row',
@@ -526,14 +597,18 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   sectionPlayBtn: {
-    width: 34,
-    height: 34,
-    borderRadius: 17,
+    width: 40,
+    height: 40,
+    borderRadius: 20,
     backgroundColor: colors.bg.surface,
     borderWidth: 1,
     borderColor: colors.border.default,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  sectionPlayBtnPressed: {
+    backgroundColor: colors.accent.soft,
+    borderColor: colors.accent.primary,
   },
   sectionBody: {
     ...typography.body,
@@ -572,26 +647,32 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
   vocabList: {
-    gap: 10,
+    gap: 4,
   },
   vocabRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: 10,
-    paddingVertical: 8,
+    paddingVertical: 10,
     borderBottomWidth: 1,
     borderBottomColor: colors.border.default,
   },
+  vocabRowLast: {
+    borderBottomWidth: 0,
+  },
   vocabSpeakBtn: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
+    width: 40,
+    height: 40,
+    borderRadius: 20,
     backgroundColor: colors.accent.soft,
     borderWidth: 1,
     borderColor: colors.border.default,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  vocabSpeakBtnPressed: {
+    borderColor: colors.accent.primary,
   },
   vocabTerm: {
     fontSize: 15,
@@ -611,5 +692,29 @@ const styles = StyleSheet.create({
   footerActions: {
     gap: 12,
     marginTop: 8,
+  },
+  nextCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    padding: spacing.lg,
+    borderRadius: radius.card,
+    borderWidth: 1,
+    borderColor: colors.border.default,
+    backgroundColor: colors.bg.surface,
+    minHeight: 64,
+  },
+  nextCardPressed: {
+    backgroundColor: colors.accent.soft,
+    borderColor: colors.accent.primary,
+  },
+  nextCaption: {
+    ...typography.caption,
+    color: colors.accent.primary,
+    fontWeight: '600',
+    marginBottom: 2,
+  },
+  nextTitle: {
+    ...typography.label,
   },
 });

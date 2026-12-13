@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, spacing, typography } from '../theme/tokens';
+import { colors, iconSize, radius, spacing, touchTarget, typography } from '../theme/tokens';
 
 interface HeaderProps {
   title: string;
@@ -18,9 +18,10 @@ export const Header: React.FC<HeaderProps> = ({ title, onBack, rightElement }) =
             onPress={onBack}
             accessibilityRole="button"
             accessibilityLabel="Kembali"
-            style={styles.iconBtn}
+            hitSlop={touchTarget.hitSlop}
+            style={({ pressed }) => [styles.iconBtn, pressed && styles.iconBtnPressed]}
           >
-            <Ionicons name="arrow-back" size={22} color={colors.accent.primary} />
+            <Ionicons name="arrow-back" size={iconSize.lg} color={colors.accent.primary} />
           </Pressable>
         ) : null}
       </View>
@@ -46,7 +47,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   side: {
-    width: 48,
+    width: touchTarget.min,
     alignItems: 'flex-start',
     justifyContent: 'center',
   },
@@ -54,10 +55,14 @@ const styles = StyleSheet.create({
     alignItems: 'flex-end',
   },
   iconBtn: {
-    width: 48,
-    height: 48,
+    width: touchTarget.min,
+    height: touchTarget.min,
+    borderRadius: radius.button,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  iconBtnPressed: {
+    backgroundColor: colors.accent.soft,
   },
   title: {
     flex: 1,

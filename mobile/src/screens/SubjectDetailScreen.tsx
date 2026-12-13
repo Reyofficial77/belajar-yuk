@@ -14,7 +14,7 @@ import {
   getTopicsBySubject,
 } from '../db/database';
 import type { RootStackParamList } from '../navigation/types';
-import { colors, radius, spacing, typography } from '../theme/tokens';
+import { colors, iconSize, layout, radius, spacing, typography } from '../theme/tokens';
 import type { Subject, Topic, UserProgress } from '../types';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'SubjectDetail'>;
@@ -100,109 +100,146 @@ export const SubjectDetailScreen: React.FC<Props> = ({ navigation, route }) => {
           { paddingBottom: currentTopic ? 96 : 28 },
         ]}
       >
-        {profile?.education_level ? (
-          <View style={styles.levelFilterRow}>
-            <Pressable
-              onPress={() => setFilterByMyLevel(false)}
-              style={[styles.levelToggle, !filterByMyLevel && styles.levelToggleActive]}
-            >
-              <Text
-                style={[
-                  styles.levelToggleText,
-                  !filterByMyLevel && styles.levelToggleTextActive,
+        <View style={styles.inner}>
+          {profile?.education_level ? (
+            <View style={styles.levelFilterRow}>
+              <Pressable
+                onPress={() => setFilterByMyLevel(false)}
+                accessibilityRole="button"
+                accessibilityLabel="Tampilkan semua jenjang"
+                accessibilityState={{ selected: !filterByMyLevel }}
+                hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
+                style={({ pressed }) => [
+                  styles.levelToggle,
+                  !filterByMyLevel && styles.levelToggleActive,
+                  pressed && filterByMyLevel && styles.pillPressed,
                 ]}
               >
-                Semua Jenjang
-              </Text>
-            </Pressable>
-            <Pressable
-              onPress={() => setFilterByMyLevel(true)}
-              style={[styles.levelToggle, filterByMyLevel && styles.levelToggleActive]}
-            >
-              <Text
-                style={[
-                  styles.levelToggleText,
-                  filterByMyLevel && styles.levelToggleTextActive,
-                ]}
-              >
-                Sesuai Jenjang ({profile.education_level})
-              </Text>
-            </Pressable>
-          </View>
-        ) : null}
-
-        {subjects.length > 1 ? (
-          <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={styles.subTabs}
-          >
-            {subjects.map((sub) => {
-              const active = sub.id === selectedSubject?.id;
-              return (
-                <Pressable
-                  key={sub.id}
-                  onPress={() => loadTopicsForSubject(sub, filterByMyLevel)}
-                  style={[styles.subPill, active && styles.subPillActive]}
+                <Text
+                  numberOfLines={1}
+                  style={[
+                    styles.levelToggleText,
+                    !filterByMyLevel && styles.levelToggleTextActive,
+                  ]}
                 >
-                  <Text style={[styles.subPillText, active && styles.subPillTextActive]}>
-                    {sub.title}
-                  </Text>
-                </Pressable>
-              );
-            })}
-          </ScrollView>
-        ) : null}
-
-        {selectedSubject ? (
-          <View style={styles.subjectBanner}>
-            <Text style={styles.subjectTitle}>{selectedSubject.title}</Text>
-            <Text style={styles.subjectSub}>{selectedSubject.subtitle}</Text>
-            <View style={styles.progressWrap}>
-              <View style={styles.progressTrack}>
-                <View style={[styles.progressFill, { width: `${completionPct}%` }]} />
-              </View>
-              <Text style={styles.progressCaption}>
-                {completedInSubject} dari {topics.length} materi selesai ({completionPct}%)
-              </Text>
-            </View>
-          </View>
-        ) : null}
-
-        <View style={styles.topicList}>
-          {topics.map(({ topic, progress }, index) => (
-            <Pressable
-              key={topic.id}
-              onPress={() => navigation.navigate('LearnDetail', { topicId: topic.id })}
-              style={({ pressed }) => [styles.topicCard, pressed && styles.topicCardPressed]}
-            >
-              <View style={styles.topicNum}>
-                <Text style={styles.topicNumText}>{index + 1}</Text>
-              </View>
-              <View style={{ flex: 1 }}>
-                <Text style={styles.topicTitle}>{topic.title}</Text>
-                <Text numberOfLines={2} style={styles.topicSummary}>
-                  {topic.summary}
+                  Semua Jenjang
                 </Text>
-                <View style={styles.metaRow}>
-                  <Text style={styles.metaText}>
-                    {topic.read_minutes} mnt • {topic.sections.length} bagian
-                  </Text>
-                  <Text style={styles.metaText}>{topic.education_levels.join(', ')}</Text>
-                  {progress.is_completed ? (
-                    <View style={styles.doneBadge}>
-                      <Ionicons name="checkmark-circle" size={14} color={colors.status.success} />
-                      <Text style={styles.doneText}>Selesai</Text>
-                    </View>
-                  ) : null}
-                  {progress.quiz_best_score > 0 ? (
-                    <Text style={styles.scoreText}>Skor Kuis: {progress.quiz_best_score}%</Text>
-                  ) : null}
+              </Pressable>
+              <Pressable
+                onPress={() => setFilterByMyLevel(true)}
+                accessibilityRole="button"
+                accessibilityLabel={`Filter jenjang ${profile.education_level}`}
+                accessibilityState={{ selected: filterByMyLevel }}
+                hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
+                style={({ pressed }) => [
+                  styles.levelToggle,
+                  filterByMyLevel && styles.levelToggleActive,
+                  pressed && !filterByMyLevel && styles.pillPressed,
+                ]}
+              >
+                <Text
+                  numberOfLines={1}
+                  style={[
+                    styles.levelToggleText,
+                    filterByMyLevel && styles.levelToggleTextActive,
+                  ]}
+                >
+                  Sesuai Jenjang ({profile.education_level})
+                </Text>
+              </Pressable>
+            </View>
+          ) : null}
+
+          {subjects.length > 1 ? (
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={styles.subTabs}
+            >
+              {subjects.map((sub) => {
+                const active = sub.id === selectedSubject?.id;
+                return (
+                  <Pressable
+                    key={sub.id}
+                    onPress={() => loadTopicsForSubject(sub, filterByMyLevel)}
+                    accessibilityRole="button"
+                    accessibilityLabel={sub.title}
+                    accessibilityState={{ selected: active }}
+                    hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
+                    style={({ pressed }) => [
+                      styles.subPill,
+                      active && styles.subPillActive,
+                      pressed && !active && styles.pillPressed,
+                    ]}
+                  >
+                    <Text
+                      numberOfLines={1}
+                      style={[styles.subPillText, active && styles.subPillTextActive]}
+                    >
+                      {sub.title}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </ScrollView>
+          ) : null}
+
+          {selectedSubject ? (
+            <View style={styles.subjectBanner}>
+              <Text style={styles.subjectTitle}>{selectedSubject.title}</Text>
+              <Text style={styles.subjectSub}>{selectedSubject.subtitle}</Text>
+              <View style={styles.progressWrap}>
+                <View style={styles.progressTrack}>
+                  <View style={[styles.progressFill, { width: `${completionPct}%` }]} />
                 </View>
+                <Text style={styles.progressCaption}>
+                  {completedInSubject} dari {topics.length} materi selesai ({completionPct}%)
+                </Text>
               </View>
-              <Ionicons name="chevron-forward" size={20} color={colors.text.muted} />
-            </Pressable>
-          ))}
+            </View>
+          ) : null}
+
+          <View style={styles.topicList}>
+            {topics.map(({ topic, progress }, index) => (
+              <Pressable
+                key={topic.id}
+                onPress={() => navigation.navigate('LearnDetail', { topicId: topic.id })}
+                accessibilityRole="button"
+                accessibilityLabel={`Bab ${index + 1}: ${topic.title}`}
+                style={({ pressed }) => [styles.topicCard, pressed && styles.topicCardPressed]}
+              >
+                <View style={styles.topicNum}>
+                  <Text style={styles.topicNumText}>{index + 1}</Text>
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.topicTitle}>{topic.title}</Text>
+                  <Text numberOfLines={2} style={styles.topicSummary}>
+                    {topic.summary}
+                  </Text>
+                  <View style={styles.metaRow}>
+                    <Text style={styles.metaText}>
+                      {topic.read_minutes} mnt • {topic.sections.length} bagian
+                    </Text>
+                    <Text style={styles.metaText}>{topic.education_levels.join(', ')}</Text>
+                    {progress.is_completed ? (
+                      <View style={styles.doneBadge}>
+                        <Ionicons
+                          name="checkmark-circle"
+                          size={iconSize.xs}
+                          color={colors.status.success}
+                        />
+                        <Text style={styles.doneText}>Selesai</Text>
+                      </View>
+                    ) : null}
+                    {progress.quiz_best_score > 0 ? (
+                      <Text style={styles.scoreText}>Skor Kuis: {progress.quiz_best_score}%</Text>
+                    ) : null}
+                  </View>
+                </View>
+                <Ionicons name="chevron-forward" size={iconSize.md} color={colors.text.muted} />
+              </Pressable>
+            ))}
+          </View>
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -218,6 +255,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.screenHorizontal,
     paddingTop: spacing.lg,
   },
+  inner: {
+    width: '100%',
+    maxWidth: layout.maxContentWidth,
+    alignSelf: 'center',
+  },
   levelFilterRow: {
     flexDirection: 'row',
     gap: 8,
@@ -225,9 +267,9 @@ const styles = StyleSheet.create({
   },
   levelToggle: {
     flex: 1,
-    minHeight: 38,
+    minHeight: 42,
     borderRadius: radius.pill,
-    borderWidth: 1,
+    borderWidth: 1.5,
     borderColor: colors.border.default,
     backgroundColor: colors.bg.surface,
     alignItems: 'center',
@@ -237,6 +279,9 @@ const styles = StyleSheet.create({
   levelToggleActive: {
     backgroundColor: colors.accent.soft,
     borderColor: colors.accent.primary,
+  },
+  pillPressed: {
+    backgroundColor: colors.accent.soft,
   },
   levelToggleText: {
     fontSize: 12,
@@ -251,10 +296,10 @@ const styles = StyleSheet.create({
     paddingBottom: 16,
   },
   subPill: {
-    minHeight: 38,
+    minHeight: 42,
     paddingHorizontal: 14,
     borderRadius: radius.pill,
-    borderWidth: 1,
+    borderWidth: 1.5,
     borderColor: colors.border.default,
     backgroundColor: colors.bg.surface,
     alignItems: 'center',

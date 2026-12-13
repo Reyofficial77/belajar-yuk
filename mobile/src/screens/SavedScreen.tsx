@@ -9,7 +9,15 @@ import { useAudioPlayer } from '../context/AudioContext';
 import { getSavedSummary, upsertTopicProgress } from '../db/database';
 import type { RootStackParamList } from '../navigation/types';
 import { deleteOfflineAudio } from '../services/storage';
-import { colors, radius, spacing, typography } from '../theme/tokens';
+import {
+  colors,
+  iconSize,
+  layout,
+  radius,
+  spacing,
+  touchTarget,
+  typography,
+} from '../theme/tokens';
 import type { Topic, UserProgress } from '../types';
 
 type SavedRow = { topic: Topic; subjectTitle: string; progress: UserProgress };
@@ -51,6 +59,12 @@ export const SavedScreen: React.FC = () => {
 
   const activeList =
     tab === 'bookmark' ? bookmarked : tab === 'recent' ? recent : offlineAudio;
+  const emptyIcon: keyof typeof Ionicons.glyphMap =
+    tab === 'bookmark'
+      ? 'bookmark-outline'
+      : tab === 'recent'
+      ? 'time-outline'
+      : 'headset-outline';
 
   return (
     <SafeAreaView edges={['top']} style={styles.safe}>
@@ -60,100 +74,133 @@ export const SavedScreen: React.FC = () => {
           { paddingBottom: currentTopic ? 96 : 28 },
         ]}
       >
-        <Text style={styles.title}>Tersimpan & Progres</Text>
-        <Text style={styles.subtitle}>Statistik belajar lokal di perangkat Anda</Text>
+        <View style={styles.inner}>
+          <Text style={styles.title}>Tersimpan & Progres</Text>
+          <Text style={styles.subtitle}>Statistik belajar lokal di perangkat Anda</Text>
 
-        {/* Statistik Ringkas */}
-        <Card style={styles.statsCard}>
-          <View style={styles.statRow}>
-            <View style={styles.statItem}>
-              <Text style={styles.statNum}>
-                {stats.completedCount}/{stats.totalTopics}
-              </Text>
-              <Text style={styles.statLabel}>Materi Selesai</Text>
-            </View>
-            <View style={styles.divider} />
-            <View style={styles.statItem}>
-              <Text style={styles.statNum}>{stats.avgQuizScore}%</Text>
-              <Text style={styles.statLabel}>Rata-rata Kuis</Text>
-            </View>
-            <View style={styles.divider} />
-            <View style={styles.statItem}>
-              <Text style={styles.statNum}>{bookmarked.length}</Text>
-              <Text style={styles.statLabel}>Bookmark</Text>
-            </View>
-          </View>
-        </Card>
-
-        {/* Segment Tabs */}
-        <View style={styles.segmentRow}>
-          {[
-            { id: 'bookmark', label: 'Bookmark' },
-            { id: 'recent', label: 'Riwayat' },
-            { id: 'audio', label: 'Audio Offline' },
-          ].map((item) => {
-            const active = tab === item.id;
-            return (
-              <Pressable
-                key={item.id}
-                onPress={() => setTab(item.id as 'bookmark' | 'recent' | 'audio')}
-                style={[styles.segBtn, active && styles.segBtnActive]}
-              >
-                <Text style={[styles.segText, active && styles.segTextActive]}>
-                  {item.label}
+          {/* Statistik Ringkas */}
+          <Card style={styles.statsCard}>
+            <View style={styles.statRow}>
+              <View style={styles.statItem}>
+                <Text style={styles.statNum}>
+                  {stats.completedCount}/{stats.totalTopics}
                 </Text>
-              </Pressable>
-            );
-          })}
-        </View>
-
-        {activeList.length === 0 ? (
-          <Card surface style={styles.emptyCard}>
-            <Ionicons name="bookmark-outline" size={28} color={colors.text.muted} />
-            <Text style={styles.emptyText}>
-              {tab === 'bookmark'
-                ? 'Belum ada materi yang di-bookmark.'
-                : tab === 'recent'
-                ? 'Belum ada riwayat baca. Buka materi dari Beranda untuk mulai!'
-                : 'Belum ada file audio terunduh khusus. Narasi offline tetap aktif di setiap materi.'}
-            </Text>
+                <Text style={styles.statLabel}>Materi Selesai</Text>
+              </View>
+              <View style={styles.divider} />
+              <View style={styles.statItem}>
+                <Text style={styles.statNum}>{stats.avgQuizScore}%</Text>
+                <Text style={styles.statLabel}>Rata-rata Kuis</Text>
+              </View>
+              <View style={styles.divider} />
+              <View style={styles.statItem}>
+                <Text style={styles.statNum}>{bookmarked.length}</Text>
+                <Text style={styles.statLabel}>Bookmark</Text>
+              </View>
+            </View>
           </Card>
-        ) : (
-          <View style={styles.list}>
-            {activeList.map((row) => (
-              <Pressable
-                key={row.topic.id}
-                onPress={() =>
-                  navigation.navigate('LearnDetail', { topicId: row.topic.id })
-                }
-                style={styles.itemCard}
-              >
-                <View style={{ flex: 1 }}>
-                  <Text style={styles.itemSub}>{row.subjectTitle}</Text>
-                  <Text style={styles.itemTitle}>{row.topic.title}</Text>
-                  <Text style={styles.itemMeta}>
-                    {row.progress.is_completed ? 'Selesai' : 'Sedang dipelajari'}
-                    {row.progress.quiz_best_score > 0
-                      ? ` • Skor Kuis ${row.progress.quiz_best_score}%`
-                      : ''}
-                  </Text>
-                </View>
 
-                {tab === 'audio' ? (
-                  <Pressable
-                    onPress={() => handleDeleteAudio(row)}
-                    hitSlop={8}
-                    style={styles.trashBtn}
+          {/* Segment Tabs */}
+          <View accessibilityRole="tablist" style={styles.segmentRow}>
+            {[
+              { id: 'bookmark', label: 'Bookmark' },
+              { id: 'recent', label: 'Riwayat' },
+              { id: 'audio', label: 'Audio Offline' },
+            ].map((item) => {
+              const active = tab === item.id;
+              return (
+                <Pressable
+                  key={item.id}
+                  onPress={() => setTab(item.id as 'bookmark' | 'recent' | 'audio')}
+                  accessibilityRole="tab"
+                  accessibilityLabel={item.label}
+                  accessibilityState={{ selected: active }}
+                  style={({ pressed }) => [
+                    styles.segBtn,
+                    active && styles.segBtnActive,
+                    pressed && !active && styles.segBtnPressed,
+                  ]}
+                >
+                  <Text
+                    numberOfLines={1}
+                    style={[styles.segText, active && styles.segTextActive]}
                   >
-                    <Ionicons name="trash-outline" size={20} color={colors.status.error} />
-                  </Pressable>
-                ) : (
-                  <Ionicons name="chevron-forward" size={20} color={colors.text.muted} />
-                )}
-              </Pressable>
-            ))}
+                    {item.label}
+                  </Text>
+                </Pressable>
+              );
+            })}
           </View>
-        )}
+
+          {activeList.length === 0 ? (
+            <Card surface style={styles.emptyCard}>
+              <Ionicons name={emptyIcon} size={28} color={colors.text.muted} />
+              <Text style={styles.emptyText}>
+                {tab === 'bookmark'
+                  ? 'Belum ada materi yang di-bookmark.'
+                  : tab === 'recent'
+                  ? 'Belum ada riwayat baca. Buka materi dari Beranda untuk mulai!'
+                  : 'Belum ada file audio terunduh khusus. Narasi TTS offline tetap tersedia di setiap materi.'}
+              </Text>
+            </Card>
+          ) : (
+            <View style={styles.list}>
+              {activeList.map((row) => (
+                <Pressable
+                  key={row.topic.id}
+                  onPress={() =>
+                    navigation.navigate('LearnDetail', { topicId: row.topic.id })
+                  }
+                  accessibilityRole="button"
+                  accessibilityLabel={`${row.topic.title}, ${row.subjectTitle}`}
+                  style={({ pressed }) => [styles.itemCard, pressed && styles.itemCardPressed]}
+                >
+                  <View style={{ flex: 1 }}>
+                    <Text style={styles.itemSub}>{row.subjectTitle}</Text>
+                    <Text style={styles.itemTitle}>{row.topic.title}</Text>
+                    <View style={styles.itemMetaRow}>
+                      <Ionicons
+                        name={row.progress.is_completed ? 'checkmark-circle' : 'book-outline'}
+                        size={iconSize.xs}
+                        color={
+                          row.progress.is_completed ? colors.status.success : colors.text.muted
+                        }
+                      />
+                      <Text
+                        style={[
+                          styles.itemMeta,
+                          row.progress.is_completed && styles.itemMetaDone,
+                        ]}
+                      >
+                        {row.progress.is_completed ? 'Selesai' : 'Sedang dipelajari'}
+                        {row.progress.quiz_best_score > 0
+                          ? ` • Skor Kuis ${row.progress.quiz_best_score}%`
+                          : ''}
+                      </Text>
+                    </View>
+                  </View>
+
+                  {tab === 'audio' ? (
+                    <Pressable
+                      onPress={() => handleDeleteAudio(row)}
+                      accessibilityRole="button"
+                      accessibilityLabel={`Hapus audio offline ${row.topic.title}`}
+                      hitSlop={touchTarget.hitSlop}
+                      style={({ pressed }) => [
+                        styles.trashBtn,
+                        pressed && styles.trashBtnPressed,
+                      ]}
+                    >
+                      <Ionicons name="trash-outline" size={iconSize.md} color={colors.status.error} />
+                    </Pressable>
+                  ) : (
+                    <Ionicons name="chevron-forward" size={iconSize.md} color={colors.text.muted} />
+                  )}
+                </Pressable>
+              ))}
+            </View>
+          )}
+        </View>
       </ScrollView>
     </SafeAreaView>
   );
@@ -167,6 +214,11 @@ const styles = StyleSheet.create({
   content: {
     paddingHorizontal: spacing.screenHorizontal,
     paddingTop: spacing.lg,
+  },
+  inner: {
+    width: '100%',
+    maxWidth: layout.maxContentWidth,
+    alignSelf: 'center',
   },
   title: {
     ...typography.h1,
@@ -213,14 +265,19 @@ const styles = StyleSheet.create({
   },
   segBtn: {
     flex: 1,
-    height: 38,
+    minHeight: 44,
     borderRadius: 8,
+    borderWidth: 1,
+    borderColor: 'transparent',
     alignItems: 'center',
     justifyContent: 'center',
+    paddingHorizontal: 6,
+  },
+  segBtnPressed: {
+    backgroundColor: colors.accent.soft,
   },
   segBtnActive: {
     backgroundColor: colors.bg.canvas,
-    borderWidth: 1,
     borderColor: colors.border.default,
   },
   segText: {
@@ -253,6 +310,9 @@ const styles = StyleSheet.create({
     borderRadius: radius.card,
     padding: spacing.lg,
   },
+  itemCardPressed: {
+    backgroundColor: colors.bg.surface,
+  },
   itemSub: {
     fontSize: 12,
     fontWeight: '600',
@@ -264,13 +324,26 @@ const styles = StyleSheet.create({
     fontSize: 16,
     marginBottom: 4,
   },
+  itemMetaRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
   itemMeta: {
     ...typography.caption,
   },
+  itemMetaDone: {
+    color: colors.status.success,
+    fontWeight: '600',
+  },
   trashBtn: {
-    width: 40,
-    height: 40,
+    width: 44,
+    height: 44,
+    borderRadius: radius.button,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  trashBtnPressed: {
+    backgroundColor: colors.status.errorBg,
   },
 });

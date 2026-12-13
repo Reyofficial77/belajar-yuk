@@ -18,6 +18,7 @@ export const colors = {
   border: {
     default: '#E2E8F0',
     accent: '#2563EB',
+    error: '#DC2626',
   },
   accent: {
     primary: '#2563EB',
@@ -29,6 +30,16 @@ export const colors = {
     successBg: '#DCFCE7',
     error: '#DC2626',
     errorBg: '#FEE2E2',
+  },
+  avatar: {
+    backdrop: '#F1F5F9',
+    skin: '#F6C6A5',
+    hair: '#1E293B',
+    shirtPrimary: '#BFDBFE',
+    shirtAlt: '#DBEAFE',
+    hijab: '#FFFFFF',
+    hijabStroke: '#CBD5E1',
+    mouth: '#9A3412',
   },
 } as const;
 
@@ -46,6 +57,22 @@ export const radius = {
   button: 10,
   card: 12,
   pill: 999,
+} as const;
+
+export const iconSize = {
+  xs: 14,
+  sm: 16,
+  md: 20,
+  lg: 24,
+} as const;
+
+export const touchTarget = {
+  min: 48,
+  hitSlop: { top: 8, bottom: 8, left: 8, right: 8 },
+} as const;
+
+export const layout = {
+  maxContentWidth: 680,
 } as const;
 
 export const typography = {

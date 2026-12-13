@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
@@ -13,9 +13,18 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { Button } from '../components/Button';
+import { FormInput } from '../components/FormInput';
 import { useUser } from '../context/UserContext';
 import type { RootStackParamList } from '../navigation/types';
-import { colors, radius, spacing, typography } from '../theme/tokens';
+import {
+  colors,
+  iconSize,
+  layout,
+  radius,
+  spacing,
+  touchTarget,
+  typography,
+} from '../theme/tokens';
 import type { EducationLevel } from '../types';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Onboarding'>;
@@ -27,23 +36,33 @@ export const OnboardingScreen: React.FC<Props> = ({ navigation }) => {
   const [name, setName] = useState('');
   const [educationLevel, setEducationLevel] = useState<EducationLevel>('SMP');
   const [age, setAge] = useState('');
-  const [error, setError] = useState<string | null>(null);
+  const [nameError, setNameError] = useState<string | null>(null);
+  const [ageError, setAgeError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+
+  const ageInputRef = useRef<TextInput>(null);
 
   const handleStart = async () => {
     const trimmedName = name.trim();
     const parsedAge = parseInt(age, 10);
+    let valid = true;
 
     if (!trimmedName) {
-      setError('Mohon isi nama lengkap Anda.');
-      return;
-    }
-    if (isNaN(parsedAge) || parsedAge < 5 || parsedAge > 100) {
-      setError('Mohon masukkan umur yang valid (5–100 tahun).');
-      return;
+      setNameError('Mohon isi nama lengkap Anda.');
+      valid = false;
+    } else {
+      setNameError(null);
     }
 
-    setError(null);
+    if (isNaN(parsedAge) || parsedAge < 5 || parsedAge > 100) {
+      setAgeError('Mohon masukkan umur yang valid (5–100 tahun).');
+      valid = false;
+    } else {
+      setAgeError(null);
+    }
+
+    if (!valid) return;
+
     setSaving(true);
     try {
       await saveProfile({
@@ -71,75 +90,99 @@ export const OnboardingScreen: React.FC<Props> = ({ navigation }) => {
           contentContainerStyle={styles.content}
           keyboardShouldPersistTaps="handled"
         >
-          <View style={styles.brandBadge}>
-            <Ionicons name="book-outline" size={26} color={colors.accent.primary} />
-          </View>
-
-          <Text style={styles.title}>Selamat Datang di Belajar Yuk!</Text>
-          <Text style={styles.subtitle}>
-            Lengkapi profil singkat agar materi Bahasa, Mata Pelajaran, dan Sejarah
-            langsung menyesuaikan jenjang belajar Anda — 100% bisa dipakai offline.
-          </Text>
-
-          <View style={styles.fieldGroup}>
-            <Text style={styles.label}>Nama Lengkap</Text>
-            <TextInput
-              value={name}
-              onChangeText={setName}
-              placeholder="Contoh: Raka Pratama"
-              placeholderTextColor={colors.text.muted}
-              style={styles.input}
-              returnKeyType="next"
-            />
-          </View>
-
-          <View style={styles.fieldGroup}>
-            <Text style={styles.label}>Tingkat Pendidikan</Text>
-            <View style={styles.chipRow}>
-              {LEVELS.map((lvl) => {
-                const active = lvl === educationLevel;
-                return (
-                  <Pressable
-                    key={lvl}
-                    onPress={() => setEducationLevel(lvl)}
-                    style={[styles.chip, active && styles.chipActive]}
-                  >
-                    <Text style={[styles.chipText, active && styles.chipTextActive]}>
-                      {lvl}
-                    </Text>
-                  </Pressable>
-                );
-              })}
+          <View style={styles.inner}>
+            <View style={styles.brandBadge}>
+              <Ionicons name="book-outline" size={26} color={colors.accent.primary} />
             </View>
-          </View>
 
-          <View style={styles.fieldGroup}>
-            <Text style={styles.label}>Umur (Tahun)</Text>
-            <TextInput
+            <Text style={styles.title}>Selamat Datang di Belajar Yuk!</Text>
+            <Text style={styles.subtitle}>
+              Lengkapi profil singkat agar materi Bahasa, Mata Pelajaran, dan Sejarah
+              langsung menyesuaikan jenjang belajar Anda — 100% bisa dipakai offline.
+            </Text>
+
+            <FormInput
+              label="Nama Lengkap"
+              value={name}
+              onChangeText={(t) => {
+                setName(t);
+                if (nameError) setNameError(null);
+              }}
+              placeholder="Contoh: Raka Pratama"
+              returnKeyType="next"
+              onSubmitEditing={() => ageInputRef.current?.focus()}
+              error={nameError}
+              leftIcon="person-outline"
+            />
+
+            <View style={styles.fieldGroup}>
+              <Text style={styles.label}>Tingkat Pendidikan</Text>
+              <View style={styles.chipRow}>
+                {LEVELS.map((lvl) => {
+                  const active = lvl === educationLevel;
+                  return (
+                    <Pressable
+                      key={lvl}
+                      onPress={() => setEducationLevel(lvl)}
+                      accessibilityRole="button"
+                      accessibilityLabel={`Jenjang ${lvl}`}
+                      accessibilityState={{ selected: active }}
+                      hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
+                      style={({ pressed }) => [
+                        styles.chip,
+                        active && styles.chipActive,
+                        pressed && !active && styles.chipPressed,
+                      ]}
+                    >
+                      <Text
+                        numberOfLines={1}
+                        style={[styles.chipText, active && styles.chipTextActive]}
+                      >
+                        {lvl}
+                      </Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
+            </View>
+
+            <FormInput
+              ref={ageInputRef}
+              label="Umur (Tahun)"
               value={age}
-              onChangeText={(t) => setAge(t.replace(/[^0-9]/g, ''))}
+              onChangeText={(t) => {
+                setAge(t.replace(/[^0-9]/g, ''));
+                if (ageError) setAgeError(null);
+              }}
               placeholder="Contoh: 14"
-              placeholderTextColor={colors.text.muted}
               keyboardType="number-pad"
               maxLength={3}
-              style={styles.input}
-            />
-          </View>
-
-          {error ? <Text style={styles.errorText}>{error}</Text> : null}
-
-          <View style={styles.actions}>
-            <Button
-              title="Mulai Belajar"
-              onPress={handleStart}
-              loading={saving}
+              error={ageError}
+              leftIcon="calendar-outline"
             />
 
-            <Button
-              title="Sudah punya akun? Masuk / Daftar"
-              variant="secondary"
-              onPress={() => navigation.navigate('Auth', { mode: 'login' })}
-            />
+            {nameError || ageError ? (
+              <View accessibilityRole="alert" style={styles.alertBanner}>
+                <Ionicons name="alert-circle" size={iconSize.sm} color={colors.status.error} />
+                <Text style={styles.alertText}>
+                  Periksa kembali kolom yang ditandai sebelum melanjutkan.
+                </Text>
+              </View>
+            ) : null}
+
+            <View style={styles.actions}>
+              <Button
+                title="Mulai Belajar"
+                onPress={handleStart}
+                loading={saving}
+              />
+
+              <Button
+                title="Sudah punya akun? Masuk / Daftar"
+                variant="secondary"
+                onPress={() => navigation.navigate('Auth', { mode: 'login' })}
+              />
+            </View>
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
@@ -156,6 +199,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.screenHorizontal,
     paddingTop: 28,
     paddingBottom: 36,
+  },
+  inner: {
+    width: '100%',
+    maxWidth: layout.maxContentWidth,
+    alignSelf: 'center',
   },
   brandBadge: {
     width: 52,
@@ -177,21 +225,11 @@ const styles = StyleSheet.create({
     marginBottom: spacing.section,
   },
   fieldGroup: {
-    marginBottom: 18,
+    marginBottom: spacing.lg,
   },
   label: {
     ...typography.label,
     marginBottom: spacing.sm,
-  },
-  input: {
-    height: 48,
-    backgroundColor: colors.bg.canvas,
-    borderWidth: 1,
-    borderColor: colors.border.default,
-    borderRadius: radius.card,
-    paddingHorizontal: 14,
-    fontSize: 15,
-    color: colors.text.primary,
   },
   chipRow: {
     flexDirection: 'row',
@@ -199,19 +237,21 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   chip: {
-    minHeight: 42,
+    minHeight: 44,
     paddingHorizontal: 16,
     borderRadius: radius.pill,
-    borderWidth: 1,
+    borderWidth: 1.5,
     borderColor: colors.border.default,
     backgroundColor: colors.bg.surface,
     alignItems: 'center',
     justifyContent: 'center',
   },
+  chipPressed: {
+    backgroundColor: colors.accent.soft,
+  },
   chipActive: {
     backgroundColor: colors.accent.soft,
     borderColor: colors.accent.primary,
-    borderWidth: 1.5,
   },
   chipText: {
     fontSize: 14,
@@ -221,11 +261,20 @@ const styles = StyleSheet.create({
   chipTextActive: {
     color: colors.accent.primary,
   },
-  errorText: {
+  alertBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    padding: spacing.md,
+    borderRadius: radius.button,
+    backgroundColor: colors.status.errorBg,
+    marginBottom: spacing.md,
+  },
+  alertText: {
+    flex: 1,
     fontSize: 13,
     fontWeight: '500',
     color: colors.status.error,
-    marginBottom: spacing.md,
   },
   actions: {
     marginTop: spacing.sm,

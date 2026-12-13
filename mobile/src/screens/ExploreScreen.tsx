@@ -15,7 +15,15 @@ import { Ionicons } from '@expo/vector-icons';
 import { useAudioPlayer } from '../context/AudioContext';
 import { searchTopicsLocal } from '../db/database';
 import type { RootStackParamList } from '../navigation/types';
-import { colors, radius, spacing, typography } from '../theme/tokens';
+import {
+  colors,
+  iconSize,
+  layout,
+  radius,
+  spacing,
+  touchTarget,
+  typography,
+} from '../theme/tokens';
 import type { EducationLevel, PillarType, Topic } from '../types';
 
 const PILLAR_FILTERS: Array<{ id: PillarType | 'all'; label: string }> = [
@@ -39,6 +47,7 @@ export const ExploreScreen: React.FC = () => {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { currentTopic } = useAudioPlayer();
   const [query, setQuery] = useState('');
+  const [searchFocused, setSearchFocused] = useState(false);
   const [pillar, setPillar] = useState<PillarType | 'all'>('all');
   const [level, setLevel] = useState<EducationLevel | 'all'>('all');
   const [results, setResults] = useState<SearchResultItem[]>([]);
@@ -55,72 +64,146 @@ export const ExploreScreen: React.FC = () => {
     runSearch(query, pillar, level).catch(() => undefined);
   }, [query, pillar, level, runSearch]);
 
+  const keyExtractor = useCallback((item: SearchResultItem) => item.id, []);
+
+  const renderItem = useCallback(
+    ({ item }: { item: SearchResultItem }) => (
+      <Pressable
+        onPress={() => navigation.navigate('LearnDetail', { topicId: item.id })}
+        accessibilityRole="button"
+        accessibilityLabel={`${item.title}, ${item.subject_title}`}
+        style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}
+      >
+        <View style={styles.cardTop}>
+          <View style={styles.badge}>
+            <Text numberOfLines={1} style={styles.badgeText}>
+              {item.subject_title}
+            </Text>
+          </View>
+          <Text numberOfLines={1} style={styles.meta}>
+            {item.read_minutes} mnt baca
+          </Text>
+        </View>
+        <Text style={styles.cardTitle}>{item.title}</Text>
+        <Text numberOfLines={2} style={styles.cardSummary}>
+          {item.summary}
+        </Text>
+        <Text style={styles.cardLevels}>
+          {item.education_levels.join(' • ')} • {item.sections.length} bagian
+        </Text>
+      </Pressable>
+    ),
+    [navigation]
+  );
+
   return (
     <SafeAreaView edges={['top']} style={styles.safe}>
       <View style={styles.headerBlock}>
-        <Text style={styles.title}>Eksplorasi Materi</Text>
-        <Text style={styles.subtitle}>
-          Pencarian instan SQLite lokal • {results.length} materi ditemukan
-        </Text>
+        <View style={styles.inner}>
+          <Text style={styles.title}>Eksplorasi Materi</Text>
+          <Text style={styles.subtitle}>
+            Pencarian instan SQLite lokal • {results.length} materi ditemukan
+          </Text>
 
-        <View style={styles.searchBox}>
-          <Ionicons name="search-outline" size={20} color={colors.text.muted} />
-          <TextInput
-            value={query}
-            onChangeText={setQuery}
-            placeholder="Cari topik, bab, atau kata kunci..."
-            placeholderTextColor={colors.text.muted}
-            style={styles.searchInput}
-          />
-          {query.length > 0 ? (
-            <Pressable onPress={() => setQuery('')} hitSlop={8}>
-              <Ionicons name="close-circle" size={18} color={colors.text.muted} />
-            </Pressable>
-          ) : null}
-        </View>
-
-        <View style={styles.filterRow}>
-          {PILLAR_FILTERS.map((f) => {
-            const active = f.id === pillar;
-            return (
+          <View style={[styles.searchBox, searchFocused && styles.searchBoxFocused]}>
+            <Ionicons
+              name="search-outline"
+              size={iconSize.md}
+              color={searchFocused ? colors.accent.primary : colors.text.muted}
+            />
+            <TextInput
+              value={query}
+              onChangeText={setQuery}
+              onFocus={() => setSearchFocused(true)}
+              onBlur={() => setSearchFocused(false)}
+              placeholder="Cari topik, bab, atau kata kunci..."
+              placeholderTextColor={colors.text.muted}
+              accessibilityLabel="Cari materi belajar"
+              returnKeyType="search"
+              style={styles.searchInput}
+            />
+            {query.length > 0 ? (
               <Pressable
-                key={f.id}
-                onPress={() => setPillar(f.id)}
-                style={[styles.chip, active && styles.chipActive]}
+                onPress={() => setQuery('')}
+                accessibilityRole="button"
+                accessibilityLabel="Hapus pencarian"
+                hitSlop={10}
+                style={({ pressed }) => [styles.clearBtn, pressed && styles.clearBtnPressed]}
               >
-                <Text style={[styles.chipText, active && styles.chipTextActive]}>
-                  {f.label}
-                </Text>
+                <Ionicons name="close-circle" size={18} color={colors.text.muted} />
               </Pressable>
-            );
-          })}
-        </View>
+            ) : null}
+          </View>
 
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.levelRow}
-        >
-          {LEVEL_FILTERS.map((f) => {
-            const active = f.id === level;
-            return (
-              <Pressable
-                key={f.id}
-                onPress={() => setLevel(f.id)}
-                style={[styles.levelChip, active && styles.levelChipActive]}
-              >
-                <Text style={[styles.levelText, active && styles.levelTextActive]}>
-                  {f.label}
-                </Text>
-              </Pressable>
-            );
-          })}
-        </ScrollView>
+          <View style={styles.filterRow}>
+            {PILLAR_FILTERS.map((f) => {
+              const active = f.id === pillar;
+              return (
+                <Pressable
+                  key={f.id}
+                  onPress={() => setPillar(f.id)}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Filter pilar ${f.label}`}
+                  accessibilityState={{ selected: active }}
+                  hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
+                  style={({ pressed }) => [
+                    styles.chip,
+                    active && styles.chipActive,
+                    pressed && !active && styles.chipPressed,
+                  ]}
+                >
+                  <Text
+                    numberOfLines={1}
+                    style={[styles.chipText, active && styles.chipTextActive]}
+                  >
+                    {f.label}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </View>
+
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={styles.levelRow}
+          >
+            {LEVEL_FILTERS.map((f) => {
+              const active = f.id === level;
+              return (
+                <Pressable
+                  key={f.id}
+                  onPress={() => setLevel(f.id)}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Filter jenjang ${f.label}`}
+                  accessibilityState={{ selected: active }}
+                  hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
+                  style={({ pressed }) => [
+                    styles.levelChip,
+                    active && styles.levelChipActive,
+                    pressed && !active && styles.chipPressed,
+                  ]}
+                >
+                  <Text
+                    numberOfLines={1}
+                    style={[styles.levelText, active && styles.levelTextActive]}
+                  >
+                    {f.label}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </ScrollView>
+        </View>
       </View>
 
       <FlatList
         data={results}
-        keyExtractor={(item) => item.id}
+        keyExtractor={keyExtractor}
+        renderItem={renderItem}
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
+        initialNumToRender={10}
         contentContainerStyle={[
           styles.listContent,
           { paddingBottom: currentTopic ? 96 : 24 },
@@ -134,26 +217,6 @@ export const ExploreScreen: React.FC = () => {
             </Text>
           </View>
         }
-        renderItem={({ item }) => (
-          <Pressable
-            onPress={() => navigation.navigate('LearnDetail', { topicId: item.id })}
-            style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}
-          >
-            <View style={styles.cardTop}>
-              <View style={styles.badge}>
-                <Text style={styles.badgeText}>{item.subject_title}</Text>
-              </View>
-              <Text style={styles.meta}>{item.read_minutes} mnt baca</Text>
-            </View>
-            <Text style={styles.cardTitle}>{item.title}</Text>
-            <Text numberOfLines={2} style={styles.cardSummary}>
-              {item.summary}
-            </Text>
-            <Text style={styles.cardLevels}>
-              {item.education_levels.join(' • ')} • {item.sections.length} bagian
-            </Text>
-          </Pressable>
-        )}
       />
     </SafeAreaView>
   );
@@ -171,6 +234,11 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: colors.border.default,
   },
+  inner: {
+    width: '100%',
+    maxWidth: layout.maxContentWidth,
+    alignSelf: 'center',
+  },
   title: {
     ...typography.h1,
   },
@@ -180,9 +248,9 @@ const styles = StyleSheet.create({
     marginBottom: 14,
   },
   searchBox: {
-    height: 48,
+    minHeight: touchTarget.min,
     borderRadius: radius.card,
-    borderWidth: 1,
+    borderWidth: 1.5,
     borderColor: colors.border.default,
     backgroundColor: colors.bg.surface,
     paddingHorizontal: 14,
@@ -191,10 +259,25 @@ const styles = StyleSheet.create({
     gap: 10,
     marginBottom: 12,
   },
+  searchBoxFocused: {
+    borderColor: colors.accent.primary,
+    backgroundColor: colors.bg.canvas,
+  },
   searchInput: {
     flex: 1,
+    minHeight: 44,
     fontSize: 15,
     color: colors.text.primary,
+  },
+  clearBtn: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  clearBtnPressed: {
+    backgroundColor: colors.bg.surface,
   },
   filterRow: {
     flexDirection: 'row',
@@ -203,14 +286,17 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   chip: {
-    minHeight: 36,
+    minHeight: 40,
     paddingHorizontal: 14,
     borderRadius: radius.pill,
-    borderWidth: 1,
+    borderWidth: 1.5,
     borderColor: colors.border.default,
     backgroundColor: colors.bg.canvas,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  chipPressed: {
+    backgroundColor: colors.accent.soft,
   },
   chipActive: {
     backgroundColor: colors.accent.soft,
@@ -229,10 +315,10 @@ const styles = StyleSheet.create({
     paddingRight: 8,
   },
   levelChip: {
-    minHeight: 32,
+    minHeight: 38,
     paddingHorizontal: 12,
     borderRadius: radius.pill,
-    borderWidth: 1,
+    borderWidth: 1.5,
     borderColor: colors.border.default,
     backgroundColor: colors.bg.surface,
     alignItems: 'center',
@@ -251,6 +337,9 @@ const styles = StyleSheet.create({
     color: colors.accent.primary,
   },
   listContent: {
+    width: '100%',
+    maxWidth: layout.maxContentWidth,
+    alignSelf: 'center',
     paddingHorizontal: spacing.screenHorizontal,
     paddingTop: spacing.lg,
     gap: spacing.md,
@@ -269,9 +358,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    gap: 8,
     marginBottom: 8,
   },
   badge: {
+    flexShrink: 1,
     backgroundColor: colors.accent.soft,
     paddingHorizontal: 10,
     paddingVertical: 3,
@@ -284,6 +375,7 @@ const styles = StyleSheet.create({
   },
   meta: {
     ...typography.caption,
+    flexShrink: 0,
   },
   cardTitle: {
     ...typography.h3,

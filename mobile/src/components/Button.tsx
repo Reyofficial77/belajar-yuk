@@ -6,12 +6,12 @@ import {
   Text,
   ViewStyle,
 } from 'react-native';
-import { colors, flatStyle, radius, typography } from '../theme/tokens';
+import { colors, flatStyle, radius, touchTarget, typography } from '../theme/tokens';
 
 interface ButtonProps {
   title: string;
   onPress: () => void;
-  variant?: 'primary' | 'secondary' | 'ghost';
+  variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
   disabled?: boolean;
   loading?: boolean;
   style?: ViewStyle;
@@ -35,13 +35,17 @@ export const Button: React.FC<ButtonProps> = ({
       disabled={isDisabled}
       accessibilityRole="button"
       accessibilityLabel={title}
+      accessibilityState={{ disabled: isDisabled, busy: loading }}
       style={({ pressed }) => [
         styles.base,
         variant === 'primary' && styles.primary,
         variant === 'secondary' && styles.secondary,
         variant === 'ghost' && styles.ghost,
+        variant === 'danger' && styles.danger,
         pressed && !isDisabled && variant === 'primary' && styles.primaryPressed,
         pressed && !isDisabled && variant === 'secondary' && styles.secondaryPressed,
+        pressed && !isDisabled && variant === 'ghost' && styles.secondaryPressed,
+        pressed && !isDisabled && variant === 'danger' && styles.dangerPressed,
         isDisabled && styles.disabled,
         style,
       ]}
@@ -49,7 +53,13 @@ export const Button: React.FC<ButtonProps> = ({
       {loading ? (
         <ActivityIndicator
           size="small"
-          color={variant === 'primary' ? colors.text.inverse : colors.accent.primary}
+          color={
+            variant === 'primary'
+              ? colors.text.inverse
+              : variant === 'danger'
+              ? colors.status.error
+              : colors.accent.primary
+          }
         />
       ) : (
         <>
@@ -60,6 +70,7 @@ export const Button: React.FC<ButtonProps> = ({
               variant === 'primary' && styles.primaryLabel,
               variant === 'secondary' && styles.secondaryLabel,
               variant === 'ghost' && styles.secondaryLabel,
+              variant === 'danger' && styles.dangerLabel,
               isDisabled && styles.disabledLabel,
             ]}
           >
@@ -73,9 +84,10 @@ export const Button: React.FC<ButtonProps> = ({
 
 const styles = StyleSheet.create({
   base: {
-    minHeight: 50,
+    minHeight: touchTarget.min,
     borderRadius: radius.button,
     paddingHorizontal: 18,
+    paddingVertical: 12,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -90,7 +102,7 @@ const styles = StyleSheet.create({
   },
   secondary: {
     backgroundColor: colors.bg.canvas,
-    borderWidth: 1,
+    borderWidth: 1.5,
     borderColor: colors.accent.primary,
   },
   secondaryPressed: {
@@ -98,7 +110,15 @@ const styles = StyleSheet.create({
   },
   ghost: {
     backgroundColor: 'transparent',
-    minHeight: 48,
+    minHeight: touchTarget.min,
+  },
+  danger: {
+    backgroundColor: colors.bg.canvas,
+    borderWidth: 1.5,
+    borderColor: colors.status.error,
+  },
+  dangerPressed: {
+    backgroundColor: colors.status.errorBg,
   },
   disabled: {
     backgroundColor: colors.border.default,
@@ -106,12 +126,17 @@ const styles = StyleSheet.create({
   },
   label: {
     ...typography.label,
+    flexShrink: 1,
+    textAlign: 'center',
   },
   primaryLabel: {
     color: colors.text.inverse,
   },
   secondaryLabel: {
     color: colors.accent.primary,
+  },
+  dangerLabel: {
+    color: colors.status.error,
   },
   disabledLabel: {
     color: colors.text.disabled,

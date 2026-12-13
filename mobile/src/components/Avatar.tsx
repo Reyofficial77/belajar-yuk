@@ -21,23 +21,37 @@ interface AvatarProps {
 }
 
 const PresetSvg: React.FC<{ id: string; size: number }> = ({ id, size }) => {
-  const skin = '#F6C6A5';
-  const hair = '#1E293B';
-  const shirtBlue = '#BFDBFE';
-  const shirtAlt = '#DBEAFE';
+  const {
+    backdrop,
+    skin,
+    hair,
+    shirtPrimary,
+    shirtAlt,
+    hijab,
+    hijabStroke,
+    mouth,
+  } = colors.avatar;
 
   return (
     <Svg width={size} height={size} viewBox="0 0 100 100">
-      <Circle cx="50" cy="50" r="50" fill="#F1F5F9" />
+      <Circle cx="50" cy="50" r="50" fill={backdrop} />
 
       {/* Baju / Bahu */}
-      <Path d="M18 96 C20 74 34 68 50 68 C66 68 80 74 82 96 Z" fill={id.includes('2') ? shirtAlt : shirtBlue} />
+      <Path
+        d="M18 96 C20 74 34 68 50 68 C66 68 80 74 82 96 Z"
+        fill={id.includes('2') ? shirtAlt : shirtPrimary}
+      />
       <Rect x="43" y="58" width="14" height="14" rx="5" fill={skin} />
 
       {/* Hijab untuk female_2 */}
       {id === 'female_2' ? (
         <>
-          <Path d="M22 86 C22 50 26 22 50 22 C74 22 78 50 78 86 Z" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="2" />
+          <Path
+            d="M22 86 C22 50 26 22 50 22 C74 22 78 50 78 86 Z"
+            fill={hijab}
+            stroke={hijabStroke}
+            strokeWidth="2"
+          />
           <Circle cx="50" cy="46" r="18" fill={skin} />
         </>
       ) : (
@@ -55,10 +69,16 @@ const PresetSvg: React.FC<{ id: string; size: number }> = ({ id, size }) => {
 
           {/* Gaya rambut depan */}
           {id === 'male_1' && (
-            <Path d="M31 42 C31 24 69 24 69 42 C64 33 56 32 50 34 C43 32 36 34 31 42 Z" fill={hair} />
+            <Path
+              d="M31 42 C31 24 69 24 69 42 C64 33 56 32 50 34 C43 32 36 34 31 42 Z"
+              fill={hair}
+            />
           )}
           {id === 'male_2' && (
-            <Path d="M30 42 C28 24 44 20 53 23 C62 20 72 28 70 42 C64 33 54 31 46 34 C38 33 34 36 30 42 Z" fill={hair} />
+            <Path
+              d="M30 42 C28 24 44 20 53 23 C62 20 72 28 70 42 C64 33 54 31 46 34 C38 33 34 36 30 42 Z"
+              fill={hair}
+            />
           )}
           {id === 'male_3' && (
             <Path d="M31 41 C31 23 69 23 69 41 C62 32 42 32 31 41 Z" fill={hair} />
@@ -69,7 +89,7 @@ const PresetSvg: React.FC<{ id: string; size: number }> = ({ id, size }) => {
           {id === 'female_3' && (
             <>
               <Path d="M30 44 C30 23 70 23 70 44 C61 32 45 34 30 44 Z" fill={hair} />
-              <Rect x="58" y="31" width="8" height="3" rx="1.5" fill="#2563EB" />
+              <Rect x="58" y="31" width="8" height="3" rx="1.5" fill={colors.accent.primary} />
             </>
           )}
         </>
@@ -82,14 +102,20 @@ const PresetSvg: React.FC<{ id: string; size: number }> = ({ id, size }) => {
       {/* Kacamata untuk male_3 */}
       {id === 'male_3' && (
         <>
-          <Circle cx="43" cy="46" r="6" fill="none" stroke="#1E293B" strokeWidth="1.8" />
-          <Circle cx="57" cy="46" r="6" fill="none" stroke="#1E293B" strokeWidth="1.8" />
-          <Path d="M49 46 L51 46" stroke="#1E293B" strokeWidth="1.8" />
+          <Circle cx="43" cy="46" r="6" fill="none" stroke={hair} strokeWidth="1.8" />
+          <Circle cx="57" cy="46" r="6" fill="none" stroke={hair} strokeWidth="1.8" />
+          <Path d="M49 46 L51 46" stroke={hair} strokeWidth="1.8" />
         </>
       )}
 
       {/* Senyum */}
-      <Path d="M44 54 Q50 59 56 54" fill="none" stroke="#9A3412" strokeWidth="2" strokeLinecap="round" />
+      <Path
+        d="M44 54 Q50 59 56 54"
+        fill="none"
+        stroke={mouth}
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
     </Svg>
   );
 };
@@ -109,7 +135,7 @@ export const Avatar: React.FC<AvatarProps> = ({
           height: size,
           borderRadius: size / 2,
           borderColor: selected ? colors.accent.primary : colors.border.default,
-          borderWidth: selected ? 2 : 1.5,
+          borderWidth: 2,
         },
       ]}
     >

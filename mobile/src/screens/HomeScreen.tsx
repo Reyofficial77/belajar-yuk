@@ -17,7 +17,15 @@ import {
   getRecommendedTopic,
 } from '../db/database';
 import type { MainTabParamList, RootStackParamList } from '../navigation/types';
-import { colors, radius, spacing, typography } from '../theme/tokens';
+import {
+  colors,
+  iconSize,
+  layout,
+  radius,
+  spacing,
+  touchTarget,
+  typography,
+} from '../theme/tokens';
 import type {
   CatalogCounts,
   PillarStat,
@@ -124,10 +132,8 @@ export const HomeScreen: React.FC = () => {
       progressPct = Math.min(99, readScore + quizPart);
       if (quizScore > 0) {
         progressLabel = `${readCount}/${totalSections} bagian • Kuis ${quizScore}%`;
-      } else if (readCount > 0) {
-        progressLabel = `${readCount}/${totalSections} bagian dibaca`;
       } else {
-        progressLabel = `0/${totalSections} bagian dibaca`;
+        progressLabel = `${readCount}/${totalSections} bagian dibaca`;
       }
     }
   }
@@ -140,143 +146,170 @@ export const HomeScreen: React.FC = () => {
           { paddingBottom: currentTopic ? 96 : 28 },
         ]}
       >
-        {/* Header Sapaan & Badge Katalog Offline Nyata */}
-        <View style={styles.topRow}>
-          <Pressable
-            onPress={() => navigation.navigate('EditProfile')}
-            style={styles.userGreeting}
-          >
-            <Avatar
-              type={profile?.avatar_type || 'preset'}
-              uri={profile?.avatar_uri || 'male_1'}
-              size={46}
-            />
-            <View style={{ flex: 1 }}>
-              <Text numberOfLines={1} style={styles.greetingTitle}>
-                Halo, {profile?.name || 'Pelajar'}!
-              </Text>
-              <Text style={styles.greetingSub}>
-                Jenjang {profile?.education_level || 'SMP'} • Mau belajar apa hari ini?
-              </Text>
-            </View>
-          </Pressable>
-
-          <Pressable
-            onPress={() => navigation.navigate('Pengaturan')}
-            accessibilityRole="button"
-            accessibilityLabel="Status katalog offline"
-            style={styles.offlineBadge}
-          >
-            <Ionicons name="cloud-done-outline" size={14} color={colors.accent.primary} />
-            <Text style={styles.offlineText}>Offline • {counts.topics} Materi</Text>
-          </Pressable>
-        </View>
-
-        {/* Kartu Lanjutkan Belajar (nyata) ATAU Rekomendasi Mulai Belajar untuk pengguna baru */}
-        {lastRead ? (
-          <Card style={styles.continueCard}>
-            <View style={styles.continueHeader}>
-              <Ionicons name="book-outline" size={16} color={colors.accent.primary} />
-              <Text style={styles.continueTag}>Lanjutkan Belajar</Text>
-            </View>
-
-            <Text style={styles.continueTitle}>{lastRead.subject.title}</Text>
-            <Text style={styles.continueSub}>
-              {lastRead.topic.title} • {progressLabel} ({progressPct}%)
-            </Text>
-
-            <View style={styles.progressTrack}>
-              <View style={[styles.progressFill, { width: `${progressPct}%` }]} />
-            </View>
+        <View style={styles.inner}>
+          {/* Header Sapaan & Badge Katalog Offline Nyata */}
+          <View style={styles.topRow}>
+            <Pressable
+              onPress={() => navigation.navigate('EditProfile')}
+              accessibilityRole="button"
+              accessibilityLabel={`Edit profil ${profile?.name || 'Pelajar'}`}
+              style={({ pressed }) => [styles.userGreeting, pressed && styles.pressedSoft]}
+            >
+              <Avatar
+                type={profile?.avatar_type || 'preset'}
+                uri={profile?.avatar_uri || 'male_1'}
+                size={46}
+              />
+              <View style={{ flex: 1 }}>
+                <Text numberOfLines={1} style={styles.greetingTitle}>
+                  Halo, {profile?.name || 'Pelajar'}!
+                </Text>
+                <Text numberOfLines={1} style={styles.greetingSub}>
+                  Jenjang {profile?.education_level || 'SMP'} • Siap belajar
+                </Text>
+              </View>
+            </Pressable>
 
             <Pressable
-              onPress={() =>
-                navigation.navigate('LearnDetail', { topicId: lastRead.topic.id })
-              }
-              style={styles.continueAction}
+              onPress={() => navigation.navigate('Pengaturan')}
+              accessibilityRole="button"
+              accessibilityLabel={`Status offline, ${counts.topics} materi tersedia`}
+              hitSlop={touchTarget.hitSlop}
+              style={({ pressed }) => [
+                styles.offlineBadge,
+                pressed && styles.offlineBadgePressed,
+              ]}
             >
-              <Text style={styles.continueActionText}>Lanjutkan Materi</Text>
-              <Ionicons name="arrow-forward" size={16} color={colors.accent.primary} />
-            </Pressable>
-          </Card>
-        ) : recommended ? (
-          <Card style={styles.continueCard}>
-            <View style={styles.continueHeader}>
-              <Ionicons name="sparkles-outline" size={16} color={colors.accent.primary} />
-              <Text style={styles.continueTag}>
-                Rekomendasi Jenjang {profile?.education_level || 'Anda'}
+              <Ionicons name="cloud-done-outline" size={iconSize.xs} color={colors.accent.primary} />
+              <Text numberOfLines={1} style={styles.offlineText}>
+                Offline • {counts.topics}
               </Text>
-            </View>
-
-            <Text style={styles.continueTitle}>{recommended.subject.title}</Text>
-            <Text style={styles.continueSub}>
-              {recommended.topic.title} • {recommended.topic.read_minutes} mnt baca •{' '}
-              {recommended.topic.sections.length} bagian
-            </Text>
-
-            <Pressable
-              onPress={() =>
-                navigation.navigate('LearnDetail', { topicId: recommended.topic.id })
-              }
-              style={styles.continueAction}
-            >
-              <Text style={styles.continueActionText}>Mulai Belajar</Text>
-              <Ionicons name="arrow-forward" size={16} color={colors.accent.primary} />
             </Pressable>
-          </Card>
-        ) : null}
+          </View>
 
-        {/* 3 Pilar Belajar dengan metrik nyata dari SQLite */}
-        <View style={styles.sectionHeader}>
-          <Text style={styles.sectionTitle}>Pilar Belajar</Text>
-          <Text style={styles.sectionSub}>
-            {counts.subjects} mata pelajaran & bahasa • {counts.topics} materi •{' '}
-            {counts.quizzes} kuis offline
-          </Text>
-        </View>
+          {/* Kartu Lanjutkan Belajar (nyata) ATAU Rekomendasi Mulai Belajar untuk pengguna baru */}
+          {lastRead ? (
+            <Card style={styles.continueCard}>
+              <View style={styles.continueHeader}>
+                <Ionicons name="book-outline" size={iconSize.sm} color={colors.accent.primary} />
+                <Text style={styles.continueTag}>Lanjutkan Belajar</Text>
+              </View>
 
-        <View style={styles.pillarList}>
-          {PILLAR_META.map((pillar) => {
-            const stat = pillarStats.find((s) => s.pillar === pillar.id);
-            return (
+              <Text style={styles.continueTitle}>{lastRead.subject.title}</Text>
+              <Text style={styles.continueSub}>
+                {lastRead.topic.title} • {progressLabel} ({progressPct}%)
+              </Text>
+
+              <View style={styles.progressTrack}>
+                <View style={[styles.progressFill, { width: `${progressPct}%` }]} />
+              </View>
+
               <Pressable
-                key={pillar.id}
                 onPress={() =>
-                  navigation.navigate('SubjectDetail', {
-                    pillar: pillar.id,
-                    title: pillar.title,
-                  })
+                  navigation.navigate('LearnDetail', { topicId: lastRead.topic.id })
                 }
+                accessibilityRole="button"
+                accessibilityLabel={`Lanjutkan materi ${lastRead.topic.title}`}
                 style={({ pressed }) => [
-                  styles.pillarCard,
-                  pressed && styles.pillarCardPressed,
+                  styles.continueAction,
+                  pressed && styles.continueActionPressed,
                 ]}
               >
-                <View style={styles.pillarIconBox}>
-                  <Ionicons name={pillar.icon} size={22} color={colors.accent.primary} />
-                </View>
-                <View style={{ flex: 1 }}>
-                  <Text style={styles.pillarTitle}>{pillar.title}</Text>
-                  <Text style={styles.pillarSub}>{pillar.subtitle}</Text>
-                  {stat ? (
-                    <View style={styles.statChipRow}>
-                      <Text style={styles.statChipText}>
-                        {stat.subjectCount} {pillar.unitLabel} • {stat.topicCount} materi
-                      </Text>
-                      {stat.completedCount > 0 ? (
-                        <View style={styles.doneBadge}>
-                          <Text style={styles.doneBadgeText}>
-                            {stat.completedCount} selesai
-                          </Text>
-                        </View>
-                      ) : null}
-                    </View>
-                  ) : null}
-                </View>
-                <Ionicons name="chevron-forward" size={20} color={colors.text.muted} />
+                <Text style={styles.continueActionText}>Lanjutkan Materi</Text>
+                <Ionicons name="arrow-forward" size={iconSize.sm} color={colors.accent.primary} />
               </Pressable>
-            );
-          })}
+            </Card>
+          ) : recommended ? (
+            <Card style={styles.continueCard}>
+              <View style={styles.continueHeader}>
+                <Ionicons name="sparkles-outline" size={iconSize.sm} color={colors.accent.primary} />
+                <Text style={styles.continueTag}>
+                  Rekomendasi Jenjang {profile?.education_level || 'Anda'}
+                </Text>
+              </View>
+
+              <Text style={styles.continueTitle}>{recommended.subject.title}</Text>
+              <Text style={styles.continueSub}>
+                {recommended.topic.title} • {recommended.topic.read_minutes} mnt baca •{' '}
+                {recommended.topic.sections.length} bagian
+              </Text>
+
+              <Pressable
+                onPress={() =>
+                  navigation.navigate('LearnDetail', { topicId: recommended.topic.id })
+                }
+                accessibilityRole="button"
+                accessibilityLabel={`Mulai belajar ${recommended.topic.title}`}
+                style={({ pressed }) => [
+                  styles.continueAction,
+                  pressed && styles.continueActionPressed,
+                ]}
+              >
+                <Text style={styles.continueActionText}>Mulai Belajar</Text>
+                <Ionicons name="arrow-forward" size={iconSize.sm} color={colors.accent.primary} />
+              </Pressable>
+            </Card>
+          ) : null}
+
+          {/* 3 Pilar Belajar dengan metrik nyata dari SQLite */}
+          <View style={styles.sectionHeader}>
+            <Text style={styles.sectionTitle}>Pilar Belajar</Text>
+            <Text style={styles.sectionSub}>
+              {counts.subjects} mata pelajaran & bahasa • {counts.topics} materi •{' '}
+              {counts.quizzes} kuis offline
+            </Text>
+          </View>
+
+          <View style={styles.pillarList}>
+            {PILLAR_META.map((pillar) => {
+              const stat = pillarStats.find((s) => s.pillar === pillar.id);
+              return (
+                <Pressable
+                  key={pillar.id}
+                  onPress={() =>
+                    navigation.navigate('SubjectDetail', {
+                      pillar: pillar.id,
+                      title: pillar.title,
+                    })
+                  }
+                  accessibilityRole="button"
+                  accessibilityLabel={`Buka pilar ${pillar.title}`}
+                  style={({ pressed }) => [
+                    styles.pillarCard,
+                    pressed && styles.pillarCardPressed,
+                  ]}
+                >
+                  <View style={styles.pillarIconBox}>
+                    <Ionicons name={pillar.icon} size={22} color={colors.accent.primary} />
+                  </View>
+                  <View style={{ flex: 1 }}>
+                    <Text style={styles.pillarTitle}>{pillar.title}</Text>
+                    <Text style={styles.pillarSub}>{pillar.subtitle}</Text>
+                    {stat ? (
+                      <View style={styles.statChipRow}>
+                        <Text style={styles.statChipText}>
+                          {stat.subjectCount} {pillar.unitLabel} • {stat.topicCount} materi
+                        </Text>
+                        {stat.completedCount > 0 ? (
+                          <View style={styles.doneBadge}>
+                            <Ionicons
+                              name="checkmark-circle"
+                              size={12}
+                              color={colors.status.success}
+                            />
+                            <Text numberOfLines={1} style={styles.doneBadgeText}>
+                              {stat.completedCount} selesai
+                            </Text>
+                          </View>
+                        ) : null}
+                      </View>
+                    ) : null}
+                  </View>
+                  <Ionicons name="chevron-forward" size={iconSize.md} color={colors.text.muted} />
+                </Pressable>
+              );
+            })}
+          </View>
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -292,6 +325,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.screenHorizontal,
     paddingTop: spacing.lg,
   },
+  inner: {
+    width: '100%',
+    maxWidth: layout.maxContentWidth,
+    alignSelf: 'center',
+  },
   topRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -301,9 +339,16 @@ const styles = StyleSheet.create({
   },
   userGreeting: {
     flex: 1,
+    minHeight: touchTarget.min,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
+    borderRadius: radius.card,
+    paddingVertical: 4,
+    paddingHorizontal: 4,
+  },
+  pressedSoft: {
+    backgroundColor: colors.bg.surface,
   },
   greetingTitle: {
     ...typography.h2,
@@ -313,15 +358,19 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   offlineBadge: {
+    flexShrink: 0,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 5,
-    paddingHorizontal: 10,
-    height: 32,
+    paddingHorizontal: 12,
+    height: 36,
     borderRadius: radius.pill,
     backgroundColor: colors.accent.soft,
     borderWidth: 1,
     borderColor: colors.border.default,
+  },
+  offlineBadgePressed: {
+    borderColor: colors.accent.primary,
   },
   offlineText: {
     fontSize: 12,
@@ -357,7 +406,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.border.default,
     overflow: 'hidden',
-    marginBottom: 14,
+    marginBottom: 12,
   },
   progressFill: {
     height: '100%',
@@ -369,7 +418,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    minHeight: 36,
+    minHeight: touchTarget.min,
+    paddingHorizontal: 12,
+    borderRadius: radius.button,
+  },
+  continueActionPressed: {
+    backgroundColor: colors.accent.soft,
   },
   continueActionText: {
     fontSize: 14,
@@ -433,6 +487,9 @@ const styles = StyleSheet.create({
     color: colors.accent.primary,
   },
   doneBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
     paddingHorizontal: 8,
     paddingVertical: 2,
     borderRadius: radius.pill,
