@@ -11,26 +11,45 @@ function formatTime(sec: number): string {
   return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
 }
 
-export const StickyMiniPlayer: React.FC = () => {
+interface StickyMiniPlayerProps {
+  onOpenTopic?: (topicId: string) => void;
+}
+
+export const StickyMiniPlayer: React.FC<StickyMiniPlayerProps> = ({ onOpenTopic }) => {
   const {
+    playbackMode,
     currentTopic,
     isPlaying,
     positionSec,
     durationSec,
+    currentSectionIndex,
+    totalSections,
     speed,
     togglePlayPause,
     seekBy,
+    previousSection,
+    nextSection,
     cycleSpeed,
     stopAudio,
   } = useAudioPlayer();
 
-  if (!currentTopic) return null;
+  if (!currentTopic || playbackMode === 'idle') return null;
 
-  const ratio = durationSec > 0 ? Math.min(1, positionSec / durationSec) : 0;
+  const isTts = playbackMode === 'tts';
+  const ratio = isTts
+    ? totalSections > 0
+      ? Math.min(1, (currentSectionIndex + 1) / totalSections)
+      : 0
+    : durationSec > 0
+    ? Math.min(1, positionSec / durationSec)
+    : 0;
+
+  const activeHeading =
+    currentTopic.sections[currentSectionIndex]?.heading || currentTopic.title;
 
   return (
     <View style={styles.container}>
-      {/* Seekbar tipis 3dp di tepi atas */}
+      {/* Seekbar / progress bar nyata 3dp di tepi atas */}
       <View style={styles.seekTrack}>
         <View style={[styles.seekFill, { width: `${Math.round(ratio * 100)}%` }]} />
       </View>
@@ -39,7 +58,7 @@ export const StickyMiniPlayer: React.FC = () => {
         <Pressable
           onPress={togglePlayPause}
           accessibilityRole="button"
-          accessibilityLabel={isPlaying ? 'Jeda audio' : 'Putar audio'}
+          accessibilityLabel={isPlaying ? 'Jeda narasi' : 'Putar narasi'}
           style={styles.playButton}
         >
           <Ionicons
@@ -49,37 +68,80 @@ export const StickyMiniPlayer: React.FC = () => {
           />
         </Pressable>
 
-        <Pressable
-          onPress={() => seekBy(-10)}
-          accessibilityRole="button"
-          accessibilityLabel="Mundur 10 detik"
-          style={styles.seekBtn}
-        >
-          <Text style={styles.seekText}>-10s</Text>
-        </Pressable>
+        {isTts ? (
+          <>
+            <Pressable
+              onPress={previousSection}
+              disabled={currentSectionIndex <= 0}
+              accessibilityRole="button"
+              accessibilityLabel="Bagian sebelumnya"
+              style={styles.seekBtn}
+            >
+              <Ionicons
+                name="play-skip-back"
+                size={18}
+                color={currentSectionIndex <= 0 ? colors.text.disabled : colors.accent.primary}
+              />
+            </Pressable>
+            <Pressable
+              onPress={nextSection}
+              disabled={currentSectionIndex + 1 >= totalSections}
+              accessibilityRole="button"
+              accessibilityLabel="Bagian berikutnya"
+              style={styles.seekBtn}
+            >
+              <Ionicons
+                name="play-skip-forward"
+                size={18}
+                color={
+                  currentSectionIndex + 1 >= totalSections
+                    ? colors.text.disabled
+                    : colors.accent.primary
+                }
+              />
+            </Pressable>
+          </>
+        ) : (
+          <>
+            <Pressable
+              onPress={() => seekBy(-10)}
+              accessibilityRole="button"
+              accessibilityLabel="Mundur 10 detik"
+              style={styles.seekBtn}
+            >
+              <Text style={styles.seekText}>-10s</Text>
+            </Pressable>
+            <Pressable
+              onPress={() => seekBy(10)}
+              accessibilityRole="button"
+              accessibilityLabel="Maju 10 detik"
+              style={styles.seekBtn}
+            >
+              <Text style={styles.seekText}>+10s</Text>
+            </Pressable>
+          </>
+        )}
 
         <Pressable
-          onPress={() => seekBy(10)}
+          onPress={() => onOpenTopic?.(currentTopic.id)}
+          style={styles.info}
           accessibilityRole="button"
-          accessibilityLabel="Maju 10 detik"
-          style={styles.seekBtn}
+          accessibilityLabel={`Buka materi ${currentTopic.title}`}
         >
-          <Text style={styles.seekText}>+10s</Text>
-        </Pressable>
-
-        <View style={styles.info}>
           <Text numberOfLines={1} style={styles.title}>
             {currentTopic.title}
           </Text>
-          <Text style={styles.timer}>
-            {formatTime(positionSec)} / {formatTime(durationSec)}
+          <Text numberOfLines={1} style={styles.timer}>
+            {isTts
+              ? `Bagian ${currentSectionIndex + 1}/${totalSections} • ${activeHeading}`
+              : `${formatTime(positionSec)} / ${formatTime(durationSec)}`}
           </Text>
-        </View>
+        </Pressable>
 
         <Pressable
           onPress={cycleSpeed}
           accessibilityRole="button"
-          accessibilityLabel="Ubah kecepatan audio"
+          accessibilityLabel="Ubah kecepatan narasi"
           style={styles.speedPill}
         >
           <Text style={styles.speedText}>{speed}x</Text>
@@ -88,7 +150,7 @@ export const StickyMiniPlayer: React.FC = () => {
         <Pressable
           onPress={stopAudio}
           accessibilityRole="button"
-          accessibilityLabel="Tutup pemutar audio"
+          accessibilityLabel="Tutup pemutar narasi"
           style={styles.closeBtn}
         >
           <Ionicons name="close" size={18} color={colors.text.muted} />
@@ -131,7 +193,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   seekBtn: {
-    minWidth: 36,
+    minWidth: 34,
     minHeight: 40,
     alignItems: 'center',
     justifyContent: 'center',

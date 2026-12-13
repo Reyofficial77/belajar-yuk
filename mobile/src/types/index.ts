@@ -45,6 +45,7 @@ export interface VocabularyEntry {
   term: string;
   pronunciation: string;
   meaning: string;
+  lang?: string;
 }
 
 export interface Topic {
@@ -60,6 +61,7 @@ export interface Topic {
   audio_url: string;
   audio_duration: number;
   audio_timestamps: [string, number, number][];
+  audio_lang?: string;
   version: string;
 }
 
@@ -77,6 +79,7 @@ export interface QuizItem {
   prompt: string;
   audio_clip_url?: string;
   audio_clip_text?: string;
+  audio_lang?: string;
   options: string[] | MatchingPair[];
   correct_answer: string | string[] | Record<string, string>;
   fact_explanation: string;
@@ -89,6 +92,20 @@ export interface UserProgress {
   last_read_at: string | null;
   quiz_best_score: number;
   audio_local_uri: string | null;
+  read_sections: string[];
+}
+
+export interface PillarStat {
+  pillar: PillarType;
+  subjectCount: number;
+  topicCount: number;
+  completedCount: number;
+}
+
+export interface CatalogCounts {
+  subjects: number;
+  topics: number;
+  quizzes: number;
 }
 
 export interface CatalogBundle {

@@ -1,6 +1,6 @@
 import React from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
-import { NavigationContainer } from '@react-navigation/native';
+import { NavigationContainer, createNavigationContainerRef } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
@@ -21,6 +21,7 @@ import type { MainTabParamList, RootStackParamList } from './types';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 const Tab = createBottomTabNavigator<MainTabParamList>();
+const navigationRef = createNavigationContainerRef<RootStackParamList>();
 
 const MainTabs: React.FC = () => {
   return (
@@ -80,7 +81,7 @@ export const RootNavigator: React.FC = () => {
 
   return (
     <View style={styles.root}>
-      <NavigationContainer>
+      <NavigationContainer ref={navigationRef}>
         <Stack.Navigator screenOptions={{ headerShown: false }}>
           {!profile ? (
             <>
@@ -99,7 +100,13 @@ export const RootNavigator: React.FC = () => {
           )}
         </Stack.Navigator>
       </NavigationContainer>
-      <StickyMiniPlayer />
+      <StickyMiniPlayer
+        onOpenTopic={(topicId) => {
+          if (navigationRef.isReady()) {
+            navigationRef.navigate('LearnDetail', { topicId });
+          }
+        }}
+      />
     </View>
   );
 };

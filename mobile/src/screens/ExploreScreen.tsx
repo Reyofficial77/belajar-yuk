@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import {
   FlatList,
   Pressable,
+  ScrollView,
   StyleSheet,
   Text,
   TextInput,
@@ -15,13 +16,21 @@ import { useAudioPlayer } from '../context/AudioContext';
 import { searchTopicsLocal } from '../db/database';
 import type { RootStackParamList } from '../navigation/types';
 import { colors, radius, spacing, typography } from '../theme/tokens';
-import type { PillarType, Topic } from '../types';
+import type { EducationLevel, PillarType, Topic } from '../types';
 
-const FILTERS: Array<{ id: PillarType | 'all'; label: string }> = [
+const PILLAR_FILTERS: Array<{ id: PillarType | 'all'; label: string }> = [
   { id: 'all', label: 'Semua' },
   { id: 'bahasa', label: 'Bahasa' },
   { id: 'mapel', label: 'Mata Pelajaran' },
   { id: 'sejarah', label: 'Sejarah' },
+];
+
+const LEVEL_FILTERS: Array<{ id: EducationLevel | 'all'; label: string }> = [
+  { id: 'all', label: 'Semua Jenjang' },
+  { id: 'SD', label: 'SD' },
+  { id: 'SMP', label: 'SMP' },
+  { id: 'SMA/SMK', label: 'SMA/SMK' },
+  { id: 'Mahasiswa', label: 'Mahasiswa' },
 ];
 
 type SearchResultItem = Topic & { subject_title: string; pillar: PillarType };
@@ -31,22 +40,28 @@ export const ExploreScreen: React.FC = () => {
   const { currentTopic } = useAudioPlayer();
   const [query, setQuery] = useState('');
   const [pillar, setPillar] = useState<PillarType | 'all'>('all');
+  const [level, setLevel] = useState<EducationLevel | 'all'>('all');
   const [results, setResults] = useState<SearchResultItem[]>([]);
 
-  const runSearch = useCallback(async (q: string, p: PillarType | 'all') => {
-    const rows = await searchTopicsLocal(q, p);
-    setResults(rows);
-  }, []);
+  const runSearch = useCallback(
+    async (q: string, p: PillarType | 'all', lvl: EducationLevel | 'all') => {
+      const rows = await searchTopicsLocal(q, p, lvl);
+      setResults(rows);
+    },
+    []
+  );
 
   useEffect(() => {
-    runSearch(query, pillar).catch(() => undefined);
-  }, [query, pillar, runSearch]);
+    runSearch(query, pillar, level).catch(() => undefined);
+  }, [query, pillar, level, runSearch]);
 
   return (
     <SafeAreaView edges={['top']} style={styles.safe}>
       <View style={styles.headerBlock}>
         <Text style={styles.title}>Eksplorasi Materi</Text>
-        <Text style={styles.subtitle}>Pencarian instan dari database SQLite lokal</Text>
+        <Text style={styles.subtitle}>
+          Pencarian instan SQLite lokal • {results.length} materi ditemukan
+        </Text>
 
         <View style={styles.searchBox}>
           <Ionicons name="search-outline" size={20} color={colors.text.muted} />
@@ -65,7 +80,7 @@ export const ExploreScreen: React.FC = () => {
         </View>
 
         <View style={styles.filterRow}>
-          {FILTERS.map((f) => {
+          {PILLAR_FILTERS.map((f) => {
             const active = f.id === pillar;
             return (
               <Pressable
@@ -80,6 +95,27 @@ export const ExploreScreen: React.FC = () => {
             );
           })}
         </View>
+
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.levelRow}
+        >
+          {LEVEL_FILTERS.map((f) => {
+            const active = f.id === level;
+            return (
+              <Pressable
+                key={f.id}
+                onPress={() => setLevel(f.id)}
+                style={[styles.levelChip, active && styles.levelChipActive]}
+              >
+                <Text style={[styles.levelText, active && styles.levelTextActive]}>
+                  {f.label}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </ScrollView>
       </View>
 
       <FlatList
@@ -94,7 +130,7 @@ export const ExploreScreen: React.FC = () => {
             <Ionicons name="search-outline" size={32} color={colors.text.muted} />
             <Text style={styles.emptyTitle}>Materi tidak ditemukan</Text>
             <Text style={styles.emptySub}>
-              Coba kata kunci lain atau ubah filter kategori.
+              Coba kata kunci lain atau ubah filter kategori dan jenjang.
             </Text>
           </View>
         }
@@ -112,6 +148,9 @@ export const ExploreScreen: React.FC = () => {
             <Text style={styles.cardTitle}>{item.title}</Text>
             <Text numberOfLines={2} style={styles.cardSummary}>
               {item.summary}
+            </Text>
+            <Text style={styles.cardLevels}>
+              {item.education_levels.join(' • ')} • {item.sections.length} bagian
             </Text>
           </Pressable>
         )}
@@ -161,6 +200,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: 8,
+    marginBottom: 10,
   },
   chip: {
     minHeight: 36,
@@ -182,6 +222,32 @@ const styles = StyleSheet.create({
     color: colors.text.secondary,
   },
   chipTextActive: {
+    color: colors.accent.primary,
+  },
+  levelRow: {
+    gap: 8,
+    paddingRight: 8,
+  },
+  levelChip: {
+    minHeight: 32,
+    paddingHorizontal: 12,
+    borderRadius: radius.pill,
+    borderWidth: 1,
+    borderColor: colors.border.default,
+    backgroundColor: colors.bg.surface,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  levelChipActive: {
+    backgroundColor: colors.accent.soft,
+    borderColor: colors.accent.primary,
+  },
+  levelText: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: colors.text.muted,
+  },
+  levelTextActive: {
     color: colors.accent.primary,
   },
   listContent: {
@@ -227,6 +293,12 @@ const styles = StyleSheet.create({
     ...typography.body,
     fontSize: 14,
     lineHeight: 20,
+    marginBottom: 8,
+  },
+  cardLevels: {
+    fontSize: 12,
+    fontWeight: '500',
+    color: colors.text.muted,
   },
   emptyBox: {
     alignItems: 'center',

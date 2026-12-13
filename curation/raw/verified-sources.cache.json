@@ -1,0 +1,2628 @@
+{
+  "fetched_at": "2026-12-13T12:05:56.976Z",
+  "summary": {
+    "total_topics": 64,
+    "wikipedia_ok": 64,
+    "forum_matched": 64,
+    "forum_sites_queried": 19
+  },
+  "topics": {
+    "top-ind-eyd-kalimat-efektif": {
+      "topic_id": "top-ind-eyd-kalimat-efektif",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Ejaan yang Disempurnakan",
+        "canonical_url": "https://id.wikipedia.org/wiki/Ejaan_yang_Disempurnakan",
+        "revision": "29512418",
+        "extract": "Ejaan Bahasa Indonesia yang Disempurnakan adalah ejaan bahasa Indonesia yang berlaku sejak tahun 1972 hingga 2015 menggantikan Ejaan Baru, serta kembali berlaku sejak tahun 2022 menggantikan Ejaan Bahasa Indonesia. EYD adalah pedoman resmi yang dapat dipergunakan oleh instansi pemerintah dan swasta serta masyarakat dalam penggunaan bahasa Indonesia secara baik dan benar. Ejaan ini diperkuat dengan Surat Keputusan Kepala Badan Pengembangan dan Pembinaan Bahasa Kementerian Pendidikan, Kebudayaan, RIset, dan Teknologi Nomor 0424/I/BS.00.01/2022 tentang Ejaan Bahasa Indonesia yang Disempurnakan."
+      },
+      "forum_site": "linguistics",
+      "forum_tag": "orthography",
+      "forum_qa": [
+        {
+          "question_id": 31870,
+          "title": "Why did Old English lose both thorn and eth?",
+          "link": "https://linguistics.stackexchange.com/questions/31870/why-did-old-english-lose-both-thorn-and-eth",
+          "score": 80,
+          "tags": [
+            "orthography",
+            "old-english"
+          ]
+        },
+        {
+          "question_id": 1069,
+          "title": "Is there really a difference between agglutinative and non-agglutinative languages when spoken?",
+          "link": "https://linguistics.stackexchange.com/questions/1069/is-there-really-a-difference-between-agglutinative-and-non-agglutinative-languag",
+          "score": 41,
+          "tags": [
+            "morphology",
+            "linguistic-typology",
+            "orthography",
+            "agglutination",
+            "basque"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://ejaan.kemdikbud.go.id/",
+        "https://badanbahasa.kemdikbud.go.id/produk-detail/723/eyd-edisi-v"
+      ],
+      "reference_type": "official_standard"
+    },
+    "top-ind-teks-eksposisi-argumentasi": {
+      "topic_id": "top-ind-teks-eksposisi-argumentasi",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Eksposisi",
+        "canonical_url": "https://id.wikipedia.org/wiki/Eksposisi",
+        "revision": "25680967",
+        "extract": "Eksposisi secara etimologi berasal dari bahasa latin exposition yang artinya membuka atau memulai. Teks eksposisi digunakan untuk menyampaikan pendapat mengenai suatu permasalahan dengan pengetahuan dan wawasan kepada pembaca."
+      },
+      "forum_site": "linguistics",
+      "forum_tag": "syntax",
+      "forum_qa": [
+        {
+          "question_id": 2427,
+          "title": "What characteristics are unique to English (or at least rare among language as a whole)?",
+          "link": "https://linguistics.stackexchange.com/questions/2427/what-characteristics-are-unique-to-english-or-at-least-rare-among-language-as-a",
+          "score": 77,
+          "tags": [
+            "syntax",
+            "english",
+            "grammar",
+            "linguistic-typology",
+            "pronunciation"
+          ]
+        },
+        {
+          "question_id": 3484,
+          "title": "What&#39;s the difference between syntax and grammar?",
+          "link": "https://linguistics.stackexchange.com/questions/3484/whats-the-difference-between-syntax-and-grammar",
+          "score": 54,
+          "tags": [
+            "syntax",
+            "grammar",
+            "terminology"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://kbbi.kemdikbud.go.id/",
+        "https://buku.kemdikbud.go.id/"
+      ],
+      "reference_type": "curriculum_guideline"
+    },
+    "top-ind-majas-sastra": {
+      "topic_id": "top-ind-majas-sastra",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Majas",
+        "canonical_url": "https://id.wikipedia.org/wiki/Majas",
+        "revision": "30213194",
+        "extract": "Majas atau gaya bahasa dalam bahasa Indonesia\nadalah pemakaian ragam tertentu untuk memperoleh efek-efek tertentu yang membuat sebuah karya sastra semakin hidup, keseluruhan ciri bahasa sekelompok penulis sastra dan cara khas dalam menyampaikan pikiran dan perasaan, baik secara lisan maupun tertulis.\nMajas digunakan dalam penulisan karya sastra, termasuk di dalamnya puisi dan prosa. Umumnya puisi dapat mempergunakan lebih banyak majas dibandingkan dengan prosa. Majas adalah bahasa kiasan yang dapat menghidupkan sebuah karya sastra dan menimbulkan konotasi tertentu. Penggunaan majas yang tepat akan membantu pembaca untuk memahami makna dalam sebuah karya sastra."
+      },
+      "forum_site": "linguistics",
+      "forum_tag": "semantics",
+      "forum_qa": [
+        {
+          "question_id": 31870,
+          "title": "Why did Old English lose both thorn and eth?",
+          "link": "https://linguistics.stackexchange.com/questions/31870/why-did-old-english-lose-both-thorn-and-eth",
+          "score": 80,
+          "tags": [
+            "orthography",
+            "old-english"
+          ]
+        },
+        {
+          "question_id": 2427,
+          "title": "What characteristics are unique to English (or at least rare among language as a whole)?",
+          "link": "https://linguistics.stackexchange.com/questions/2427/what-characteristics-are-unique-to-english-or-at-least-rare-among-language-as-a",
+          "score": 77,
+          "tags": [
+            "syntax",
+            "english",
+            "grammar",
+            "linguistic-typology",
+            "pronunciation"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://badanbahasa.kemdikbud.go.id/",
+        "https://kbbi.kemdikbud.go.id/"
+      ],
+      "reference_type": "linguistic_reference"
+    },
+    "top-ind-karya-ilmiah": {
+      "topic_id": "top-ind-karya-ilmiah",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Karya ilmiah",
+        "canonical_url": "https://id.wikipedia.org/wiki/Karya_ilmiah",
+        "revision": "29840763",
+        "extract": "Karya ilmiah adalah hasil karya yang diperoleh dari kegiatan menulis dengan menerapkan konvensi ilmiah. Penulisan karya ilmiah menggunakan logika berpikir dan gaya bahasa yang sistematis. Tiap jenis karya ilmiah memiliki gaya penulisan yang berbeda. Karya ilmiah dapat berbentuk laporan penelitian, artikel, makalah, dan buku referensi. Berdasarkan kandungan isinya, karya ilmiah dapat dikelompokkan menjadi laporan hasil pengkajian atau penelitian maupun tinjauan, ulasan, atau gagasan ilmiah. Menurut kandungan isinya, karya ilmiah dapat berbentuk laporan penelitian, artikel hasil penelitian, artikel gagasan konseptual, atau makalah."
+      },
+      "forum_site": "academia",
+      "forum_tag": "academic-writing",
+      "forum_qa": [
+        {
+          "question_id": 2219,
+          "title": "How should I deal with becoming discouraged as a graduate student?",
+          "link": "https://academia.stackexchange.com/questions/2219/how-should-i-deal-with-becoming-discouraged-as-a-graduate-student",
+          "score": 640,
+          "tags": [
+            "research-process",
+            "graduate-school",
+            "emotional-responses"
+          ]
+        },
+        {
+          "question_id": 51631,
+          "title": "How to ask dumb questions",
+          "link": "https://academia.stackexchange.com/questions/51631/how-to-ask-dumb-questions",
+          "score": 399,
+          "tags": [
+            "conference",
+            "mathematics",
+            "reference-request",
+            "seminars",
+            "answering-questions"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://ejaan.kemdikbud.go.id/",
+        "https://rama.kemdikbud.go.id/"
+      ],
+      "reference_type": "academic_guideline"
+    },
+    "top-eng-present-tenses": {
+      "topic_id": "top-eng-present-tenses",
+      "wikipedia": {
+        "status": 200,
+        "lang": "en",
+        "title": "Simple present",
+        "canonical_url": "https://en.wikipedia.org/wiki/Simple_present",
+        "revision": "1336461618",
+        "extract": "The simple present, present simple, or present indefinite is one of the verb forms associated with the present tense in modern English. It is commonly referred to as a tense, although it also encodes certain information about aspect in addition to the present time. The simple present is the most commonly used verb form in English, accounting for more than half of verbs in spoken English."
+      },
+      "forum_site": "english",
+      "forum_tag": "tenses",
+      "forum_qa": [
+        {
+          "question_id": 24750,
+          "title": "How do you quote a passage that has used &#39;[sic]&#39; mistakenly?",
+          "link": "https://english.stackexchange.com/questions/24750/how-do-you-quote-a-passage-that-has-used-sic-mistakenly",
+          "score": 630,
+          "tags": [
+            "punctuation",
+            "quotations"
+          ]
+        },
+        {
+          "question_id": 9780,
+          "title": "Did English ever have a formal version of &quot;you&quot;?",
+          "link": "https://english.stackexchange.com/questions/9780/did-english-ever-have-a-formal-version-of-you",
+          "score": 479,
+          "tags": [
+            "etymology",
+            "pronouns",
+            "formality",
+            "personal-pronouns",
+            "thou-thee-thy-thine"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://dictionary.cambridge.org/grammar/british-grammar/present-simple-i-work"
+      ],
+      "reference_type": "grammar_reference"
+    },
+    "top-eng-past-perfect": {
+      "topic_id": "top-eng-past-perfect",
+      "wikipedia": {
+        "status": 200,
+        "lang": "en",
+        "title": "Present perfect",
+        "canonical_url": "https://en.wikipedia.org/wiki/Present_perfect",
+        "revision": "1379339040",
+        "extract": "The present perfect is a grammatical combination of the present tense and perfect aspect that is used to express a past event that has present consequences. The term is used particularly in the context of English grammar to refer to forms like \"I have finished\". The forms are present because they use the present tense of the auxiliary verb have, and perfect because they use that auxiliary in combination with the past participle of the main verb."
+      },
+      "forum_site": "english",
+      "forum_tag": "present-perfect",
+      "forum_qa": [
+        {
+          "question_id": 24750,
+          "title": "How do you quote a passage that has used &#39;[sic]&#39; mistakenly?",
+          "link": "https://english.stackexchange.com/questions/24750/how-do-you-quote-a-passage-that-has-used-sic-mistakenly",
+          "score": 630,
+          "tags": [
+            "punctuation",
+            "quotations"
+          ]
+        },
+        {
+          "question_id": 9780,
+          "title": "Did English ever have a formal version of &quot;you&quot;?",
+          "link": "https://english.stackexchange.com/questions/9780/did-english-ever-have-a-formal-version-of-you",
+          "score": 479,
+          "tags": [
+            "etymology",
+            "pronouns",
+            "formality",
+            "personal-pronouns",
+            "thou-thee-thy-thine"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://dictionary.cambridge.org/grammar/british-grammar/past-simple-i-worked"
+      ],
+      "reference_type": "grammar_reference"
+    },
+    "top-eng-passive-conditional": {
+      "topic_id": "top-eng-passive-conditional",
+      "wikipedia": {
+        "status": 200,
+        "lang": "en",
+        "title": "English conditional sentences",
+        "canonical_url": "https://en.wikipedia.org/wiki/English_conditional_sentences",
+        "revision": "1272201371",
+        "extract": "Prototypical conditional sentences in English are those of the form \"If X, then Y\". The clause X is referred to as the antecedent, while the clause Y is called the consequent. A conditional is understood as expressing its consequent under the temporary hypothetical assumption of its antecedent."
+      },
+      "forum_site": "english",
+      "forum_tag": "conditionals",
+      "forum_qa": [
+        {
+          "question_id": 24750,
+          "title": "How do you quote a passage that has used &#39;[sic]&#39; mistakenly?",
+          "link": "https://english.stackexchange.com/questions/24750/how-do-you-quote-a-passage-that-has-used-sic-mistakenly",
+          "score": 630,
+          "tags": [
+            "punctuation",
+            "quotations"
+          ]
+        },
+        {
+          "question_id": 9780,
+          "title": "Did English ever have a formal version of &quot;you&quot;?",
+          "link": "https://english.stackexchange.com/questions/9780/did-english-ever-have-a-formal-version-of-you",
+          "score": 479,
+          "tags": [
+            "etymology",
+            "pronouns",
+            "formality",
+            "personal-pronouns",
+            "thou-thee-thy-thine"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://dictionary.cambridge.org/grammar/british-grammar/passive-voice"
+      ],
+      "reference_type": "grammar_reference"
+    },
+    "top-eng-academic-reported": {
+      "topic_id": "top-eng-academic-reported",
+      "wikipedia": {
+        "status": 200,
+        "lang": "en",
+        "title": "Indirect speech",
+        "canonical_url": "https://en.wikipedia.org/wiki/Indirect_speech",
+        "revision": "1390053557",
+        "extract": " In linguistics, speech or indirect discourse is a grammatical mechanism for reporting the content of another utterance without directly quoting it. For example, the English sentence Jill said she was coming is indirect discourse while Jill said \"I'm coming\" would be direct discourse. In fiction, the \"utterance\" might amount to an unvoiced thought that passes through a stream of consciousness, as reported by an omniscient narrator."
+      },
+      "forum_site": "english",
+      "forum_tag": "reported-speech",
+      "forum_qa": [
+        {
+          "question_id": 24750,
+          "title": "How do you quote a passage that has used &#39;[sic]&#39; mistakenly?",
+          "link": "https://english.stackexchange.com/questions/24750/how-do-you-quote-a-passage-that-has-used-sic-mistakenly",
+          "score": 630,
+          "tags": [
+            "punctuation",
+            "quotations"
+          ]
+        },
+        {
+          "question_id": 9780,
+          "title": "Did English ever have a formal version of &quot;you&quot;?",
+          "link": "https://english.stackexchange.com/questions/9780/did-english-ever-have-a-formal-version-of-you",
+          "score": 479,
+          "tags": [
+            "etymology",
+            "pronouns",
+            "formality",
+            "personal-pronouns",
+            "thou-thee-thy-thine"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://dictionary.cambridge.org/grammar/british-grammar/reported-speech-indirect-speech"
+      ],
+      "reference_type": "grammar_reference"
+    },
+    "top-jpn-hiragana-katakana": {
+      "topic_id": "top-jpn-hiragana-katakana",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Hiragana",
+        "canonical_url": "https://id.wikipedia.org/wiki/Hiragana",
+        "revision": "28016548",
+        "extract": "Hiragana adalah suatu cara penulisan bahasa Jepang dan mewakili sebutan sukukata. Pada masa silam, ia juga dikenali sebagai onna de (女手) atau 'tulisan wanita' karena biasa digunakan oleh kaum wanita. Kaum lelaki pada masa itu menulis menggunakan tulisan Kanji dan Katakana. Hiragana mulai digunakan secara luas pada abad ke-10 Masehi."
+      },
+      "forum_site": "japanese",
+      "forum_tag": "kana",
+      "forum_qa": [
+        {
+          "question_id": 1254,
+          "title": "What are the differences between じ and ぢ, and ず and づ?",
+          "link": "https://japanese.stackexchange.com/questions/1254/what-are-the-differences-between-%e3%81%98-and-%e3%81%a2-and-%e3%81%9a-and-%e3%81%a5",
+          "score": 96,
+          "tags": [
+            "pronunciation",
+            "orthography",
+            "phonology",
+            "kana",
+            "kana-usage"
+          ]
+        },
+        {
+          "question_id": 88,
+          "title": "Why were ゐ and ゑ eliminated?",
+          "link": "https://japanese.stackexchange.com/questions/88/why-were-%e3%82%90-and-%e3%82%91-eliminated",
+          "score": 64,
+          "tags": [
+            "kana",
+            "history",
+            "obsolete-kana",
+            "language-reform"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://www.jlpt.jp/e/about/levelsummary.html"
+      ],
+      "reference_type": "language_standard"
+    },
+    "top-jpn-struktur-partikel": {
+      "topic_id": "top-jpn-struktur-partikel",
+      "wikipedia": {
+        "status": 200,
+        "lang": "en",
+        "title": "Japanese particles",
+        "canonical_url": "https://en.wikipedia.org/wiki/Japanese_particles",
+        "revision": "1375463365",
+        "extract": "Japanese particles, joshi (助詞) or teni(o)ha , are suffixes or short words in Japanese grammar that immediately follow the modified noun, verb, adjective, or sentence. Their grammatical range can indicate various meanings and functions, such as speaker affect and assertiveness."
+      },
+      "forum_site": "japanese",
+      "forum_tag": "particles",
+      "forum_qa": [
+        {
+          "question_id": 22,
+          "title": "What&#39;s the difference between wa (は) and ga (が)?",
+          "link": "https://japanese.stackexchange.com/questions/22/whats-the-difference-between-wa-%e3%81%af-and-ga-%e3%81%8c",
+          "score": 195,
+          "tags": [
+            "grammar",
+            "particles",
+            "particle-は",
+            "particle-が",
+            "は-and-が"
+          ]
+        },
+        {
+          "question_id": 1096,
+          "title": "What is the difference between &quot;に&quot;  and &quot;には&quot;?",
+          "link": "https://japanese.stackexchange.com/questions/1096/what-is-the-difference-between-%e3%81%ab-and-%e3%81%ab%e3%81%af",
+          "score": 100,
+          "tags": [
+            "grammar",
+            "particles",
+            "particle-に",
+            "particle-は"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://www.jpf.go.jp/e/project/japanese/teach/ts/index.html"
+      ],
+      "reference_type": "language_standard"
+    },
+    "top-jpn-bilangan-waktu": {
+      "topic_id": "top-jpn-bilangan-waktu",
+      "wikipedia": {
+        "status": 200,
+        "lang": "en",
+        "title": "Japanese numerals",
+        "canonical_url": "https://en.wikipedia.org/wiki/Japanese_numerals",
+        "revision": "1390335000",
+        "extract": "The Japanese numerals  are numerals that are used in Japanese. In writing, they are the same as the Chinese numerals, and large numbers follow the Chinese style of grouping by 10,000. Two pronunciations are used: the Sino-Japanese readings of the Chinese characters and the Japanese yamato kotoba."
+      },
+      "forum_site": "japanese",
+      "forum_tag": "numbers",
+      "forum_qa": [
+        {
+          "question_id": 328,
+          "title": "How to choose between &quot;よん&quot; (yon) vs &quot;し&quot; (shi) for &quot;四&quot; (4) and &quot;しち&quot; (shichi) vs &quot;なな&quot; (nana) for &quot;七&quot; (7)?",
+          "link": "https://japanese.stackexchange.com/questions/328/how-to-choose-between-%e3%82%88%e3%82%93-yon-vs-%e3%81%97-shi-for-%e5%9b%9b-4-and-%e3%81%97%e3%81%a1-shichi-vs",
+          "score": 68,
+          "tags": [
+            "word-choice",
+            "pronunciation",
+            "numbers",
+            "readings"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://www.jlpt.jp/e/about/levelsummary.html"
+      ],
+      "reference_type": "language_standard"
+    },
+    "top-arb-hijaiyah-salam": {
+      "topic_id": "top-arb-hijaiyah-salam",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Abjad Arab",
+        "canonical_url": "https://id.wikipedia.org/wiki/Abjad_Arab",
+        "revision": "29966713",
+        "extract": "Abjad Arab adalah abjad yang digunakan untuk menuliskan Bahasa Arab, serta beberapa bahasa di Asia dan Afrika. Abjad Arab terdiri dari 28 huruf dengan arah penulisan dari kanan ke kiri dengan gaya tulisan bersambung."
+      },
+      "forum_site": "linguistics",
+      "forum_tag": "arabic",
+      "forum_qa": [
+        {
+          "question_id": 33693,
+          "title": "Why do English transliterations of Arabic names have so many Qs in them?",
+          "link": "https://linguistics.stackexchange.com/questions/33693/why-do-english-transliterations-of-arabic-names-have-so-many-qs-in-them",
+          "score": 49,
+          "tags": [
+            "english",
+            "arabic",
+            "transliteration",
+            "velar"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://www.britannica.com/topic/Arabic-alphabet"
+      ],
+      "reference_type": "linguistic_reference"
+    },
+    "top-arb-isim-fiil-harf": {
+      "topic_id": "top-arb-isim-fiil-harf",
+      "wikipedia": {
+        "status": 200,
+        "lang": "en",
+        "title": "Arabic grammar",
+        "canonical_url": "https://en.wikipedia.org/wiki/Arabic_grammar",
+        "revision": "1387428824",
+        "extract": "Arabic grammar is the grammar of the Arabic language. Arabic is a Semitic language and its grammar has many similarities with the grammar of other Semitic languages. Classical Arabic and Modern Standard Arabic have largely the same grammar; colloquial spoken varieties of Arabic can vary in different ways."
+      },
+      "forum_site": "linguistics",
+      "forum_tag": "arabic",
+      "forum_qa": [
+        {
+          "question_id": 33693,
+          "title": "Why do English transliterations of Arabic names have so many Qs in them?",
+          "link": "https://linguistics.stackexchange.com/questions/33693/why-do-english-transliterations-of-arabic-names-have-so-many-qs-in-them",
+          "score": 49,
+          "tags": [
+            "english",
+            "arabic",
+            "transliteration",
+            "velar"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://www.britannica.com/topic/Arabic-language"
+      ],
+      "reference_type": "linguistic_reference"
+    },
+    "top-arb-dhamir-perkenalan": {
+      "topic_id": "top-arb-dhamir-perkenalan",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Bahasa Arab",
+        "canonical_url": "https://id.wikipedia.org/wiki/Bahasa_Arab",
+        "revision": "30201372",
+        "extract": "Bahasa Arab adalah salah satu bahasa Semit Tengah, yang termasuk dalam rumpun bahasa Semit dan berkerabat dengan bahasa Ibrani dan bahasa-bahasa Neo-Arami. Bahasa Arab memiliki lebih banyak penutur daripada bahasa-bahasa lainnya dalam rumpun bahasa Semit. Ia dituturkan oleh lebih dari 280 juta orang sebagai bahasa pertama, yang mana sebagian besar tinggal di Timur Tengah dan Afrika Utara. Bahasa ini adalah bahasa resmi dari 25 negara, dan merupakan bahasa peribadatan dalam agama Islam karena merupakan bahasa yang dipakai oleh Alquran dan merupakan satu-satunya bahasa yang disebut di dalam Alquran. Berdasarkan penyebaran geografisnya, bahasa Arab percakapan memiliki banyak variasi (dialek), beberapa dialeknya bahkan tidak dapat saling mengerti satu sama lain. Bahasa Arab Modern telah diklasifikasikan sebagai satu makrobahasa dengan 27 subbahasa dalam ISO 639-3. Bahasa Arab Baku diajarkan secara luas di sekolah dan universitas, serta digunakan di tempat kerja, pemerintahan, dan media massa."
+      },
+      "forum_site": "linguistics",
+      "forum_tag": "pronouns",
+      "forum_qa": [
+        {
+          "question_id": 14438,
+          "title": "Is there any language that uses different pronouns for &quot;we&quot; depending on whether the spoken to person is included in the group?",
+          "link": "https://linguistics.stackexchange.com/questions/14438/is-there-any-language-that-uses-different-pronouns-for-we-depending-on-whether",
+          "score": 47,
+          "tags": [
+            "list-of-languages",
+            "pronouns",
+            "clusivity"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://www.britannica.com/topic/Arabic-language"
+      ],
+      "reference_type": "linguistic_reference"
+    },
+    "top-zh-pinyin-nada": {
+      "topic_id": "top-zh-pinyin-nada",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Hanyu Pinyin",
+        "canonical_url": "https://id.wikipedia.org/wiki/Hanyu_Pinyin",
+        "revision": "29830003",
+        "extract": "Hànyǔ Pīnyīn ataupun sering disingkat Pīnyīn dalam bahasa Mandarin adalah sistem romanisasi untuk bahasa Mandarin yang digunakan di Republik Rakyat Tiongkok, Hong Kong, Taiwan, Indonesia, Malaysia, dan Singapura."
+      },
+      "forum_site": "chinese",
+      "forum_tag": "pinyin",
+      "forum_qa": [
+        {
+          "question_id": 1120,
+          "title": "Resources for learning Mandarin Chinese",
+          "link": "https://chinese.stackexchange.com/questions/1120/resources-for-learning-mandarin-chinese",
+          "score": 154,
+          "tags": [
+            "mandarin",
+            "resources"
+          ]
+        },
+        {
+          "question_id": 737,
+          "title": "Is there a lot of value in learning to write Chinese characters?",
+          "link": "https://chinese.stackexchange.com/questions/737/is-there-a-lot-of-value-in-learning-to-write-chinese-characters",
+          "score": 61,
+          "tags": [
+            "learning",
+            "handwriting"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://www.britannica.com/topic/Pinyin-romanization"
+      ],
+      "reference_type": "language_standard"
+    },
+    "top-zh-svo-salam": {
+      "topic_id": "top-zh-svo-salam",
+      "wikipedia": {
+        "status": 200,
+        "lang": "en",
+        "title": "Chinese grammar",
+        "canonical_url": "https://en.wikipedia.org/wiki/Chinese_grammar",
+        "revision": "1381309868",
+        "extract": "The grammar of Standard Chinese shares many features with other varieties of Chinese. The language almost entirely lacks inflection; words typically have only one grammatical form. Categories such as number and verb tense are often not expressed by grammatical means, but there are several particles that serve to express verbal aspect and, to some extent, mood."
+      },
+      "forum_site": "chinese",
+      "forum_tag": "grammar",
+      "forum_qa": [
+        {
+          "question_id": 89,
+          "title": "的, 地, 得, when do you use which?",
+          "link": "https://chinese.stackexchange.com/questions/89/%e7%9a%84-%e5%9c%b0-%e5%be%97-when-do-you-use-which",
+          "score": 57,
+          "tags": [
+            "grammar"
+          ]
+        },
+        {
+          "question_id": 253,
+          "title": "How do I decide whether to use 可以, 会 or 能?",
+          "link": "https://chinese.stackexchange.com/questions/253/how-do-i-decide-whether-to-use-%e5%8f%af%e4%bb%a5-%e4%bc%9a-or-%e8%83%bd",
+          "score": 38,
+          "tags": [
+            "grammar",
+            "usage"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://www.britannica.com/topic/Chinese-languages"
+      ],
+      "reference_type": "linguistic_reference"
+    },
+    "top-drh-bahasa-jawa": {
+      "topic_id": "top-drh-bahasa-jawa",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Bahasa Jawa",
+        "canonical_url": "https://id.wikipedia.org/wiki/Bahasa_Jawa",
+        "revision": "29964404",
+        "extract": "Bahasa Jawa adalah bahasa yang termasuk kedalam rumpun bahasa Austronesia yang utamanya dituturkan oleh penduduk bersuku Jawa di wilayah bagian tengah dan timur pulau Jawa. Bahasa Jawa juga dituturkan oleh diaspora Jawa di wilayah lain di Indonesia, seperti di Sumatra dan Kalimantan; serta di luar Indonesia seperti di Suriname, Belanda, dan Malaysia. Jumlah total penutur bahasa Jawa diperkirakan mencapai sekitar 80 juta pada tahun 2023."
+      },
+      "forum_site": "linguistics",
+      "forum_tag": "morphology",
+      "forum_qa": [
+        {
+          "question_id": 315,
+          "title": "Why did early Indo-European languages seem to be morphologically complex?",
+          "link": "https://linguistics.stackexchange.com/questions/315/why-did-early-indo-european-languages-seem-to-be-morphologically-complex",
+          "score": 69,
+          "tags": [
+            "historical-linguistics",
+            "morphology",
+            "language-change",
+            "indo-european"
+          ]
+        },
+        {
+          "question_id": 127,
+          "title": "Languages that are gaining morphological distinctions",
+          "link": "https://linguistics.stackexchange.com/questions/127/languages-that-are-gaining-morphological-distinctions",
+          "score": 41,
+          "tags": [
+            "historical-linguistics",
+            "morphology",
+            "language-change"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://badanbahasa.kemdikbud.go.id/"
+      ],
+      "reference_type": "linguistic_reference"
+    },
+    "top-drh-bahasa-sunda": {
+      "topic_id": "top-drh-bahasa-sunda",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Bahasa Sunda",
+        "canonical_url": "https://id.wikipedia.org/wiki/Bahasa_Sunda",
+        "revision": "30263003",
+        "extract": "Bahasa Sunda adalah sebuah bahasa dari cabang Melayu-Polinesia dalam rumpun bahasa Austronesia. Bahasa ini umumnya dituturkan oleh penduduk bersuku Sunda di wilayah yang disebut Tatar Sunda di Indonesia."
+      },
+      "forum_site": "linguistics",
+      "forum_tag": "morphology",
+      "forum_qa": [
+        {
+          "question_id": 315,
+          "title": "Why did early Indo-European languages seem to be morphologically complex?",
+          "link": "https://linguistics.stackexchange.com/questions/315/why-did-early-indo-european-languages-seem-to-be-morphologically-complex",
+          "score": 69,
+          "tags": [
+            "historical-linguistics",
+            "morphology",
+            "language-change",
+            "indo-european"
+          ]
+        },
+        {
+          "question_id": 127,
+          "title": "Languages that are gaining morphological distinctions",
+          "link": "https://linguistics.stackexchange.com/questions/127/languages-that-are-gaining-morphological-distinctions",
+          "score": 41,
+          "tags": [
+            "historical-linguistics",
+            "morphology",
+            "language-change"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://badanbahasa.kemdikbud.go.id/"
+      ],
+      "reference_type": "linguistic_reference"
+    },
+    "top-kka-berpikir-komputasional": {
+      "topic_id": "top-kka-berpikir-komputasional",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Berpikir komputasional",
+        "canonical_url": "https://id.wikipedia.org/wiki/Berpikir_komputasional",
+        "revision": "28728186",
+        "extract": "Berpikir Komputasional atau Computational Thinking merupakan proses kognitif atau pemikiran yang melibatkan penalaran logis di mana masalah dipecahkan, artefak, prosedur, dan sistem lebih dipahami. Berpikir komputasional tidak harus melibatkan komputer, akan tetapi merupakan proses berpikir yang terlibat dalam merumuskan masalah dan mengungkapkan solusinya sedemikian rupa sehingga komputer dapat bekerja secara efektif."
+      },
+      "forum_site": "cs",
+      "forum_tag": "algorithms",
+      "forum_qa": [
+        {
+          "question_id": 3,
+          "title": "Why is quicksort better than other sorting algorithms in practice?",
+          "link": "https://cs.stackexchange.com/questions/3/why-is-quicksort-better-than-other-sorting-algorithms-in-practice",
+          "score": 390,
+          "tags": [
+            "algorithms",
+            "sorting"
+          ]
+        },
+        {
+          "question_id": 23593,
+          "title": "Is there a system behind the magic of algorithm analysis?",
+          "link": "https://cs.stackexchange.com/questions/23593/is-there-a-system-behind-the-magic-of-algorithm-analysis",
+          "score": 196,
+          "tags": [
+            "algorithms",
+            "algorithm-analysis",
+            "runtime-analysis",
+            "proof-techniques",
+            "reference-question"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://kurikulum.kemdikbud.go.id/"
+      ],
+      "reference_type": "curriculum_guideline"
+    },
+    "top-kka-algoritma-pemrograman": {
+      "topic_id": "top-kka-algoritma-pemrograman",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Algoritma",
+        "canonical_url": "https://id.wikipedia.org/wiki/Algoritma",
+        "revision": "30111222",
+        "extract": "Dalam matematika dan ilmu komputer, algoritma adalah rangkaian terbatas dari instruksi-instruksi yang rumit, biasanya digunakan untuk menyelesaikan atau menjalankan suatu kelompok masalah komputasi tertentu. Algoritma digunakan sebagai spesifikasi untuk melakukan perhitungan dan pemrosesan data. Algoritma yang lebih mutakhir dapat melakukan deduksi otomatis dan menggunakan tes matematis dan logis untuk mengarahkan eksekusi kode melalui berbagai rute. Penggunaan karakteristik manusia sebagai deskriptor mesin secara metaforis telah dipraktikkan oleh Alan Turing dengan terminologi seperti \"memory\", \"search\" dan \"stimulus\"."
+      },
+      "forum_site": "cs",
+      "forum_tag": "algorithms",
+      "forum_qa": [
+        {
+          "question_id": 3,
+          "title": "Why is quicksort better than other sorting algorithms in practice?",
+          "link": "https://cs.stackexchange.com/questions/3/why-is-quicksort-better-than-other-sorting-algorithms-in-practice",
+          "score": 390,
+          "tags": [
+            "algorithms",
+            "sorting"
+          ]
+        },
+        {
+          "question_id": 23593,
+          "title": "Is there a system behind the magic of algorithm analysis?",
+          "link": "https://cs.stackexchange.com/questions/23593/is-there-a-system-behind-the-magic-of-algorithm-analysis",
+          "score": 196,
+          "tags": [
+            "algorithms",
+            "algorithm-analysis",
+            "runtime-analysis",
+            "proof-techniques",
+            "reference-question"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://kurikulum.kemdikbud.go.id/"
+      ],
+      "reference_type": "curriculum_guideline"
+    },
+    "top-kka-struktur-data": {
+      "topic_id": "top-kka-struktur-data",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Struktur data",
+        "canonical_url": "https://id.wikipedia.org/wiki/Struktur_data",
+        "revision": "29923626",
+        "extract": "Struktur data adalah cara mengorganisasikan, menyimpan, dan mengelola data dalam komputer sehingga data tersebut dapat diakses dan dimanipulasi secara efisien. Dalam ilmu komputer, struktur data digunakan untuk menentukan hubungan antara data serta operasi yang dapat dilakukan terhadap data tersebut."
+      },
+      "forum_site": "cs",
+      "forum_tag": "data-structures",
+      "forum_qa": [
+        {
+          "question_id": 27860,
+          "title": "What&#39;s the difference between a binary search tree and a binary heap?",
+          "link": "https://cs.stackexchange.com/questions/27860/whats-the-difference-between-a-binary-search-tree-and-a-binary-heap",
+          "score": 131,
+          "tags": [
+            "data-structures",
+            "binary-trees",
+            "heaps"
+          ]
+        },
+        {
+          "question_id": 11029,
+          "title": "Why is it best to use a prime number as a mod in a hashing function?",
+          "link": "https://cs.stackexchange.com/questions/11029/why-is-it-best-to-use-a-prime-number-as-a-mod-in-a-hashing-function",
+          "score": 113,
+          "tags": [
+            "data-structures",
+            "hash",
+            "hash-tables",
+            "primes"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://developer.mozilla.org/en-US/docs/Glossary/Data_structure"
+      ],
+      "reference_type": "computer_science_reference"
+    },
+    "top-kka-kecerdasan-artifisial": {
+      "topic_id": "top-kka-kecerdasan-artifisial",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Kecerdasan buatan",
+        "canonical_url": "https://id.wikipedia.org/wiki/Kecerdasan_buatan",
+        "revision": "30233281",
+        "extract": "Kecerdasan buatan atau Akal Imitasi adalah kemampuan sistem komputasi untuk melakukan tugas-tugas yang biasanya berkaitan dengan kecerdasan manusia, seperti belajar, penalaran, pemecahan masalah, persepsi, dan pengambilan keputusan. AI merupakan bidang penelitian dalam teknik, matematika, dan ilmu komputer yang mengembangkan dan mempelajari metode serta perangkat lunak yang memungkinkan mesin memahami lingkungannya dan menggunakan pembelajaran serta kecerdasan untuk melakukan tindakan yang memaksimalkan peluang mereka dalam mencapai tujuan yang telah ditentukan."
+      },
+      "forum_site": "ai",
+      "forum_tag": "machine-learning",
+      "forum_qa": [
+        {
+          "question_id": 35,
+          "title": "What is the difference between artificial intelligence and machine learning?",
+          "link": "https://ai.stackexchange.com/questions/35/what-is-the-difference-between-artificial-intelligence-and-machine-learning",
+          "score": 104,
+          "tags": [
+            "machine-learning",
+            "comparison",
+            "terminology",
+            "ai-field"
+          ]
+        },
+        {
+          "question_id": 2008,
+          "title": "How can neural networks deal with varying input sizes?",
+          "link": "https://ai.stackexchange.com/questions/2008/how-can-neural-networks-deal-with-varying-input-sizes",
+          "score": 103,
+          "tags": [
+            "neural-networks",
+            "machine-learning",
+            "deep-learning",
+            "convolutional-neural-networks",
+            "natural-language-processing"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://kurikulum.kemdikbud.go.id/"
+      ],
+      "reference_type": "curriculum_guideline"
+    },
+    "top-mtk-bilangan-pecahan": {
+      "topic_id": "top-mtk-bilangan-pecahan",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Pecahan",
+        "canonical_url": "https://id.wikipedia.org/wiki/Pecahan",
+        "revision": "29863947",
+        "extract": "Pecahan atau fraksi adalah istilah yang merujuk pada suatu bagian atau sejumlah bagian yang setara dari sesuatu yang \"penuh\". Dalam matematika, pecahan umumnya ditunjukkan dengan notasi, di mana b ≠ 0. Dalam hal ini a merupakan pembilang dan b merupakan penyebut. Hakikat dalam bilangan pecahan adalah bagaimana suatu nilai dapat disederhanakan. Penyederhanaan pembilang dan penyebut akan memudahkan dalam operasi aritmetika sehingga tidak menghasilkan angka yang terlalu besar tetapi tetap mempunyai nilai yang sama."
+      },
+      "forum_site": "math",
+      "forum_tag": "arithmetic",
+      "forum_qa": [
+        {
+          "question_id": 379927,
+          "title": "If it took 10 minutes to saw a board into 2 pieces, how long will it take to saw another into 3 pieces?",
+          "link": "https://math.stackexchange.com/questions/379927/if-it-took-10-minutes-to-saw-a-board-into-2-pieces-how-long-will-it-take-to-saw",
+          "score": 1107,
+          "tags": [
+            "arithmetic",
+            "word-problem"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://buku.kemdikbud.go.id/"
+      ],
+      "reference_type": "textbook"
+    },
+    "top-mtk-aljabar-linear": {
+      "topic_id": "top-mtk-aljabar-linear",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Aljabar linear",
+        "canonical_url": "https://id.wikipedia.org/wiki/Aljabar_linear",
+        "revision": "29758445",
+        "extract": "Aljabar linier adalah bidang studi matematika yang mempelajari ruang vektor dan pemetaan linier. Secara elementer, aljabar linier mempelajari teknik-teknik komputasional dalam menyelesaikan sistem persamaan linier sepertipemetaan linier sepertidan representasinya dalam ruang vektor maupun dengan matriks."
+      },
+      "forum_site": "math",
+      "forum_tag": "linear-algebra",
+      "forum_qa": [
+        {
+          "question_id": 668,
+          "title": "What&#39;s an intuitive way to think about the determinant?",
+          "link": "https://math.stackexchange.com/questions/668/whats-an-intuitive-way-to-think-about-the-determinant",
+          "score": 851,
+          "tags": [
+            "linear-algebra",
+            "matrices",
+            "determinant",
+            "intuition"
+          ]
+        },
+        {
+          "question_id": 3869,
+          "title": "What is the intuitive relationship between SVD and PCA?",
+          "link": "https://math.stackexchange.com/questions/3869/what-is-the-intuitive-relationship-between-svd-and-pca",
+          "score": 467,
+          "tags": [
+            "linear-algebra",
+            "matrices",
+            "statistics",
+            "svd",
+            "principal-component-analysis"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://buku.kemdikbud.go.id/"
+      ],
+      "reference_type": "textbook"
+    },
+    "top-mtk-pythagoras-trigonometri": {
+      "topic_id": "top-mtk-pythagoras-trigonometri",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Teorema Pythagoras",
+        "canonical_url": "https://id.wikipedia.org/wiki/Teorema_Pythagoras",
+        "revision": "29910209",
+        "extract": "Dalam matematika, Teorema Pythagorean, juga dikenal sebagai Teorema Pythagoras, adalah hubungan mendasar dalam geometri Euclidean di antara tiga sisi segitiga siku-siku. Ini menyatakan bahwa luas kotak yang sisinya adalah sisi miring sama dengan jumlah area kotak di dua sisi lainnya. Teorema ini dapat ditulis sebagai persamaan yang menghubungkan panjang sisi a, b dan c, sering disebut \"persamaan Pythagoras\":"
+      },
+      "forum_site": "math",
+      "forum_tag": "trigonometry",
+      "forum_qa": [
+        {
+          "question_id": 75130,
+          "title": "How to prove that $\\lim\\limits_{x\\to0}\\frac{\\sin x}x=1$?",
+          "link": "https://math.stackexchange.com/questions/75130/how-to-prove-that-lim-limits-x-to0-frac-sin-xx-1",
+          "score": 573,
+          "tags": [
+            "calculus",
+            "limits",
+            "trigonometry",
+            "limits-without-lhopital"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://mathworld.wolfram.com/PythagoreanTheorem.html"
+      ],
+      "reference_type": "mathematical_reference"
+    },
+    "top-mtk-statistika-kalkulus": {
+      "topic_id": "top-mtk-statistika-kalkulus",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Kalkulus",
+        "canonical_url": "https://id.wikipedia.org/wiki/Kalkulus",
+        "revision": "29904169",
+        "extract": "Kalkulus adalah cabang ilmu matematika yang mencakup limit, turunan, integral, dan deret takterhingga. Kalkulus adalah ilmu yang mempelajari perubahan, sebagaimana geometri yang mempelajari bentuk dan aljabar yang mempelajari operasi dan penerapannya untuk memecahkan persamaan. Kalkulus memiliki aplikasi yang luas dalam bidang-bidang sains, ekonomi, dan teknik; serta dapat memecahkan berbagai masalah yang tidak dapat dipecahkan dengan aljabar elementer."
+      },
+      "forum_site": "math",
+      "forum_tag": "calculus",
+      "forum_qa": [
+        {
+          "question_id": 21199,
+          "title": "Is $\\frac{\\textrm{d}y}{\\textrm{d}x}$ not a ratio?",
+          "link": "https://math.stackexchange.com/questions/21199/is-frac-textrmdy-textrmdx-not-a-ratio",
+          "score": 1338,
+          "tags": [
+            "calculus",
+            "analysis",
+            "math-history",
+            "nonstandard-analysis"
+          ]
+        },
+        {
+          "question_id": 562694,
+          "title": "Integral $\\int_{-1}^1\\frac1x\\sqrt{\\frac{1+x}{1-x}}\\ln\\left(\\frac{2\\,x^2+2\\,x+1}{2\\,x^2-2\\,x+1}\\right) \\mathrm dx$",
+          "link": "https://math.stackexchange.com/questions/562694/integral-int-11-frac1x-sqrt-frac1x1-x-ln-left-frac2-x22-x1",
+          "score": 639,
+          "tags": [
+            "calculus",
+            "integration",
+            "definite-integrals",
+            "contour-integration",
+            "closed-form"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://mathworld.wolfram.com/Calculus.html"
+      ],
+      "reference_type": "mathematical_reference"
+    },
+    "top-fis-hukum-newton": {
+      "topic_id": "top-fis-hukum-newton",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Hukum gerak Newton",
+        "canonical_url": "https://id.wikipedia.org/wiki/Hukum_gerak_Newton",
+        "revision": "29958369",
+        "extract": "Hukum gerak Newton adalah hukum fisika yang menjelaskan perpindahan suatu objek sebagai hasil hubungan antara nilai dan jarak dari gaya yang berlaku pada objek tersebut. Hukum gerak Newton merupakan salah satu dari tiga hukum fisika yang menjadi dasar mekanika klasik. Hukum ini menggambarkan hubungan antara gaya yang bekerja pada suatu benda dan gerak yang disebabkannya. Hukum ini telah dituliskan dengan pembahasaan yang berbeda-beda selama hampir 3 abad, dan dapat dirangkum sebagai berikut:Hukum Pertama: setiap benda akan memiliki kecepatan yang konstan kecuali ada gaya yang resultannya tidak nol bekerja pada benda tersebut. Berarti jika resultan gaya nol, maka pusat massa dari suatu benda tetap diam, atau bergerak dengan kecepatan konstan. Hal ini berlaku jika dilihat dari kerangka acuan inersial.\nHukum Kedua: sebuah benda dengan massa M mengalami gaya resultan sebesar F akan mengalami percepatan a yang arahnya sama dengan arah gaya, dan besarnya berbanding lurus terhadap F dan berbanding terbalik terhadap M. atau. Bisa juga diartikan resultan gaya yang bekerja pada suatu benda sama dengan turunan dari momentum linear benda tersebut terhadap waktu.\nHukum Ketiga: gaya aksi dan reaksi dari dua benda memiliki besar yang sama, dengan arah terbalik, dan segaris. Artinya jika ada benda A yang memberi gaya sebesar F pada benda B, maka benda B akan memberi gaya sebesar –F kepada benda A. F dan –F memiliki besar yang sama tetapi arahnya berbeda. Hukum ini juga terkenal sebagai hukum aksi-reaksi, dengan F disebut sebagai aksi dan –F adalah reaksinya."
+      },
+      "forum_site": "physics",
+      "forum_tag": "newtonian-mechanics",
+      "forum_qa": [
+        {
+          "question_id": 535,
+          "title": "Why does kinetic energy increase quadratically, not linearly, with speed?",
+          "link": "https://physics.stackexchange.com/questions/535/why-does-kinetic-energy-increase-quadratically-not-linearly-with-speed",
+          "score": 339,
+          "tags": [
+            "newtonian-mechanics",
+            "energy",
+            "kinematics",
+            "speed"
+          ]
+        },
+        {
+          "question_id": 361679,
+          "title": "Why do ballpoint pens write better on pages that have pages below them?",
+          "link": "https://physics.stackexchange.com/questions/361679/why-do-ballpoint-pens-write-better-on-pages-that-have-pages-below-them",
+          "score": 310,
+          "tags": [
+            "newtonian-mechanics",
+            "forces",
+            "friction",
+            "everyday-life",
+            "material-science"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://www.britannica.com/science/Newtons-laws-of-motion"
+      ],
+      "reference_type": "science_reference"
+    },
+    "top-fis-termodinamika": {
+      "topic_id": "top-fis-termodinamika",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Termodinamika",
+        "canonical_url": "https://id.wikipedia.org/wiki/Termodinamika",
+        "revision": "30271582",
+        "extract": "Termodinamika adalah cabang fisika yang mempelajari hubungan antara panas, energi, usaha, dan perubahan keadaan suatu sistem. Kajian termodinamika mencakup perpindahan energi dalam bentuk panas dan kerja, serta perubahan sifat-sifat sistem yang berkaitan dengan proses tersebut. Prinsip-prinsip termodinamika dirumuskan dalam empat hukum, yaitu hukum kenol termodinamika, hukum pertama termodinamika, hukum kedua termodinamika, dan hukum ketiga termodinamika."
+      },
+      "forum_site": "physics",
+      "forum_tag": "thermodynamics",
+      "forum_qa": [
+        {
+          "question_id": 5265,
+          "title": "Cooling a cup of coffee with help of a spoon",
+          "link": "https://physics.stackexchange.com/questions/5265/cooling-a-cup-of-coffee-with-help-of-a-spoon",
+          "score": 830,
+          "tags": [
+            "thermodynamics",
+            "experimental-physics",
+            "everyday-life",
+            "home-experiment"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://www.britannica.com/science/thermodynamics"
+      ],
+      "reference_type": "science_reference"
+    },
+    "top-fis-listrik-gelombang": {
+      "topic_id": "top-fis-listrik-gelombang",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Hukum Ohm",
+        "canonical_url": "https://id.wikipedia.org/wiki/Hukum_Ohm",
+        "revision": "30022294",
+        "extract": "Hukum Ohm adalah suatu pernyataan bahwa besar tegangan listrik pada sebuah penghantar berbanding lurus dengan arus listrik yang mengaliri penghantar. Sebuah penghantar dikatakan mematuhi hukum Ohm apabila nilai hambatan tidak bergantung terhadap besar dan polaritas tegangan yang diberikan terhadap penghantar atau nilai hambatannya haruslah konstanta tetap. Walaupun pernyataan ini tidak selalu berlaku untuk semua jenis penghantar, karena adanya penghantar ohmic, dan non-ohmic, tetapi istilah \"hukum\" tetap digunakan dengan alasan sejarah."
+      },
+      "forum_site": "physics",
+      "forum_tag": "electromagnetism",
+      "forum_qa": [
+        {
+          "question_id": 5265,
+          "title": "Cooling a cup of coffee with help of a spoon",
+          "link": "https://physics.stackexchange.com/questions/5265/cooling-a-cup-of-coffee-with-help-of-a-spoon",
+          "score": 830,
+          "tags": [
+            "thermodynamics",
+            "experimental-physics",
+            "everyday-life",
+            "home-experiment"
+          ]
+        },
+        {
+          "question_id": 121879,
+          "title": "Can I compute the mass of a coin based on the sound of its fall?",
+          "link": "https://physics.stackexchange.com/questions/121879/can-i-compute-the-mass-of-a-coin-based-on-the-sound-of-its-fall",
+          "score": 546,
+          "tags": [
+            "waves",
+            "acoustics",
+            "everyday-life",
+            "home-experiment",
+            "vibrations"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://www.britannica.com/science/Ohms-law"
+      ],
+      "reference_type": "science_reference"
+    },
+    "top-kim-struktur-atom": {
+      "topic_id": "top-kim-struktur-atom",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Tabel periodik",
+        "canonical_url": "https://id.wikipedia.org/wiki/Tabel_periodik",
+        "revision": "29986126",
+        "extract": "Tabel periodik adalah tampilan tabular dari unsur-unsur kimia. Tabel ini banyak digunakan dalam kimia, fisika, dan ilmu-ilmu lainnya, dan umumnya dipandang sebagai ikon dari kimia. Tabel ini merupakan rumusan grafik dari hukum periodik, yang menyatakan bahwa sifat-sifat unsur kimia menunjukkan ketergantungan periodik pada nomor atomnya."
+      },
+      "forum_site": "chemistry",
+      "forum_tag": "periodic-table",
+      "forum_qa": [
+        {
+          "question_id": 16633,
+          "title": "Why is gold golden?",
+          "link": "https://chemistry.stackexchange.com/questions/16633/why-is-gold-golden",
+          "score": 261,
+          "tags": [
+            "inorganic-chemistry",
+            "theoretical-chemistry",
+            "color",
+            "relativistic"
+          ]
+        },
+        {
+          "question_id": 7916,
+          "title": "Why can we smell copper?",
+          "link": "https://chemistry.stackexchange.com/questions/7916/why-can-we-smell-copper",
+          "score": 245,
+          "tags": [
+            "everyday-chemistry",
+            "metal",
+            "transition-metals",
+            "smell"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://iupac.org/what-we-do/periodic-table-of-elements/"
+      ],
+      "reference_type": "science_reference"
+    },
+    "top-kim-ikatan-stoikiometri": {
+      "topic_id": "top-kim-ikatan-stoikiometri",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Stoikiometri",
+        "canonical_url": "https://id.wikipedia.org/wiki/Stoikiometri",
+        "revision": "25112081",
+        "extract": "Dalam ilmu kimia, stoikiometri adalah ilmu yang mempelajari dan menghitung hubungan kuantitatif dari reaktan dan produk dalam reaksi kimia. Kata ini berasal dari bahasa Yunani kuno στοιχεῖον stoicheion \"elemen\" dan μέτρον metron \"pengukuran. Dalam bahasa Yunani patristik, kata Stoichiometria digunakan Nikephoros untuk merujuk pada jumlah baris dari Perjanjian Baru kanonik dan beberapa Apokrifa."
+      },
+      "forum_site": "chemistry",
+      "forum_tag": "stoichiometry",
+      "forum_qa": [
+        {
+          "question_id": 16633,
+          "title": "Why is gold golden?",
+          "link": "https://chemistry.stackexchange.com/questions/16633/why-is-gold-golden",
+          "score": 261,
+          "tags": [
+            "inorganic-chemistry",
+            "theoretical-chemistry",
+            "color",
+            "relativistic"
+          ]
+        },
+        {
+          "question_id": 7916,
+          "title": "Why can we smell copper?",
+          "link": "https://chemistry.stackexchange.com/questions/7916/why-can-we-smell-copper",
+          "score": 245,
+          "tags": [
+            "everyday-chemistry",
+            "metal",
+            "transition-metals",
+            "smell"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://www.britannica.com/science/stoichiometry"
+      ],
+      "reference_type": "science_reference"
+    },
+    "top-kim-asam-basa-organik": {
+      "topic_id": "top-kim-asam-basa-organik",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "PH",
+        "canonical_url": "https://id.wikipedia.org/wiki/PH",
+        "revision": "28454875",
+        "extract": "pH (Potential of Hydrogen) adalah derajat keasaman yang digunakan untuk menyatakan tingkat keasaman atau kebasaan yang dimiliki oleh suatu larutan. Ia didefinisikan sebagai kologaritma aktivitas ion hidrogen (H+) yang terlarut. Koefisien aktivitas ion hidrogen tidak dapat diukur secara eksperimental, sehingga nilainya didasarkan pada perhitungan teoretis. Skala pH bukanlah skala absolut. Ia bersifat relatif terhadap sekumpulan larutan standar yang pH-nya ditentukan berdasarkan persetujuan internasional."
+      },
+      "forum_site": "chemistry",
+      "forum_tag": "acid-base",
+      "forum_qa": [
+        {
+          "question_id": 5737,
+          "title": "Is a negative pH level physically possible?",
+          "link": "https://chemistry.stackexchange.com/questions/5737/is-a-negative-ph-level-physically-possible",
+          "score": 126,
+          "tags": [
+            "acid-base",
+            "equilibrium",
+            "ph"
+          ]
+        },
+        {
+          "question_id": 4877,
+          "title": "Is it actually possible to dispose of a body with hydrofluoric acid?",
+          "link": "https://chemistry.stackexchange.com/questions/4877/is-it-actually-possible-to-dispose-of-a-body-with-hydrofluoric-acid",
+          "score": 107,
+          "tags": [
+            "acid-base",
+            "everyday-chemistry",
+            "safety",
+            "chemistry-in-fiction"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://www.britannica.com/science/pH"
+      ],
+      "reference_type": "science_reference"
+    },
+    "top-bio-fotosintesis-ekosistem": {
+      "topic_id": "top-bio-fotosintesis-ekosistem",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Fotosintesis",
+        "canonical_url": "https://id.wikipedia.org/wiki/Fotosintesis",
+        "revision": "30006562",
+        "extract": "Fotosintesis adalah suatu proses biokimia pembentukan karbohidrat dari bahan anorganik yang dilakukan oleh tumbuhan, terutama tumbuhan yang mengandung zat hijau daun, yaitu klorofil. Selain yang mengandung zat hijau daun, ada juga makhluk hidup yang berfotosintesis yaitu alga, dan beberapa jenis bakteri dengan menggunakan zat hara, karbon dioksida, dan air serta dibutuhkan bantuan energi cahaya matahari."
+      },
+      "forum_site": "biology",
+      "forum_tag": "photosynthesis",
+      "forum_qa": [
+        {
+          "question_id": 510,
+          "title": "Is there a reason why human eyesight and plants make use of the same wavelength of light?",
+          "link": "https://biology.stackexchange.com/questions/510/is-there-a-reason-why-human-eyesight-and-plants-make-use-of-the-same-wavelength",
+          "score": 126,
+          "tags": [
+            "human-biology",
+            "botany",
+            "photosynthesis",
+            "vision",
+            "eyes"
+          ]
+        },
+        {
+          "question_id": 450,
+          "title": "Why do plants have green leaves and not red?",
+          "link": "https://biology.stackexchange.com/questions/450/why-do-plants-have-green-leaves-and-not-red",
+          "score": 115,
+          "tags": [
+            "evolution",
+            "botany",
+            "photosynthesis",
+            "speculative",
+            "chloroplasts"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://www.britannica.com/science/photosynthesis"
+      ],
+      "reference_type": "science_reference"
+    },
+    "top-bio-sel-organ-manusia": {
+      "topic_id": "top-bio-sel-organ-manusia",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Sel",
+        "canonical_url": "https://id.wikipedia.org/wiki/Sel",
+        "revision": "30037918",
+        "extract": "Dalam biologi, sel adalah kumpulan materi paling sederhana yang dapat hidup dan merupakan unit penyusun semua makhluk hidup. Sel mampu melakukan semua aktivitas kehidupan dan sebagian besar reaksi kimia untuk mempertahankan kehidupan berlangsung di dalam sel."
+      },
+      "forum_site": "biology",
+      "forum_tag": "cell-biology",
+      "forum_qa": [
+        {
+          "question_id": 21216,
+          "title": "Why do I only breathe out of one nostril?",
+          "link": "https://biology.stackexchange.com/questions/21216/why-do-i-only-breathe-out-of-one-nostril",
+          "score": 310,
+          "tags": [
+            "human-biology",
+            "human-anatomy",
+            "breathing",
+            "nose"
+          ]
+        },
+        {
+          "question_id": 56476,
+          "title": "Why are so few foods blue?",
+          "link": "https://biology.stackexchange.com/questions/56476/why-are-so-few-foods-blue",
+          "score": 213,
+          "tags": [
+            "evolution",
+            "molecular-biology",
+            "botany",
+            "food",
+            "pigmentation"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://www.britannica.com/science/cell-biology"
+      ],
+      "reference_type": "science_reference"
+    },
+    "top-bio-genetika-dna": {
+      "topic_id": "top-bio-genetika-dna",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Asam deoksiribonukleat",
+        "canonical_url": "https://id.wikipedia.org/wiki/Asam_deoksiribonukleat",
+        "revision": "30011312",
+        "extract": "Asam deoksiribonukleat, lebih dikenal dengan singkatan DNA, adalah salah satu jenis asam nukleat yang memiliki kemampuan pewarisan sifat. Keberadaan asam deoksiribonukleat ditemukan di dalam nukleoprotein yang membentuk inti sel. James Dewey Watson dan Francis Crick merupakan ilmuwan pertama yang mengajukan model struktur DNA pada tahun 1953 dengan bentuk pilinan ganda. Setiap DNA tersusun dari dua buah rantai polinukleotida. DNA merupakan sejenis biomolekul yang menyimpan dan menyandi instruksi-instruksi genetika setiap organisme dan banyak jenis virus. Instruksi-instruksi genetika ini berperan penting dalam pertumbuhan, perkembangan, dan fungsi organisme dan virus. DNA merupakan asam nukleat; bersamaan dengan protein dan karbohidrat, asam nukleat adalah makromolekul esensial bagi seluruh makhluk hidup yang diketahui. Kebanyakan molekul DNA terdiri dari dua unting biopolimer yang berpilin satu sama lainnya membentuk heliks ganda. Dua unting DNA ini dikenal sebagai polinukleotida karena keduanya terdiri dari satuan-satuan molekul yang disebut nukleotida. Tiap-tiap nukleotida terdiri atas salah satu jenis basa nitrogen, gula monosakarida yang disebut deoksiribosa, dan gugus fosfat. Nukleotida-nukelotida ini kemudian tersambung dalam satu rantai ikatan kovalen antara gula satu nukleotida dengan fosfat nukelotida lainnya. Hasilnya adalah rantai punggung gula-fosfat yang berselang-seling. Menurut kaidah pasangan basa, ikatan hidrogen mengikat basa-basa dari kedua unting polinukleotida membentuk DNA unting ganda"
+      },
+      "forum_site": "biology",
+      "forum_tag": "genetics",
+      "forum_qa": [
+        {
+          "question_id": 90793,
+          "title": "What&#39;s the evidence against SARS-CoV-2 being engineered by humans?",
+          "link": "https://biology.stackexchange.com/questions/90793/whats-the-evidence-against-sars-cov-2-being-engineered-by-humans",
+          "score": 103,
+          "tags": [
+            "genetics",
+            "virology",
+            "infection",
+            "coronavirus"
+          ]
+        },
+        {
+          "question_id": 653,
+          "title": "Why 20 amino acids instead of 64?",
+          "link": "https://biology.stackexchange.com/questions/653/why-20-amino-acids-instead-of-64",
+          "score": 84,
+          "tags": [
+            "biochemistry",
+            "evolution",
+            "genetics",
+            "amino-acids"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://www.genome.gov/about-genomics/fact-sheets/Deoxyribonucleic-Acid-Fact-Sheet"
+      ],
+      "reference_type": "science_reference"
+    },
+    "top-bio-tata-surya": {
+      "topic_id": "top-bio-tata-surya",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Tata Surya",
+        "canonical_url": "https://id.wikipedia.org/wiki/Tata_Surya",
+        "revision": "30068469",
+        "extract": "Tata Surya adalah kumpulan benda langit yang terdiri atas sebuah bintang yang disebut Matahari dan semua objek yang terikat oleh gaya gravitasinya. Objek-objek tersebut termasuk delapan buah planet yang sudah diketahui dengan orbit berbentuk elips, lima planet kerdil/katai, 290 satelit alami yang telah diidentifikasi, dan jutaan benda langit lainnya."
+      },
+      "forum_site": "astronomy",
+      "forum_tag": "solar-system",
+      "forum_qa": [
+        {
+          "question_id": 13330,
+          "title": "Why hasn&#39;t the &quot;9th Planet&quot; been detected already?",
+          "link": "https://astronomy.stackexchange.com/questions/13330/why-hasnt-the-9th-planet-been-detected-already",
+          "score": 65,
+          "tags": [
+            "solar-system",
+            "planet",
+            "observational-astronomy",
+            "9th-planet"
+          ]
+        },
+        {
+          "question_id": 539,
+          "title": "How many planets are there in this solar system?",
+          "link": "https://astronomy.stackexchange.com/questions/539/how-many-planets-are-there-in-this-solar-system",
+          "score": 62,
+          "tags": [
+            "solar-system",
+            "planet",
+            "dwarf-planets"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://science.nasa.gov/solar-system/"
+      ],
+      "reference_type": "science_reference"
+    },
+    "top-geo-lempeng-tektonik": {
+      "topic_id": "top-geo-lempeng-tektonik",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Tektonika lempeng",
+        "canonical_url": "https://id.wikipedia.org/wiki/Tektonika_lempeng",
+        "revision": "30134370",
+        "extract": "Tektonika lempeng adalah sebuah teori dalam bidang geologi, bahwa litosfer bumi terdiri dari sejumlah lempeng tektonik besar, yang bergerak perlahan sejak sekitar 3,4 miliar tahun yang lalu. Model ini dibangun berdasarkan konsep pergeseran benua, sebuah gagasan yang dikembangkan selama dekade pertama abad ke-20. Lempeng tektonik bergerak sangat lambat, biasanya hanya beberapa sentimeter per tahun. Pergerakan lempeng tektonik adalah penyebab utama yang dapat mengakibatkan gempa bumi."
+      },
+      "forum_site": "earthscience",
+      "forum_tag": "plate-tectonics",
+      "forum_qa": [
+        {
+          "question_id": 12159,
+          "title": "How can a storm drop 40 inches (1 metre) of rain?",
+          "link": "https://earthscience.stackexchange.com/questions/12159/how-can-a-storm-drop-40-inches-1-metre-of-rain",
+          "score": 102,
+          "tags": [
+            "rainfall",
+            "tropical-cyclone"
+          ]
+        },
+        {
+          "question_id": 239,
+          "title": "Impossible or improbable? Hurricane crossing the equator",
+          "link": "https://earthscience.stackexchange.com/questions/239/impossible-or-improbable-hurricane-crossing-the-equator",
+          "score": 91,
+          "tags": [
+            "meteorology",
+            "coriolis",
+            "tropical-cyclone",
+            "equator"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://www.usgs.gov/programs/earthquake-hazards/science/plate-tectonics"
+      ],
+      "reference_type": "earth_science_reference"
+    },
+    "top-geo-atmosfer-hidrologi": {
+      "topic_id": "top-geo-atmosfer-hidrologi",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Atmosfer Bumi",
+        "canonical_url": "https://id.wikipedia.org/wiki/Atmosfer_Bumi",
+        "revision": "30124469",
+        "extract": "Atmosfer bumi atau angkasa adalah lapisan gas yang melingkupi bumi, dari permukaannya sampai jauh di luar angkasa. Ketinggian atmosfer antara ketinggian 0 km di atas permukaan tanah hingga pada ketinggian sekitar 10.000 km dari atas permukaan bumi. Susunan atmosfer terdiri dari lapisan yang dibedakan berdasarkan komposisi, reaksi kimia, ionisasi, dan tingkatan suhunya. Berdasarkan suhunya, atmosfer tersusun dari lima lapisan dengan suhu yang berbeda-beda yaitu troposfer, stratosfer, mesosfer, termosfer, dan eksosfer. Lapisan atmosfer paling atas sangat tipis dan renggang sehingga partikel yang bergerak bebas dapat lepas dari tarikan gravitasi bumi dan tertiup ke ruang angkasa oleh angin surya. Sebaliknya, kondisi lapisan atmosfer paling bawah sangat tebal dan terdiri dari gas, air, dan debu yang menyebabkan terjadinya hujan serta perubahan musim dan cuaca. Lapisan troposfer dan stratosfer digunakan sebagai jalur transportasi bagi pesawat terbang."
+      },
+      "forum_site": "earthscience",
+      "forum_tag": "atmosphere",
+      "forum_qa": [
+        {
+          "question_id": 14706,
+          "title": "How do &#39;greenhouse gases&#39; let heat in, but not let it out?",
+          "link": "https://earthscience.stackexchange.com/questions/14706/how-do-greenhouse-gases-let-heat-in-but-not-let-it-out",
+          "score": 48,
+          "tags": [
+            "atmosphere",
+            "climate-change",
+            "greenhouse-gases"
+          ]
+        },
+        {
+          "question_id": 432,
+          "title": "(How long) would Earth&#39;s atmosphere last without a global magnetic field?",
+          "link": "https://earthscience.stackexchange.com/questions/432/how-long-would-earths-atmosphere-last-without-a-global-magnetic-field",
+          "score": 43,
+          "tags": [
+            "atmosphere",
+            "hypothetical",
+            "solar-terrestrial-physics",
+            "magnetosphere"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://climate.nasa.gov/news/2919/earths-atmosphere-a-multi-layered-cake/"
+      ],
+      "reference_type": "earth_science_reference"
+    },
+    "top-geo-peta-sig": {
+      "topic_id": "top-geo-peta-sig",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Sistem informasi geografis",
+        "canonical_url": "https://id.wikipedia.org/wiki/Sistem_informasi_geografis",
+        "revision": "30257532",
+        "extract": "Sistem informasi geografis adalah sistem komputer yang digunakan untuk memasukkan, menyimpan, memeriksa, mengintegrasikan, memanipulasi, menganalisis, dan menampilkan data yang berhubungan dengan posisi-posisi di permukaan bumi. SIG identik dengan penggunaan komputer karena komputer memiliki banyak keunggulan terutama kecepatan dan efisiensi. SIG dijadikan sebagai alat atau media yang digunakan untuk pemetaan dan analisis terhadap berbagai aktivitas di permukaan bumi."
+      },
+      "forum_site": "gis",
+      "forum_tag": "gis",
+      "forum_qa": [
+        {
+          "question_id": 8650,
+          "title": "Measuring accuracy of latitude and longitude",
+          "link": "https://gis.stackexchange.com/questions/8650/measuring-accuracy-of-latitude-and-longitude",
+          "score": 618,
+          "tags": [
+            "coordinates",
+            "latitude-longitude",
+            "gis-principle",
+            "accuracy",
+            "precision"
+          ]
+        },
+        {
+          "question_id": 664,
+          "title": "Difference between projection and datum",
+          "link": "https://gis.stackexchange.com/questions/664/difference-between-projection-and-datum",
+          "score": 263,
+          "tags": [
+            "coordinate-system",
+            "datum",
+            "gis-principle",
+            "terminology"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://www.usgs.gov/faqs/what-a-geographic-information-system-gis"
+      ],
+      "reference_type": "earth_science_reference"
+    },
+    "top-eko-kelangkaan-pasar": {
+      "topic_id": "top-eko-kelangkaan-pasar",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Penawaran dan permintaan",
+        "canonical_url": "https://id.wikipedia.org/wiki/Penawaran_dan_permintaan",
+        "revision": "30131884",
+        "extract": "Teori penawaran dan permintaan dalam ilmu ekonomi, adalah penggambarkan atas hubungan-hubungan di pasar, antara para calon pembeli dan penjual dari suatu barang. Model penawaran dan permintaan digunakan untuk menentukan harga dan kuantitas yang terjual di pasar. Model ini sangat penting untuk melakukan analisis ekonomi mikro terhadap perilaku serta interaksi para pembeli dan penjual. Ia juga digunakan sebagai titik tolak bagi berbagai model dan teori ekonomi lainnya.\nModel ini memperkirakan bahwa dalam suatu pasar yang kompetitif, harga akan berfungsi sebagai penyeimbang antara kuantitas yang diminta oleh konsumen dan kuantitas yang ditawarkan oleh produsen, sehingga terciptalah keseimbangan ekonomi antara harga dan kuantitas. Model ini mengakomodasi kemungkian adanya faktor-faktor yang dapat mengubah keseimbangan, yang kemudian akan ditampilkan dalam bentuk terjadinya pergeseran dari permintaan atau penawaran."
+      },
+      "forum_site": "economics",
+      "forum_tag": "supply-and-demand",
+      "forum_qa": [
+        {
+          "question_id": 9176,
+          "title": "How will non-rich citizens make a living if jobs keep getting replaced by robots and are outsourced?",
+          "link": "https://economics.stackexchange.com/questions/9176/how-will-non-rich-citizens-make-a-living-if-jobs-keep-getting-replaced-by-robots",
+          "score": 118,
+          "tags": [
+            "labor-economics",
+            "unemployment",
+            "nonexpert",
+            "productivity",
+            "living-cost"
+          ]
+        },
+        {
+          "question_id": 42999,
+          "title": "If women are paid less for the same work, why don&#39;t employers hire just women?",
+          "link": "https://economics.stackexchange.com/questions/42999/if-women-are-paid-less-for-the-same-work-why-dont-employers-hire-just-women",
+          "score": 107,
+          "tags": [
+            "inequality",
+            "nonexpert",
+            "gender-pay-gap"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://www.britannica.com/money/supply-and-demand"
+      ],
+      "reference_type": "economics_reference"
+    },
+    "top-eko-makro-moneter": {
+      "topic_id": "top-eko-makro-moneter",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Inflasi",
+        "canonical_url": "https://id.wikipedia.org/wiki/Inflasi",
+        "revision": "29903578",
+        "extract": "Inflasi merupakan suatu proses meningkatnya harga-harga secara umum dan terus-menerus, kenaikan harga dari satu atau dua barang saja tidak dapat disebut inflasi kecuali bila kenaikan itu meluas pada barang lainnya. Inflasi berkaitan dengan mekanisme pasar yang dapat disebabkan oleh berbagai faktor, antara lain: konsumsi masyarakat yang meningkat, berlebihnya likuiditas di pasar yang memicu konsumsi atau bahkan spekulasi, sampai termasuk juga akibat adanya ketidaklancaran distribusi barang. Selain itu, ketidakstabilan ekonomi dan tingkat penjualan juga menimbulkan inflasi. Dengan kata lain, inflasi juga merupakan proses menurunnya nilai mata uang secara kontinu."
+      },
+      "forum_site": "economics",
+      "forum_tag": "macroeconomics",
+      "forum_qa": [
+        {
+          "question_id": 35,
+          "title": "Fundamental equations in economics",
+          "link": "https://economics.stackexchange.com/questions/35/fundamental-equations-in-economics",
+          "score": 79,
+          "tags": [
+            "macroeconomics",
+            "microeconomics",
+            "mathematical-economics",
+            "soft-question"
+          ]
+        },
+        {
+          "question_id": 19738,
+          "title": "Why do economists disagree so much?",
+          "link": "https://economics.stackexchange.com/questions/19738/why-do-economists-disagree-so-much",
+          "score": 68,
+          "tags": [
+            "macroeconomics",
+            "nonexpert"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://www.bi.go.id/id/fungsi-utama/moneter/inflasi/default.aspx"
+      ],
+      "reference_type": "official_central_bank"
+    },
+    "top-eko-akuntansi-keuangan": {
+      "topic_id": "top-eko-akuntansi-keuangan",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Akuntansi",
+        "canonical_url": "https://id.wikipedia.org/wiki/Akuntansi",
+        "revision": "30107014",
+        "extract": "Akuntansi atau perakunan adalah proses mengidentifikasi, mengukur, mencatat, menggolongkan, meringkas, menganalisis, dan mengomunikasikan informasi mengenai kegiatan ekonomi suatu entitas. Informasi tersebut digunakan oleh manajemen dan pihak eksternal—seperti investor, pemberi pinjaman, kreditor, regulator, dan pemerintah—untuk menilai posisi keuangan, kinerja, arus kas, serta pertanggungjawaban pengelolaan sumber daya."
+      },
+      "forum_site": "money",
+      "forum_tag": "accounting",
+      "forum_qa": [
+        {
+          "question_id": 1625,
+          "title": "Best way to start investing, for a young person just starting their career?",
+          "link": "https://money.stackexchange.com/questions/1625/best-way-to-start-investing-for-a-young-person-just-starting-their-career",
+          "score": 356,
+          "tags": [
+            "investing",
+            "savings",
+            "starting-out-investing",
+            "career"
+          ]
+        },
+        {
+          "question_id": 43967,
+          "title": "Who can truly afford luxury cars?",
+          "link": "https://money.stackexchange.com/questions/43967/who-can-truly-afford-luxury-cars",
+          "score": 304,
+          "tags": [
+            "united-states",
+            "debt",
+            "car",
+            "auto-loan"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://www.ojk.go.id/"
+      ],
+      "reference_type": "financial_literacy"
+    },
+    "top-pkn-pancasila": {
+      "topic_id": "top-pkn-pancasila",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Pancasila",
+        "canonical_url": "https://id.wikipedia.org/wiki/Pancasila",
+        "revision": "30203023",
+        "extract": "Pancasila adalah dasar dan ideologi negara Indonesia, sekaligus dasar filosofis negara. Nama ini terdiri dari dua kata yang berasal dari bahasa Sanskerta: pañca yang berarti 'lima' dan śīla yang berarti 'prinsip; asas'."
+      },
+      "forum_site": "history",
+      "forum_tag": "indonesia",
+      "forum_qa": [
+        {
+          "question_id": 71,
+          "title": "Why did Hitler attack the Soviet Union when he was still busy fighting the United Kingdom?",
+          "link": "https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite",
+          "score": 212,
+          "tags": [
+            "20th-century",
+            "world-war-two",
+            "germany",
+            "soviet-union",
+            "united-kingdom"
+          ]
+        },
+        {
+          "question_id": 41249,
+          "title": "When did people decide that all caps means the writer is shouting?",
+          "link": "https://history.stackexchange.com/questions/41249/when-did-people-decide-that-all-caps-means-the-writer-is-shouting",
+          "score": 177,
+          "tags": [
+            "cultural-history",
+            "language"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://bpip.go.id/"
+      ],
+      "reference_type": "official_state_doctrine"
+    },
+    "top-pkn-uud-lembaga": {
+      "topic_id": "top-pkn-uud-lembaga",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Undang-Undang Dasar Negara Republik Indonesia Tahun 1945",
+        "canonical_url": "https://id.wikipedia.org/wiki/Undang-Undang_Dasar_Negara_Republik_Indonesia_Tahun_1945",
+        "revision": "30213874",
+        "extract": "Undang-Undang Dasar Negara Republik Indonesia Tahun 1945 adalah konstitusi dan sumber hukum tertinggi yang berlaku di Republik Indonesia. UUD 1945 menjadi perwujudan dari dasar negara (ideologi) Indonesia, yaitu Pancasila, yang disebutkan secara gamblang dalam Pembukaan UUD 1945."
+      },
+      "forum_site": "politics",
+      "forum_tag": "constitution",
+      "forum_qa": [
+        {
+          "question_id": 18620,
+          "title": "Why are so many Americans against Obamacare?",
+          "link": "https://politics.stackexchange.com/questions/18620/why-are-so-many-americans-against-obamacare",
+          "score": 245,
+          "tags": [
+            "united-states",
+            "healthcare",
+            "affordable-care-act"
+          ]
+        },
+        {
+          "question_id": 30223,
+          "title": "Why doesn’t the IRS just send me a bill for the taxes I owe based on the info they already have?",
+          "link": "https://politics.stackexchange.com/questions/30223/why-doesn-t-the-irs-just-send-me-a-bill-for-the-taxes-i-owe-based-on-the-info-th",
+          "score": 225,
+          "tags": [
+            "united-states",
+            "taxes"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://www.mkri.id/"
+      ],
+      "reference_type": "constitutional_reference"
+    },
+    "top-pkn-ham-demokrasi": {
+      "topic_id": "top-pkn-ham-demokrasi",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Hak asasi manusia",
+        "canonical_url": "https://id.wikipedia.org/wiki/Hak_asasi_manusia",
+        "revision": "30205796",
+        "extract": "Hak asasi manusia adalah sebuah konsep hukum dan normatif yang menyatakan bahwa manusia memiliki hak yang melekat pada dirinya karena ia adalah seorang manusia. Hak asasi manusia berlaku kapan saja, di mana saja, dan kepada siapa saja, sehingga sifatnya universal. HAM pada prinsipnya tidak dapat dicabut, tidak dapat dibagi-bagi, saling berhubungan, dan saling bergantung. Hak asasi manusia biasanya dialamatkan kepada negara, atau dalam kata lain, negaralah yang mengemban kewajiban untuk menghormati, melindungi, dan memenuhi hak asasi manusia, termasuk dengan mencegah dan menindaklanjuti pelanggaran yang dilakukan oleh swasta. Dalam terminologi modern, hak asasi manusia dapat digolongkan menjadi hak sipil dan politik yang berkenaan dengan kebebasan sipil, serta hak ekonomi, sosial, dan budaya yang berkaitan dengan akses ke barang publik."
+      },
+      "forum_site": "politics",
+      "forum_tag": "human-rights",
+      "forum_qa": [
+        {
+          "question_id": 18620,
+          "title": "Why are so many Americans against Obamacare?",
+          "link": "https://politics.stackexchange.com/questions/18620/why-are-so-many-americans-against-obamacare",
+          "score": 245,
+          "tags": [
+            "united-states",
+            "healthcare",
+            "affordable-care-act"
+          ]
+        },
+        {
+          "question_id": 30223,
+          "title": "Why doesn’t the IRS just send me a bill for the taxes I owe based on the info they already have?",
+          "link": "https://politics.stackexchange.com/questions/30223/why-doesn-t-the-irs-just-send-me-a-bill-for-the-taxes-i-owe-based-on-the-info-th",
+          "score": 225,
+          "tags": [
+            "united-states",
+            "taxes"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://www.ohchr.org/en/what-are-human-rights"
+      ],
+      "reference_type": "civic_reference"
+    },
+    "top-sos-interaksi-norma": {
+      "topic_id": "top-sos-interaksi-norma",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Interaksi sosial",
+        "canonical_url": "https://id.wikipedia.org/wiki/Interaksi_sosial",
+        "revision": "30168997",
+        "extract": "Interaksi sosial adalah berasal dari kata interaksi artinya tindakan yang terjadi secara dua orang atau lebih yang bereaksi akan timbal balik melalui kontak langsung maupun tidak langsung."
+      },
+      "forum_site": "history",
+      "forum_tag": "sociology",
+      "forum_qa": [
+        {
+          "question_id": 71,
+          "title": "Why did Hitler attack the Soviet Union when he was still busy fighting the United Kingdom?",
+          "link": "https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite",
+          "score": 212,
+          "tags": [
+            "20th-century",
+            "world-war-two",
+            "germany",
+            "soviet-union",
+            "united-kingdom"
+          ]
+        },
+        {
+          "question_id": 41249,
+          "title": "When did people decide that all caps means the writer is shouting?",
+          "link": "https://history.stackexchange.com/questions/41249/when-did-people-decide-that-all-caps-means-the-writer-is-shouting",
+          "score": 177,
+          "tags": [
+            "cultural-history",
+            "language"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://buku.kemdikbud.go.id/"
+      ],
+      "reference_type": "textbook"
+    },
+    "top-sos-stratifikasi-perubahan": {
+      "topic_id": "top-sos-stratifikasi-perubahan",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Stratifikasi sosial",
+        "canonical_url": "https://id.wikipedia.org/wiki/Stratifikasi_sosial",
+        "revision": "30294494",
+        "extract": "Stratifikasi sosial atau penstrataan sosial adalah pembedaan atau pengelompokan para anggota masyarakat secara vertikal (bertingkat). Menurut sosiolog Italia, Gaetano Mosca bahwa pembedaan di dalam masyarakat ini terkait dengan konsep kekuasaan, yakni ada sekelompok orang memang berkuasa atas kelompok orang yang lain."
+      },
+      "forum_site": "history",
+      "forum_tag": "sociology",
+      "forum_qa": [
+        {
+          "question_id": 71,
+          "title": "Why did Hitler attack the Soviet Union when he was still busy fighting the United Kingdom?",
+          "link": "https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite",
+          "score": 212,
+          "tags": [
+            "20th-century",
+            "world-war-two",
+            "germany",
+            "soviet-union",
+            "united-kingdom"
+          ]
+        },
+        {
+          "question_id": 41249,
+          "title": "When did people decide that all caps means the writer is shouting?",
+          "link": "https://history.stackexchange.com/questions/41249/when-did-people-decide-that-all-caps-means-the-writer-is-shouting",
+          "score": 177,
+          "tags": [
+            "cultural-history",
+            "language"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://www.britannica.com/topic/social-stratification"
+      ],
+      "reference_type": "encyclopedia"
+    },
+    "top-inf-arsitektur-jaringan": {
+      "topic_id": "top-inf-arsitektur-jaringan",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Arsitektur von Neumann",
+        "canonical_url": "https://id.wikipedia.org/wiki/Arsitektur_von_Neumann",
+        "revision": "25454166",
+        "extract": "Arsitektur Von Neuman adalah arsitektur yang diciptakan oleh John von Neumann (1903-1957). Arsitektur ini digunakan oleh hampir semua komputer saat ini."
+      },
+      "forum_site": "cs",
+      "forum_tag": "computer-architecture",
+      "forum_qa": [
+        {
+          "question_id": 3,
+          "title": "Why is quicksort better than other sorting algorithms in practice?",
+          "link": "https://cs.stackexchange.com/questions/3/why-is-quicksort-better-than-other-sorting-algorithms-in-practice",
+          "score": 390,
+          "tags": [
+            "algorithms",
+            "sorting"
+          ]
+        },
+        {
+          "question_id": 9556,
+          "title": "What is the definition of P, NP, NP-complete and NP-hard?",
+          "link": "https://cs.stackexchange.com/questions/9556/what-is-the-definition-of-p-np-np-complete-and-np-hard",
+          "score": 337,
+          "tags": [
+            "complexity-theory",
+            "terminology",
+            "complexity-classes",
+            "p-vs-np",
+            "reference-question"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/How_does_the_Internet_work"
+      ],
+      "reference_type": "computer_science_reference"
+    },
+    "top-inf-keamanan-siber": {
+      "topic_id": "top-inf-keamanan-siber",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Keamanan komputer",
+        "canonical_url": "https://id.wikipedia.org/wiki/Keamanan_komputer",
+        "revision": "30276691",
+        "extract": "Keamanan komputer atau keamanan digital merupakan keamanan informasi yang terdapat pada komputer atau jaringan. Keamanan komputer juga dikenal dengan sebutan keamanan siber atau IT security. Keamanan siber merupakan kumpulan, alat, kebijakan, konsep keamanan, perlindungan keamanan, pedoman, pendekatan manajemen risiko, tindakan, pelatihan, praktik terbaik, jaminan, dan teknologi yang dapat digunakan untuk melindungi lingkungan cyber dan organisasi serta aset pengguna yang disimpan di lingkungan siber. Keamanan komputer bertujuan membantu pengguna agar dapat mencegah penipuan atau mendeteksi adanya usaha penipuan di sebuah sistem yang berbasis informasi. Informasinya sendiri memiliki arti non fisik. Keamanan komputer adalah suatu cabang teknologi yang dikenal dengan nama keamanan informasi yang diterapkan pada komputer. Sasaran keamanan komputer mencakup perlindungan informasi dari pencurian, kerusakan, atau manipulasi, serta pemeliharaan ketersediaan informasi, sebagaimana diuraikan dalam kebijakan keamanan. Keamanan jaringan yang tidak dirancang dapat menyebabkan kebocoran data, pelanggaran privasi hingga kerugian finansial."
+      },
+      "forum_site": "security",
+      "forum_tag": "cryptography",
+      "forum_qa": [
+        {
+          "question_id": 211,
+          "title": "How to securely hash passwords?",
+          "link": "https://security.stackexchange.com/questions/211/how-to-securely-hash-passwords",
+          "score": 947,
+          "tags": [
+            "appsec",
+            "cryptography",
+            "passwords",
+            "hash"
+          ]
+        },
+        {
+          "question_id": 4781,
+          "title": "Do any security experts recommend bcrypt for password storage?",
+          "link": "https://security.stackexchange.com/questions/4781/do-any-security-experts-recommend-bcrypt-for-password-storage",
+          "score": 674,
+          "tags": [
+            "passwords",
+            "cryptography",
+            "hash",
+            "bcrypt"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://owasp.org/www-project-top-ten/"
+      ],
+      "reference_type": "security_standard"
+    },
+    "top-sen-warisan-unesco": {
+      "topic_id": "top-sen-warisan-unesco",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Batik",
+        "canonical_url": "https://id.wikipedia.org/wiki/Batik",
+        "revision": "30014705",
+        "extract": "Batik adalah kain bergambar yang pembuatannya dilakukan secara khusus dengan menuliskan atau menerakan malam pada kain, kemudian mengolahnya melalui cara tertentu sehingga memiliki kekhasan. sebagai keseluruhan teknik, teknologi, serta pengembangan motif dan budaya yang terkait, oleh UNESCO telah ditetapkan sebagai Warisan Kemanusiaan untuk Budaya Lisan dan Nonbendawi sejak 2 Oktober 2009. Sejak saat itu, 2 Oktober ditetapkan sebagai Hari Batik Nasional."
+      },
+      "forum_site": "history",
+      "forum_tag": "indonesia",
+      "forum_qa": [
+        {
+          "question_id": 71,
+          "title": "Why did Hitler attack the Soviet Union when he was still busy fighting the United Kingdom?",
+          "link": "https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite",
+          "score": 212,
+          "tags": [
+            "20th-century",
+            "world-war-two",
+            "germany",
+            "soviet-union",
+            "united-kingdom"
+          ]
+        },
+        {
+          "question_id": 41249,
+          "title": "When did people decide that all caps means the writer is shouting?",
+          "link": "https://history.stackexchange.com/questions/41249/when-did-people-decide-that-all-caps-means-the-writer-is-shouting",
+          "score": 177,
+          "tags": [
+            "cultural-history",
+            "language"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://ich.unesco.org/en/state/indonesia-ID"
+      ],
+      "reference_type": "unesco_heritage"
+    },
+    "top-sej-prasejarah-indonesia": {
+      "topic_id": "top-sej-prasejarah-indonesia",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Sangiran",
+        "canonical_url": "https://id.wikipedia.org/wiki/Sangiran",
+        "revision": "29614696",
+        "extract": "Sangiran adalah situs arkeologi di Jawa, Indonesia. Menurut laporan UNESCO (1995) \"Sangiran diakui oleh para ilmuwan untuk menjadi salah satu situs yang paling penting di dunia untuk mempelajari fosil manusia, disejajarkan bersama situs Zhoukoudian (Cina), Willandra Lakes (Australia), Olduvai Gorge (Tanzania), dan Sterkfontein, dan lebih baik dalam penemuan daripada yang lain.\""
+      },
+      "forum_site": "history",
+      "forum_tag": "prehistory",
+      "forum_qa": [
+        {
+          "question_id": 71,
+          "title": "Why did Hitler attack the Soviet Union when he was still busy fighting the United Kingdom?",
+          "link": "https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite",
+          "score": 212,
+          "tags": [
+            "20th-century",
+            "world-war-two",
+            "germany",
+            "soviet-union",
+            "united-kingdom"
+          ]
+        },
+        {
+          "question_id": 41249,
+          "title": "When did people decide that all caps means the writer is shouting?",
+          "link": "https://history.stackexchange.com/questions/41249/when-did-people-decide-that-all-caps-means-the-writer-is-shouting",
+          "score": 177,
+          "tags": [
+            "cultural-history",
+            "language"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://whc.unesco.org/en/list/593/"
+      ],
+      "reference_type": "historical_archive"
+    },
+    "top-sej-kerajaan-hindu-buddha": {
+      "topic_id": "top-sej-kerajaan-hindu-buddha",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Majapahit",
+        "canonical_url": "https://id.wikipedia.org/wiki/Majapahit",
+        "revision": "30308565",
+        "extract": "Majapahit, juga dikenal sebagai Wilwatikta, adalah sebuah kemaharajaan talasokrasi Hindu-Buddha Jawa yang berbasis di pulau Jawa, sekarang di Indonesia. Pada masa kejayaannya, setelah melakukan ekspansi militer yang signifikan, wilayah Majapahit dan negara-negara bawahannya meliputi hampir seluruh kepulauan Nusantara dan meliputi sebagian Asia Tenggara. Setelah perang saudara yang melemahkan kendali atas negara-negara bawahan, Majapahit perlahan-lahan akhirnya runtuh pada tahun 1527 akibat invasi Kesultanan Demak. Kejatuhan Majapahit menandai munculnya kerajaan-kerajaan Islam di Jawa."
+      },
+      "forum_site": "history",
+      "forum_tag": "southeast-asia",
+      "forum_qa": [
+        {
+          "question_id": 71,
+          "title": "Why did Hitler attack the Soviet Union when he was still busy fighting the United Kingdom?",
+          "link": "https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite",
+          "score": 212,
+          "tags": [
+            "20th-century",
+            "world-war-two",
+            "germany",
+            "soviet-union",
+            "united-kingdom"
+          ]
+        },
+        {
+          "question_id": 41249,
+          "title": "When did people decide that all caps means the writer is shouting?",
+          "link": "https://history.stackexchange.com/questions/41249/when-did-people-decide-that-all-caps-means-the-writer-is-shouting",
+          "score": 177,
+          "tags": [
+            "cultural-history",
+            "language"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://kebudayaan.kemdikbud.go.id/"
+      ],
+      "reference_type": "historical_archive"
+    },
+    "top-sej-kerajaan-islam": {
+      "topic_id": "top-sej-kerajaan-islam",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Kesultanan Samudera Pasai",
+        "canonical_url": "https://id.wikipedia.org/wiki/Kesultanan_Samudera_Pasai",
+        "revision": "30032835",
+        "extract": "Kesultanan Samudera Pasai, juga dikenal dengan Samudera Darussalam atau Pase, adalah kerajaan Islam yang terletak di pesisir pantai utara Sumatra, kurang lebih di sekitar Kota Lhokseumawe dan Kabupaten Aceh Utara, Provinsi Aceh, Indonesia. Kerajaan ini didirikan oleh Meurah Silu yang bergelar Sultan Malik as-Saleh pada sekitar tahun 1267."
+      },
+      "forum_site": "history",
+      "forum_tag": "southeast-asia",
+      "forum_qa": [
+        {
+          "question_id": 71,
+          "title": "Why did Hitler attack the Soviet Union when he was still busy fighting the United Kingdom?",
+          "link": "https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite",
+          "score": 212,
+          "tags": [
+            "20th-century",
+            "world-war-two",
+            "germany",
+            "soviet-union",
+            "united-kingdom"
+          ]
+        },
+        {
+          "question_id": 41249,
+          "title": "When did people decide that all caps means the writer is shouting?",
+          "link": "https://history.stackexchange.com/questions/41249/when-did-people-decide-that-all-caps-means-the-writer-is-shouting",
+          "score": 177,
+          "tags": [
+            "cultural-history",
+            "language"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://kebudayaan.kemdikbud.go.id/"
+      ],
+      "reference_type": "historical_archive"
+    },
+    "top-sej-kolonialisme-etis": {
+      "topic_id": "top-sej-kolonialisme-etis",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Politik Etis",
+        "canonical_url": "https://id.wikipedia.org/wiki/Politik_Etis",
+        "revision": "28798835",
+        "extract": "Politik Etis atau Politik Balas Budi adalah kebijakan resmi pemerintah kolonial Hindia Belanda selama empat dekade dari tahun 1901 hingga pendudukan Jepang pada tahun 1942. Pada tahun 1901, Ratu Wilhelmina dari Belanda mengumumkan bahwa Belanda menerima tanggung jawab etis atas kesejahteraan rakyat kolonialnya. Pengumuman tersebut merupakan kontras yang tajam dengan doktrin resmi sebelumnya yang menyatakan bahwa Indonesia adalah win-gewest dan juga menandai dimulainya kebijakan pembangunan modern. Kekuatan kolonial lain berbicara tentang misi peradaban, yang terutama melibatkan penyebaran budaya mereka kepada masyarakat yang dijajah."
+      },
+      "forum_site": "history",
+      "forum_tag": "colonialism",
+      "forum_qa": [
+        {
+          "question_id": 71,
+          "title": "Why did Hitler attack the Soviet Union when he was still busy fighting the United Kingdom?",
+          "link": "https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite",
+          "score": 212,
+          "tags": [
+            "20th-century",
+            "world-war-two",
+            "germany",
+            "soviet-union",
+            "united-kingdom"
+          ]
+        },
+        {
+          "question_id": 41249,
+          "title": "When did people decide that all caps means the writer is shouting?",
+          "link": "https://history.stackexchange.com/questions/41249/when-did-people-decide-that-all-caps-means-the-writer-is-shouting",
+          "score": 177,
+          "tags": [
+            "cultural-history",
+            "language"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://www.britannica.com/place/Indonesia/History"
+      ],
+      "reference_type": "historical_archive"
+    },
+    "top-sej-kebangkitan-sumpah-pemuda": {
+      "topic_id": "top-sej-kebangkitan-sumpah-pemuda",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Sumpah Pemuda",
+        "canonical_url": "https://id.wikipedia.org/wiki/Sumpah_Pemuda",
+        "revision": "30114857",
+        "extract": "Sumpah Pemuda, yang secara resmi disebut sebagai Keputusan Kongres Pemuda Indonesia adalah ikrar yang diucapkan oleh pemuda-pemudi Indonesia pada 28 Oktober 1928, yang menetapkan jati diri bangsa Indonesia. Sumpah Pemuda adalah salah satu tonggak utama dalam sejarah pergerakan kemerdekaan Indonesia. Ikrar ini merupakan bentuk pergerakan kemerdekaan Republik Indonesia oleh pemuda dan pemudi di Indonesia dengan pernyataan janji satu tanah air, satu bangsa, dan satu bahasa."
+      },
+      "forum_site": "history",
+      "forum_tag": "indonesia",
+      "forum_qa": [
+        {
+          "question_id": 71,
+          "title": "Why did Hitler attack the Soviet Union when he was still busy fighting the United Kingdom?",
+          "link": "https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite",
+          "score": 212,
+          "tags": [
+            "20th-century",
+            "world-war-two",
+            "germany",
+            "soviet-union",
+            "united-kingdom"
+          ]
+        },
+        {
+          "question_id": 41249,
+          "title": "When did people decide that all caps means the writer is shouting?",
+          "link": "https://history.stackexchange.com/questions/41249/when-did-people-decide-that-all-caps-means-the-writer-is-shouting",
+          "score": 177,
+          "tags": [
+            "cultural-history",
+            "language"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://museumsumpahpemuda.kemdikbud.go.id/"
+      ],
+      "reference_type": "historical_archive"
+    },
+    "top-sej-rengasdengklok": {
+      "topic_id": "top-sej-rengasdengklok",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Peristiwa Rengasdengklok",
+        "canonical_url": "https://id.wikipedia.org/wiki/Peristiwa_Rengasdengklok",
+        "revision": "30193481",
+        "extract": "Peristiwa Rengasdengklok adalah peristiwa dibawanya Soekarno dan Mohammad Hatta oleh sejumlah pemuda dari Jakarta ke Rengasdengklok, Karawang, pada sekitar pukul 04.00 pagi tanggal 16 Agustus 1945. Tujuan utama kelompok pemuda adalah menjauhkan kedua pemimpin nasional tersebut dari pengaruh pemerintahan pendudukan Jepang dan mendesak agar Proklamasi Kemerdekaan Indonesia dilaksanakan secepatnya, tanpa menunggu sidang Panitia Persiapan Kemerdekaan Indonesia (PPKI). Peristiwa ini merupakan puncak perbedaan pendapat antara kelompok pemuda dan kelompok pemimpin yang lebih tua mengenai waktu, cara, dan landasan politik pelaksanaan proklamasi."
+      },
+      "forum_site": "history",
+      "forum_tag": "indonesia",
+      "forum_qa": [
+        {
+          "question_id": 71,
+          "title": "Why did Hitler attack the Soviet Union when he was still busy fighting the United Kingdom?",
+          "link": "https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite",
+          "score": 212,
+          "tags": [
+            "20th-century",
+            "world-war-two",
+            "germany",
+            "soviet-union",
+            "united-kingdom"
+          ]
+        },
+        {
+          "question_id": 41249,
+          "title": "When did people decide that all caps means the writer is shouting?",
+          "link": "https://history.stackexchange.com/questions/41249/when-did-people-decide-that-all-caps-means-the-writer-is-shouting",
+          "score": 177,
+          "tags": [
+            "cultural-history",
+            "language"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://kebudayaan.kemdikbud.go.id/"
+      ],
+      "reference_type": "historical_archive"
+    },
+    "top-sej-proklamasi-revolusi": {
+      "topic_id": "top-sej-proklamasi-revolusi",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Proklamasi Kemerdekaan Indonesia",
+        "canonical_url": "https://id.wikipedia.org/wiki/Proklamasi_Kemerdekaan_Indonesia",
+        "revision": "29869828",
+        "extract": "Proklamasi Kemerdekaan Indonesia dibacakan oleh Soekarno dengan didampingi oleh Mohammad Hatta pada pukul 10:00 Waktu Standar Tokyo hari Jumat, 17 Agustus 1945 di sebuah rumah di Jalan Pegangsaan Timur No. 56, Jakarta Pusat. Pembacaan proklamasi ini menandai dimulainya perlawanan diplomatik dan bersenjata dari Revolusi Nasional Indonesia, yang berperang melawan pasukan Belanda dan warga sipil pro-Belanda, hingga Belanda secara resmi mengakui kemerdekaan Indonesia pada tahun 1949. Naskah Proklamasi ditandatangani oleh Soekarno dan Mohammad Hatta, yang masing-masing diangkat menjadi presiden dan wakil presiden keesokan harinya."
+      },
+      "forum_site": "history",
+      "forum_tag": "indonesia",
+      "forum_qa": [
+        {
+          "question_id": 71,
+          "title": "Why did Hitler attack the Soviet Union when he was still busy fighting the United Kingdom?",
+          "link": "https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite",
+          "score": 212,
+          "tags": [
+            "20th-century",
+            "world-war-two",
+            "germany",
+            "soviet-union",
+            "united-kingdom"
+          ]
+        },
+        {
+          "question_id": 41249,
+          "title": "When did people decide that all caps means the writer is shouting?",
+          "link": "https://history.stackexchange.com/questions/41249/when-did-people-decide-that-all-caps-means-the-writer-is-shouting",
+          "score": 177,
+          "tags": [
+            "cultural-history",
+            "language"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://www.setneg.go.id/"
+      ],
+      "reference_type": "historical_archive"
+    },
+    "top-sej-kaa-1955": {
+      "topic_id": "top-sej-kaa-1955",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Konferensi Asia–Afrika",
+        "canonical_url": "https://id.wikipedia.org/wiki/Konferensi_Asia%E2%80%93Afrika",
+        "revision": "30166971",
+        "extract": "Konferensi Tingkat Tinggi Asia–Afrika adalah pertemuan negara-negara Asia dan Afrika yang sebagian besar baru saja merdeka, yang berlangsung pada tanggal 18–24 April 1955 di Bandung, Jawa Barat, Indonesia. Dua puluh sembilan negara yang berpartisipasi mewakili total populasi 1,5 miliar orang, 54% dari populasi dunia. Konferensi ini diselenggarakan oleh Indonesia, Burma (Myanmar), India, Ceylon, dan Pakistan dan dikoordinasikan oleh Roeslan Abdulgani, sekretaris jenderal Kementerian Luar Negeri Republik Indonesia."
+      },
+      "forum_site": "history",
+      "forum_tag": "cold-war",
+      "forum_qa": [
+        {
+          "question_id": 71,
+          "title": "Why did Hitler attack the Soviet Union when he was still busy fighting the United Kingdom?",
+          "link": "https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite",
+          "score": 212,
+          "tags": [
+            "20th-century",
+            "world-war-two",
+            "germany",
+            "soviet-union",
+            "united-kingdom"
+          ]
+        },
+        {
+          "question_id": 41249,
+          "title": "When did people decide that all caps means the writer is shouting?",
+          "link": "https://history.stackexchange.com/questions/41249/when-did-people-decide-that-all-caps-means-the-writer-is-shouting",
+          "score": 177,
+          "tags": [
+            "cultural-history",
+            "language"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://kemlu.go.id/"
+      ],
+      "reference_type": "historical_archive"
+    },
+    "top-sej-orde-lama-baru": {
+      "topic_id": "top-sej-orde-lama-baru",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Orde Baru",
+        "canonical_url": "https://id.wikipedia.org/wiki/Orde_Baru",
+        "revision": "30165311",
+        "extract": "Orde Baru adalah sebutan bagi masa pemerintahan Presiden kedua Indonesia, Soeharto, yang menggantikan Orde Lama presiden sebelumnya, Soekarno. Lahirnya Orde Baru diawali dengan dikeluarkannya Surat Perintah 11 Maret 1966. Orde Baru berlangsung dari tahun 1966 hingga 1998. Dalam jangka waktu tersebut, ekonomi Indonesia berkembang pesat meskipun hal ini terjadi bersamaan dengan praktik korupsi yang merajalela dan pengekangan kebebasan berpendapat."
+      },
+      "forum_site": "history",
+      "forum_tag": "indonesia",
+      "forum_qa": [
+        {
+          "question_id": 71,
+          "title": "Why did Hitler attack the Soviet Union when he was still busy fighting the United Kingdom?",
+          "link": "https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite",
+          "score": 212,
+          "tags": [
+            "20th-century",
+            "world-war-two",
+            "germany",
+            "soviet-union",
+            "united-kingdom"
+          ]
+        },
+        {
+          "question_id": 41249,
+          "title": "When did people decide that all caps means the writer is shouting?",
+          "link": "https://history.stackexchange.com/questions/41249/when-did-people-decide-that-all-caps-means-the-writer-is-shouting",
+          "score": 177,
+          "tags": [
+            "cultural-history",
+            "language"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://www.britannica.com/place/Indonesia/The-New-Order"
+      ],
+      "reference_type": "historical_archive"
+    },
+    "top-sej-reformasi-1998": {
+      "topic_id": "top-sej-reformasi-1998",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Kejatuhan Soeharto",
+        "canonical_url": "https://id.wikipedia.org/wiki/Kejatuhan_Soeharto",
+        "revision": "30226462",
+        "extract": "Kejatuhan Soeharto merujuk pada pengunduran diri Presiden Indonesia Soeharto pada 21 Mei 1998, yang mengakhiri kekuasaan otoriter selama 32 tahun di bawah rezim Orde Baru, yang terjadi setelah protes nasional dan keruntuhan ekonomi yang parah. Wakil presidennya, B. J. Habibie, mengambil alih kepresidenan, meluncurkan periode reformasi politik yang dikenal sebagai Reformasi, yang secara signifikan mengubah lembaga-lembaga politik Indonesia dan mengantarkan transisi demokrasi."
+      },
+      "forum_site": "history",
+      "forum_tag": "indonesia",
+      "forum_qa": [
+        {
+          "question_id": 71,
+          "title": "Why did Hitler attack the Soviet Union when he was still busy fighting the United Kingdom?",
+          "link": "https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite",
+          "score": 212,
+          "tags": [
+            "20th-century",
+            "world-war-two",
+            "germany",
+            "soviet-union",
+            "united-kingdom"
+          ]
+        },
+        {
+          "question_id": 41249,
+          "title": "When did people decide that all caps means the writer is shouting?",
+          "link": "https://history.stackexchange.com/questions/41249/when-did-people-decide-that-all-caps-means-the-writer-is-shouting",
+          "score": 177,
+          "tags": [
+            "cultural-history",
+            "language"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://www.mkri.id/"
+      ],
+      "reference_type": "historical_archive"
+    },
+    "top-sej-peradaban-kuno": {
+      "topic_id": "top-sej-peradaban-kuno",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Mesopotamia",
+        "canonical_url": "https://id.wikipedia.org/wiki/Mesopotamia",
+        "revision": "30226324",
+        "extract": "Mesopotamia adalah sebuah wilayah historis di Asia Barat yang terletak pada daerah sistem dua sungai besar, Efrat dan Tigris, di bagian utara Bulan Sabit Subur. Pada saat ini daerah ini menjadi bagian Republik Irak atau dalam pengertian yang lebih luas juga mencakup beberapa bagian yang sekarang menjadi wilayah Iran, Kuwait, Suriah, dan Turki."
+      },
+      "forum_site": "history",
+      "forum_tag": "ancient-history",
+      "forum_qa": [
+        {
+          "question_id": 41694,
+          "title": "Did the ancients or other pre-industrial civilisations engage in unsustainable practices?",
+          "link": "https://history.stackexchange.com/questions/41694/did-the-ancients-or-other-pre-industrial-civilisations-engage-in-unsustainable-p",
+          "score": 143,
+          "tags": [
+            "ancient-history",
+            "industrial-revolution",
+            "industrial-history"
+          ]
+        },
+        {
+          "question_id": 39723,
+          "title": "Why, in ancient battles, did being encircled mean defeat?",
+          "link": "https://history.stackexchange.com/questions/39723/why-in-ancient-battles-did-being-encircled-mean-defeat",
+          "score": 124,
+          "tags": [
+            "military",
+            "ancient-history",
+            "ancient-rome",
+            "carthage",
+            "punic-wars"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://www.britannica.com/place/Mesopotamia-historical-region-Asia"
+      ],
+      "reference_type": "encyclopedia"
+    },
+    "top-sej-renaisans-ilmiah": {
+      "topic_id": "top-sej-renaisans-ilmiah",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Renaisans",
+        "canonical_url": "https://id.wikipedia.org/wiki/Renaisans",
+        "revision": "29759429",
+        "extract": "Abad Pembaharuan atau Renaisans adalah Periodisasi dari abad ke-14 sampai abad ke-17 Masehi dalam sejarah Eropa. Kurun waktu ini merupakan masa peralihan dari Abad Pertengahan Akhir ke Zaman Modern. Renaisans bermula setelah Krisis Abad Pertengahan Akhir yang menyebabkan perubahan sosial secara masif. Menurut para pendukung \"Abad Pembaharuan panjang\", Abad Pembaharuan adalah kurun waktu dari abad ke-14 sampai abad ke-17 Masehi. Pandangan tradisional lebih menyoroti aspek-aspek permulaan Zaman Modern dari Renaisans, yang berpendapat bahwa Renaisans adalah keterlepasan dari masa lampau, tetapi banyak sejarawan saat ini lebih menyoroti aspek-aspek Abad Pertengahannya, sehingga berpendapat bahwa Renaisans adalah kelanjutan dari Abad Pertengahan."
+      },
+      "forum_site": "history",
+      "forum_tag": "renaissance",
+      "forum_qa": [
+        {
+          "question_id": 71,
+          "title": "Why did Hitler attack the Soviet Union when he was still busy fighting the United Kingdom?",
+          "link": "https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite",
+          "score": 212,
+          "tags": [
+            "20th-century",
+            "world-war-two",
+            "germany",
+            "soviet-union",
+            "united-kingdom"
+          ]
+        },
+        {
+          "question_id": 41249,
+          "title": "When did people decide that all caps means the writer is shouting?",
+          "link": "https://history.stackexchange.com/questions/41249/when-did-people-decide-that-all-caps-means-the-writer-is-shouting",
+          "score": 177,
+          "tags": [
+            "cultural-history",
+            "language"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://www.britannica.com/event/Renaissance"
+      ],
+      "reference_type": "encyclopedia"
+    },
+    "top-sej-revolusi-industri": {
+      "topic_id": "top-sej-revolusi-industri",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Revolusi Industri",
+        "canonical_url": "https://id.wikipedia.org/wiki/Revolusi_Industri",
+        "revision": "29759437",
+        "extract": "Revolusi Industri terjadi pada periode antara tahun 1760-1850 di mana terjadinya perubahan secara besar-besaran di bidang pertanian, manufaktur, pertambangan, transportasi, dan teknologi serta memiliki dampak yang mendalam terhadap kondisi sosial, ekonomi, dan budaya di dunia. Revolusi ini menyebabkan terjadinya perkembangan besar-besaran yang terjadi pada semua aspek kehidupan manusia. Singkatnya, revolusi industri adalah masa pekerjaan manusia di berbagai bidang mulai digantikan oleh mesin. Revolusi Industri dimulai dari Britania Raya dan kemudian menyebar ke seluruh Eropa Barat, Amerika Utara, Jepang, dan menyebar ke seluruh dunia."
+      },
+      "forum_site": "history",
+      "forum_tag": "industrial-revolution",
+      "forum_qa": [
+        {
+          "question_id": 41694,
+          "title": "Did the ancients or other pre-industrial civilisations engage in unsustainable practices?",
+          "link": "https://history.stackexchange.com/questions/41694/did-the-ancients-or-other-pre-industrial-civilisations-engage-in-unsustainable-p",
+          "score": 143,
+          "tags": [
+            "ancient-history",
+            "industrial-revolution",
+            "industrial-history"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://www.britannica.com/event/Industrial-Revolution"
+      ],
+      "reference_type": "encyclopedia"
+    },
+    "top-sej-pd-pbb-perang-dingin": {
+      "topic_id": "top-sej-pd-pbb-perang-dingin",
+      "wikipedia": {
+        "status": 200,
+        "lang": "id",
+        "title": "Perang Dingin",
+        "canonical_url": "https://id.wikipedia.org/wiki/Perang_Dingin",
+        "revision": "30008126",
+        "extract": "Perang Dingin adalah periode persaingan geopolitik internasional antara Amerika Serikat dan Uni Soviet serta sekutu masing-masing, Blok Barat kapitalis dan Blok Timur komunis. Perang ini dimulai setelah Perang Dunia Kedua dan berakhir dengan pembubaran Uni Soviet pada tahun 1991. Istilah perang dingin digunakan karena tidak ada pertempuran langsung antara kedua negara adidaya tersebut, meskipun masing-masing mendukung pihak yang berlawanan dalam konflik regional yang dikenal sebagai perang proksi. Selain perebutan pengaruh ideologis dan ekonomi serta perlombaan senjata konvensional dan nuklir, Perang Dingin juga diekspresikan melalui persaingan teknologi seperti Perlombaan Antariksa, spionase, kampanye propaganda, embargo, dan diplomasi olahraga."
+      },
+      "forum_site": "history",
+      "forum_tag": "cold-war",
+      "forum_qa": [
+        {
+          "question_id": 71,
+          "title": "Why did Hitler attack the Soviet Union when he was still busy fighting the United Kingdom?",
+          "link": "https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite",
+          "score": 212,
+          "tags": [
+            "20th-century",
+            "world-war-two",
+            "germany",
+            "soviet-union",
+            "united-kingdom"
+          ]
+        },
+        {
+          "question_id": 41249,
+          "title": "When did people decide that all caps means the writer is shouting?",
+          "link": "https://history.stackexchange.com/questions/41249/when-did-people-decide-that-all-caps-means-the-writer-is-shouting",
+          "score": 177,
+          "tags": [
+            "cultural-history",
+            "language"
+          ]
+        }
+      ],
+      "official_refs": [
+        "https://www.un.org/en/about-us/history-of-the-un"
+      ],
+      "reference_type": "encyclopedia"
+    }
+  }
+}

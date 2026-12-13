@@ -1,6 +1,8 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Alert,
+  NativeScrollEvent,
+  NativeSyntheticEvent,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -9,15 +11,17 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import * as Speech from 'expo-speech';
 import { Ionicons } from '@expo/vector-icons';
 import { Button } from '../components/Button';
 import { Card } from '../components/Card';
 import { Header } from '../components/Header';
 import { useAudioPlayer } from '../context/AudioContext';
 import {
+  getNextTopicInSubject,
+  getQuizCountByTopic,
   getSubjectById,
   getTopicById,
-  getTopicProgress,
   upsertTopicProgress,
 } from '../db/database';
 import type { RootStackParamList } from '../navigation/types';
@@ -35,28 +39,103 @@ function formatDuration(sec: number): string {
 
 export const LearnDetailScreen: React.FC<Props> = ({ navigation, route }) => {
   const { topicId } = route.params;
-  const { currentTopic, activeSectionId, startTopicAudio } = useAudioPlayer();
+  const {
+    currentTopic,
+    isPlaying,
+    activeSectionId,
+    startTopicAudio,
+    playSection,
+    togglePlayPause,
+  } = useAudioPlayer();
 
   const [topic, setTopic] = useState<Topic | null>(null);
   const [subject, setSubject] = useState<Subject | null>(null);
   const [progress, setProgress] = useState<UserProgress | null>(null);
+  const [quizCount, setQuizCount] = useState<number>(0);
+  const [nextTopic, setNextTopic] = useState<Topic | null>(null);
   const [downloadingAudio, setDownloadingAudio] = useState(false);
 
+  const scrollViewRef = useRef<ScrollView | null>(null);
+  const sectionOffsetsRef = useRef<Record<string, number>>({});
+  const recordedSectionsRef = useRef<Set<string>>(new Set());
+
+  const markSectionsRead = useCallback(
+    async (sectionIds: string[]) => {
+      if (!topic || sectionIds.length === 0) return;
+      const missing = sectionIds.filter((id) => !recordedSectionsRef.current.has(id));
+      if (missing.length === 0) return;
+      for (const id of missing) {
+        recordedSectionsRef.current.add(id);
+      }
+      const updated = await upsertTopicProgress(topic.id, {
+        read_sections: missing,
+      });
+      setProgress(updated);
+    },
+    [topic]
+  );
+
   const loadData = useCallback(async () => {
+    sectionOffsetsRef.current = {};
+    recordedSectionsRef.current = new Set();
+
     const t = await getTopicById(topicId);
     if (!t) return;
     setTopic(t);
-    const [sub, prog] = await Promise.all([
+
+    const initialSectionId = t.sections[0]?.id;
+    const [sub, prog, qCount, nextTop] = await Promise.all([
       getSubjectById(t.subject_id),
-      upsertTopicProgress(t.id, { last_read_at: new Date().toISOString() }),
+      upsertTopicProgress(t.id, {
+        last_read_at: new Date().toISOString(),
+        read_sections: initialSectionId ? [initialSectionId] : undefined,
+      }),
+      getQuizCountByTopic(t.id),
+      getNextTopicInSubject(t.subject_id, t.id),
     ]);
+
+    for (const id of prog.read_sections) {
+      recordedSectionsRef.current.add(id);
+    }
     setSubject(sub);
     setProgress(prog);
+    setQuizCount(qCount);
+    setNextTopic(nextTop);
   }, [topicId]);
 
   useEffect(() => {
     loadData().catch(() => undefined);
+    return () => {
+      Speech.stop();
+    };
   }, [loadData]);
+
+  // Auto-scroll ke bagian aktif dan catat progres bagian yang sedang dibacakan
+  useEffect(() => {
+    if (!topic || currentTopic?.id !== topic.id || !activeSectionId) return;
+    const y = sectionOffsetsRef.current[activeSectionId];
+    if (typeof y === 'number') {
+      scrollViewRef.current?.scrollTo({ y: Math.max(0, y - 16), animated: true });
+    }
+    markSectionsRead([activeSectionId]).catch(() => undefined);
+  }, [activeSectionId, currentTopic?.id, markSectionsRead, topic]);
+
+  const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+    if (!topic) return;
+    const { contentOffset, layoutMeasurement } = event.nativeEvent;
+    const visibleBottom = contentOffset.y + layoutMeasurement.height;
+    const newlyVisible: string[] = [];
+
+    for (const sec of topic.sections) {
+      const y = sectionOffsetsRef.current[sec.id];
+      if (typeof y === 'number' && visibleBottom >= y + 36) {
+        newlyVisible.push(sec.id);
+      }
+    }
+    if (newlyVisible.length > 0) {
+      markSectionsRead(newlyVisible).catch(() => undefined);
+    }
+  };
 
   const handleToggleBookmark = async () => {
     if (!topic || !progress) return;
@@ -70,24 +149,22 @@ export const LearnDetailScreen: React.FC<Props> = ({ navigation, route }) => {
     if (!topic || !progress) return;
     const updated = await upsertTopicProgress(topic.id, {
       is_completed: !progress.is_completed,
+      read_sections: topic.sections.map((s) => s.id),
     });
     setProgress(updated);
   };
 
   const handleListen = async () => {
     if (!topic) return;
-    await startTopicAudio(topic, progress?.audio_local_uri);
+    if (currentTopic?.id === topic.id) {
+      await togglePlayPause();
+      return;
+    }
+    await startTopicAudio(topic, progress?.audio_local_uri, 0);
   };
 
   const handleDownloadAudio = async () => {
-    if (!topic) return;
-    if (!topic.audio_url) {
-      Alert.alert(
-        'Audio Offline Siap',
-        'Topik ini menggunakan narasi suara bawaan perangkat sehingga sudah dapat didengarkan 100% offline tanpa unduhan tambahan.'
-      );
-      return;
-    }
+    if (!topic || !topic.audio_url) return;
     setDownloadingAudio(true);
     try {
       const localUri = await downloadTopicAudio(topic.id, topic.audio_url);
@@ -104,6 +181,14 @@ export const LearnDetailScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   };
 
+  const handlePronounceVocab = (term: string, lang?: string) => {
+    Speech.stop();
+    Speech.speak(term, {
+      language: lang || topic?.audio_lang || 'en-US',
+      rate: 0.9,
+    });
+  };
+
   if (!topic) {
     return (
       <SafeAreaView style={styles.safe}>
@@ -115,12 +200,14 @@ export const LearnDetailScreen: React.FC<Props> = ({ navigation, route }) => {
     );
   }
 
-  const isThisTopicPlaying = currentTopic?.id === topic.id;
+  const isThisTopicActive = currentTopic?.id === topic.id;
+  const isThisTopicPlaying = isThisTopicActive && isPlaying;
+  const hasRemoteAudioFile = Boolean(topic.audio_url && topic.audio_url.length > 0);
 
   return (
     <SafeAreaView style={styles.safe}>
       <Header
-        title="Detail Artikel"
+        title="Detail Materi"
         onBack={() => navigation.goBack()}
         rightElement={
           <Pressable
@@ -139,6 +226,9 @@ export const LearnDetailScreen: React.FC<Props> = ({ navigation, route }) => {
       />
 
       <ScrollView
+        ref={scrollViewRef}
+        onScroll={handleScroll}
+        scrollEventThrottle={250}
         contentContainerStyle={[
           styles.content,
           { paddingBottom: currentTopic ? 104 : 36 },
@@ -150,10 +240,11 @@ export const LearnDetailScreen: React.FC<Props> = ({ navigation, route }) => {
 
         <Text style={styles.title}>{topic.title}</Text>
         <Text style={styles.meta}>
-          Tim Kurasi Edukasi • {topic.read_minutes} mnt baca
+          {topic.education_levels.join(', ')} • {topic.read_minutes} mnt baca •{' '}
+          {topic.sections.length} bagian
         </Text>
 
-        {/* Tombol Dengarkan Materi & Simpan Offline */}
+        {/* Tombol Dengarkan Materi + Status / Unduh Audio Nyata */}
         <View style={styles.audioActionRow}>
           <Pressable
             onPress={handleListen}
@@ -162,37 +253,75 @@ export const LearnDetailScreen: React.FC<Props> = ({ navigation, route }) => {
               pressed && styles.listenBtnPressed,
             ]}
           >
-            <Ionicons name="volume-high-outline" size={18} color={colors.accent.primary} />
-            <Text style={styles.listenBtnText}>
-              Dengarkan Materi • {formatDuration(topic.audio_duration)}
-            </Text>
-          </Pressable>
-
-          <Pressable
-            onPress={handleDownloadAudio}
-            disabled={downloadingAudio}
-            accessibilityRole="button"
-            accessibilityLabel="Simpan audio offline"
-            style={styles.downloadIconBtn}
-          >
             <Ionicons
-              name={progress?.audio_local_uri ? 'checkmark-done-outline' : 'download-outline'}
+              name={isThisTopicPlaying ? 'pause-circle-outline' : 'volume-high-outline'}
               size={20}
               color={colors.accent.primary}
             />
+            <Text style={styles.listenBtnText}>
+              {isThisTopicPlaying
+                ? 'Jeda Narasi'
+                : isThisTopicActive
+                ? 'Lanjutkan Narasi'
+                : hasRemoteAudioFile
+                ? `Dengarkan Materi • ${formatDuration(topic.audio_duration)}`
+                : 'Dengarkan Narasi'}
+            </Text>
           </Pressable>
+
+          {hasRemoteAudioFile ? (
+            <Pressable
+              onPress={handleDownloadAudio}
+              disabled={downloadingAudio}
+              accessibilityRole="button"
+              accessibilityLabel="Unduh audio offline"
+              style={styles.downloadIconBtn}
+            >
+              <Ionicons
+                name={progress?.audio_local_uri ? 'checkmark-done-outline' : 'download-outline'}
+                size={20}
+                color={colors.accent.primary}
+              />
+            </Pressable>
+          ) : (
+            <View style={styles.ttsBadge}>
+              <Ionicons name="mic-outline" size={14} color={colors.accent.primary} />
+              <Text style={styles.ttsBadgeText}>TTS Offline</Text>
+            </View>
+          )}
         </View>
 
-        {/* Uraian Materi Terstruktur + Sorotan Paragraf Aktif */}
+        {/* Uraian Materi Terstruktur + Sorotan Paragraf Aktif + Dengarkan per Bagian */}
         <View style={styles.sectionList}>
-          {topic.sections.map((sec) => {
-            const highlighted = isThisTopicPlaying && activeSectionId === sec.id;
+          {topic.sections.map((sec, idx) => {
+            const highlighted = isThisTopicActive && activeSectionId === sec.id;
             return (
               <View
                 key={sec.id}
+                onLayout={(e) => {
+                  sectionOffsetsRef.current[sec.id] = e.nativeEvent.layout.y;
+                }}
                 style={[styles.sectionBlock, highlighted && styles.sectionHighlighted]}
               >
-                <Text style={styles.sectionHeading}>{sec.heading}</Text>
+                <View style={styles.sectionHeadRow}>
+                  <Text style={styles.sectionHeading}>{sec.heading}</Text>
+                  <Pressable
+                    onPress={() => {
+                      playSection(topic, idx, progress?.audio_local_uri).catch(() => undefined);
+                      markSectionsRead([sec.id]).catch(() => undefined);
+                    }}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Dengarkan bagian ${sec.heading}`}
+                    hitSlop={8}
+                    style={styles.sectionPlayBtn}
+                  >
+                    <Ionicons
+                      name={highlighted && isPlaying ? 'volume-high' : 'volume-medium-outline'}
+                      size={18}
+                      color={colors.accent.primary}
+                    />
+                  </Pressable>
+                </View>
                 <Text style={styles.sectionBody}>{sec.body}</Text>
               </View>
             );
@@ -217,13 +346,21 @@ export const LearnDetailScreen: React.FC<Props> = ({ navigation, route }) => {
           </Card>
         ) : null}
 
-        {/* Kosakata Khusus Bahasa */}
+        {/* Kosakata & Pelafalan Interaktif */}
         {topic.vocabulary && topic.vocabulary.length > 0 ? (
           <Card surface style={styles.extraCard}>
             <Text style={styles.extraTitle}>Kosakata & Pelafalan</Text>
             <View style={styles.vocabList}>
               {topic.vocabulary.map((v, idx) => (
                 <View key={idx} style={styles.vocabRow}>
+                  <Pressable
+                    onPress={() => handlePronounceVocab(v.term, v.lang)}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Dengarkan pelafalan ${v.term}`}
+                    style={styles.vocabSpeakBtn}
+                  >
+                    <Ionicons name="volume-medium-outline" size={18} color={colors.accent.primary} />
+                  </Pressable>
                   <View style={{ flex: 1 }}>
                     <Text style={styles.vocabTerm}>{v.term}</Text>
                     <Text style={styles.vocabPron}>{v.pronunciation}</Text>
@@ -238,7 +375,7 @@ export const LearnDetailScreen: React.FC<Props> = ({ navigation, route }) => {
         {/* Aksi Akhir Materi */}
         <View style={styles.footerActions}>
           <Button
-            title="Mulai Kuis Interaktif"
+            title={`Mulai Kuis Interaktif (${quizCount} Soal)`}
             onPress={() => navigation.navigate('Quiz', { topicId: topic.id })}
             leftIcon={<Ionicons name="help-circle-outline" size={20} color={colors.text.inverse} />}
           />
@@ -255,6 +392,15 @@ export const LearnDetailScreen: React.FC<Props> = ({ navigation, route }) => {
               />
             }
           />
+
+          {nextTopic ? (
+            <Button
+              title={`Materi Berikutnya: ${nextTopic.title}`}
+              variant="ghost"
+              onPress={() => navigation.replace('LearnDetail', { topicId: nextTopic.id })}
+              leftIcon={<Ionicons name="arrow-forward-circle-outline" size={20} color={colors.accent.primary} />}
+            />
+          ) : null}
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -307,6 +453,7 @@ const styles = StyleSheet.create({
   audioActionRow: {
     flexDirection: 'row',
     alignItems: 'center',
+    flexWrap: 'wrap',
     gap: 10,
     marginBottom: 22,
   },
@@ -339,21 +486,54 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  ttsBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    height: 36,
+    paddingHorizontal: 12,
+    borderRadius: radius.pill,
+    borderWidth: 1,
+    borderColor: colors.border.default,
+    backgroundColor: colors.accent.soft,
+  },
+  ttsBadgeText: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: colors.accent.primary,
+  },
   sectionList: {
     gap: 16,
     marginBottom: 20,
   },
   sectionBlock: {
-    padding: 4,
+    padding: 6,
     borderRadius: radius.button,
   },
   sectionHighlighted: {
     backgroundColor: colors.accent.soft,
     padding: 12,
   },
+  sectionHeadRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+    marginBottom: 6,
+  },
   sectionHeading: {
     ...typography.h3,
-    marginBottom: 6,
+    flex: 1,
+  },
+  sectionPlayBtn: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    backgroundColor: colors.bg.surface,
+    borderWidth: 1,
+    borderColor: colors.border.default,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   sectionBody: {
     ...typography.body,
@@ -398,10 +578,20 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: 12,
+    gap: 10,
     paddingVertical: 8,
     borderBottomWidth: 1,
     borderBottomColor: colors.border.default,
+  },
+  vocabSpeakBtn: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: colors.accent.soft,
+    borderWidth: 1,
+    borderColor: colors.border.default,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   vocabTerm: {
     fontSize: 15,

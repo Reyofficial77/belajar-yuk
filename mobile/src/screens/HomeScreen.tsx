@@ -2,68 +2,135 @@ import React, { useCallback, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
+import type { CompositeNavigationProp } from '@react-navigation/native';
+import type { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Ionicons } from '@expo/vector-icons';
 import { Avatar } from '../components/Avatar';
 import { Card } from '../components/Card';
 import { useAudioPlayer } from '../context/AudioContext';
 import { useUser } from '../context/UserContext';
-import { getLastReadTopic } from '../db/database';
-import type { RootStackParamList } from '../navigation/types';
+import {
+  getCatalogCounts,
+  getLastReadTopic,
+  getPillarStats,
+  getRecommendedTopic,
+} from '../db/database';
+import type { MainTabParamList, RootStackParamList } from '../navigation/types';
 import { colors, radius, spacing, typography } from '../theme/tokens';
-import type { PillarType, Subject, Topic, UserProgress } from '../types';
+import type {
+  CatalogCounts,
+  PillarStat,
+  PillarType,
+  Subject,
+  Topic,
+  UserProgress,
+} from '../types';
 
-const PILLARS: Array<{
+type HomeNavProp = CompositeNavigationProp<
+  BottomTabNavigationProp<MainTabParamList, 'Beranda'>,
+  NativeStackNavigationProp<RootStackParamList>
+>;
+
+const PILLAR_META: Array<{
   id: PillarType;
   title: string;
   subtitle: string;
+  unitLabel: string;
   icon: keyof typeof Ionicons.glyphMap;
 }> = [
   {
     id: 'bahasa',
     title: 'Bahasa',
-    subtitle: 'Kosakata, tata bahasa & pelafalan',
+    subtitle: 'Indonesia, Inggris, Jepang, Arab, Mandarin & Daerah',
+    unitLabel: 'bahasa',
     icon: 'language-outline',
   },
   {
     id: 'mapel',
     title: 'Mata Pelajaran',
-    subtitle: 'Kurikulum Merdeka 2025–2026 & Koding KA',
+    subtitle: 'Kurikulum Merdeka 2025–2026 termasuk Koding & KA',
+    unitLabel: 'mapel',
     icon: 'book-outline',
   },
   {
     id: 'sejarah',
     title: 'Sejarah',
-    subtitle: 'Indonesia & Dunia kronologis',
+    subtitle: 'Nusantara, Pergerakan, Modern & Sejarah Dunia',
+    unitLabel: 'periode',
     icon: 'library-outline',
   },
 ];
 
 export const HomeScreen: React.FC = () => {
-  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+  const navigation = useNavigation<HomeNavProp>();
   const { profile } = useUser();
   const { currentTopic } = useAudioPlayer();
+
   const [lastRead, setLastRead] = useState<{
     topic: Topic;
     subject: Subject;
     progress: UserProgress;
   } | null>(null);
+  const [recommended, setRecommended] = useState<{
+    topic: Topic;
+    subject: Subject;
+  } | null>(null);
+  const [pillarStats, setPillarStats] = useState<PillarStat[]>([]);
+  const [counts, setCounts] = useState<CatalogCounts>({ subjects: 0, topics: 0, quizzes: 0 });
 
   useFocusEffect(
     useCallback(() => {
-      getLastReadTopic().then(setLastRead).catch(() => undefined);
-    }, [])
+      let active = true;
+      Promise.all([
+        getLastReadTopic(),
+        getRecommendedTopic(profile?.education_level),
+        getPillarStats(profile?.education_level),
+        getCatalogCounts(),
+      ])
+        .then(([lr, rec, stats, c]) => {
+          if (!active) return;
+          setLastRead(lr);
+          setRecommended(rec);
+          setPillarStats(stats);
+          setCounts(c);
+        })
+        .catch(() => undefined);
+      return () => {
+        active = false;
+      };
+    }, [profile?.education_level])
   );
 
-  const progressPct = lastRead
-    ? lastRead.progress.is_completed
-      ? 100
-      : lastRead.progress.quiz_best_score > 0
-      ? lastRead.progress.quiz_best_score
-      : lastRead.progress.last_read_at
-      ? 60
-      : 20
+  // Hitung progres nyata berdasarkan bagian terbaca & skor kuis dari SQLite
+  const totalSections = lastRead?.topic.sections.length || 0;
+  const readCount = lastRead
+    ? lastRead.progress.read_sections.filter((id) =>
+        lastRead.topic.sections.some((s) => s.id === id)
+      ).length
     : 0;
+  const quizScore = lastRead?.progress.quiz_best_score || 0;
+
+  let progressPct = 0;
+  let progressLabel = '';
+  if (lastRead) {
+    if (lastRead.progress.is_completed) {
+      progressPct = 100;
+      progressLabel = quizScore > 0 ? `Selesai • Kuis ${quizScore}%` : 'Selesai';
+    } else {
+      const readRatio = totalSections > 0 ? readCount / totalSections : 0;
+      const readScore = Math.round(readRatio * 70);
+      const quizPart = Math.round((quizScore / 100) * 30);
+      progressPct = Math.min(99, readScore + quizPart);
+      if (quizScore > 0) {
+        progressLabel = `${readCount}/${totalSections} bagian • Kuis ${quizScore}%`;
+      } else if (readCount > 0) {
+        progressLabel = `${readCount}/${totalSections} bagian dibaca`;
+      } else {
+        progressLabel = `0/${totalSections} bagian dibaca`;
+      }
+    }
+  }
 
   return (
     <SafeAreaView edges={['top']} style={styles.safe}>
@@ -73,7 +140,7 @@ export const HomeScreen: React.FC = () => {
           { paddingBottom: currentTopic ? 96 : 28 },
         ]}
       >
-        {/* Header Sapaan & Badge Offline Siap */}
+        {/* Header Sapaan & Badge Katalog Offline Nyata */}
         <View style={styles.topRow}>
           <Pressable
             onPress={() => navigation.navigate('EditProfile')}
@@ -94,13 +161,18 @@ export const HomeScreen: React.FC = () => {
             </View>
           </Pressable>
 
-          <View style={styles.offlineBadge}>
+          <Pressable
+            onPress={() => navigation.navigate('Pengaturan')}
+            accessibilityRole="button"
+            accessibilityLabel="Status katalog offline"
+            style={styles.offlineBadge}
+          >
             <Ionicons name="cloud-done-outline" size={14} color={colors.accent.primary} />
-            <Text style={styles.offlineText}>Offline Siap</Text>
-          </View>
+            <Text style={styles.offlineText}>Offline • {counts.topics} Materi</Text>
+          </Pressable>
         </View>
 
-        {/* Kartu Lanjutkan Belajar */}
+        {/* Kartu Lanjutkan Belajar (nyata) ATAU Rekomendasi Mulai Belajar untuk pengguna baru */}
         {lastRead ? (
           <Card style={styles.continueCard}>
             <View style={styles.continueHeader}>
@@ -110,7 +182,7 @@ export const HomeScreen: React.FC = () => {
 
             <Text style={styles.continueTitle}>{lastRead.subject.title}</Text>
             <Text style={styles.continueSub}>
-              {lastRead.topic.title} • {progressPct}%
+              {lastRead.topic.title} • {progressLabel} ({progressPct}%)
             </Text>
 
             <View style={styles.progressTrack}>
@@ -123,43 +195,88 @@ export const HomeScreen: React.FC = () => {
               }
               style={styles.continueAction}
             >
+              <Text style={styles.continueActionText}>Lanjutkan Materi</Text>
+              <Ionicons name="arrow-forward" size={16} color={colors.accent.primary} />
+            </Pressable>
+          </Card>
+        ) : recommended ? (
+          <Card style={styles.continueCard}>
+            <View style={styles.continueHeader}>
+              <Ionicons name="sparkles-outline" size={16} color={colors.accent.primary} />
+              <Text style={styles.continueTag}>
+                Rekomendasi Jenjang {profile?.education_level || 'Anda'}
+              </Text>
+            </View>
+
+            <Text style={styles.continueTitle}>{recommended.subject.title}</Text>
+            <Text style={styles.continueSub}>
+              {recommended.topic.title} • {recommended.topic.read_minutes} mnt baca •{' '}
+              {recommended.topic.sections.length} bagian
+            </Text>
+
+            <Pressable
+              onPress={() =>
+                navigation.navigate('LearnDetail', { topicId: recommended.topic.id })
+              }
+              style={styles.continueAction}
+            >
               <Text style={styles.continueActionText}>Mulai Belajar</Text>
               <Ionicons name="arrow-forward" size={16} color={colors.accent.primary} />
             </Pressable>
           </Card>
         ) : null}
 
-        {/* 3 Pilar Belajar */}
+        {/* 3 Pilar Belajar dengan metrik nyata dari SQLite */}
         <View style={styles.sectionHeader}>
           <Text style={styles.sectionTitle}>Pilar Belajar</Text>
-          <Text style={styles.sectionSub}>Kurikulum & materi utama berbasis fakta</Text>
+          <Text style={styles.sectionSub}>
+            {counts.subjects} mata pelajaran & bahasa • {counts.topics} materi •{' '}
+            {counts.quizzes} kuis offline
+          </Text>
         </View>
 
         <View style={styles.pillarList}>
-          {PILLARS.map((pillar) => (
-            <Pressable
-              key={pillar.id}
-              onPress={() =>
-                navigation.navigate('SubjectDetail', {
-                  pillar: pillar.id,
-                  title: pillar.title,
-                })
-              }
-              style={({ pressed }) => [
-                styles.pillarCard,
-                pressed && styles.pillarCardPressed,
-              ]}
-            >
-              <View style={styles.pillarIconBox}>
-                <Ionicons name={pillar.icon} size={22} color={colors.accent.primary} />
-              </View>
-              <View style={{ flex: 1 }}>
-                <Text style={styles.pillarTitle}>{pillar.title}</Text>
-                <Text style={styles.pillarSub}>{pillar.subtitle}</Text>
-              </View>
-              <Ionicons name="chevron-forward" size={20} color={colors.text.muted} />
-            </Pressable>
-          ))}
+          {PILLAR_META.map((pillar) => {
+            const stat = pillarStats.find((s) => s.pillar === pillar.id);
+            return (
+              <Pressable
+                key={pillar.id}
+                onPress={() =>
+                  navigation.navigate('SubjectDetail', {
+                    pillar: pillar.id,
+                    title: pillar.title,
+                  })
+                }
+                style={({ pressed }) => [
+                  styles.pillarCard,
+                  pressed && styles.pillarCardPressed,
+                ]}
+              >
+                <View style={styles.pillarIconBox}>
+                  <Ionicons name={pillar.icon} size={22} color={colors.accent.primary} />
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.pillarTitle}>{pillar.title}</Text>
+                  <Text style={styles.pillarSub}>{pillar.subtitle}</Text>
+                  {stat ? (
+                    <View style={styles.statChipRow}>
+                      <Text style={styles.statChipText}>
+                        {stat.subjectCount} {pillar.unitLabel} • {stat.topicCount} materi
+                      </Text>
+                      {stat.completedCount > 0 ? (
+                        <View style={styles.doneBadge}>
+                          <Text style={styles.doneBadgeText}>
+                            {stat.completedCount} selesai
+                          </Text>
+                        </View>
+                      ) : null}
+                    </View>
+                  ) : null}
+                </View>
+                <Ionicons name="chevron-forward" size={20} color={colors.text.muted} />
+              </Pressable>
+            );
+          })}
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -281,7 +398,7 @@ const styles = StyleSheet.create({
     borderColor: colors.border.default,
     borderRadius: radius.card,
     padding: spacing.lg,
-    minHeight: 76,
+    minHeight: 82,
   },
   pillarCardPressed: {
     backgroundColor: colors.bg.surface,
@@ -302,5 +419,28 @@ const styles = StyleSheet.create({
   pillarSub: {
     ...typography.caption,
     marginTop: 2,
+  },
+  statChipRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: 8,
+    marginTop: 6,
+  },
+  statChipText: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: colors.accent.primary,
+  },
+  doneBadge: {
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    borderRadius: radius.pill,
+    backgroundColor: colors.status.successBg,
+  },
+  doneBadgeText: {
+    fontSize: 11,
+    fontWeight: '600',
+    color: colors.status.success,
   },
 });

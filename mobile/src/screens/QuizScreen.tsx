@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Pressable,
   ScrollView,
@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { Audio } from 'expo-av';
 import * as Speech from 'expo-speech';
 import { Ionicons } from '@expo/vector-icons';
 import { Button } from '../components/Button';
@@ -25,10 +26,22 @@ type Props = NativeStackScreenProps<RootStackParamList, 'Quiz'>;
 
 const MAX_HEARTS = 4;
 
+function fisherYatesShuffle<T>(items: T[]): T[] {
+  const arr = [...items];
+  for (let i = arr.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = arr[i];
+    arr[i] = arr[j];
+    arr[j] = tmp;
+  }
+  return arr;
+}
+
 export const QuizScreen: React.FC<Props> = ({ navigation, route }) => {
   const { topicId } = route.params;
 
   const [topic, setTopic] = useState<Topic | null>(null);
+  const [allQuestions, setAllQuestions] = useState<QuizItem[]>([]);
   const [questions, setQuestions] = useState<QuizItem[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [hearts, setHearts] = useState(MAX_HEARTS);
@@ -48,6 +61,21 @@ export const QuizScreen: React.FC<Props> = ({ navigation, route }) => {
     explanation: string;
   } | null>(null);
 
+  const clipSoundRef = useRef<Audio.Sound | null>(null);
+
+  const cleanupAudio = async () => {
+    Speech.stop();
+    if (clipSoundRef.current) {
+      try {
+        await clipSoundRef.current.stopAsync();
+        await clipSoundRef.current.unloadAsync();
+      } catch {
+        // abaikan error cleanup
+      }
+      clipSoundRef.current = null;
+    }
+  };
+
   useEffect(() => {
     async function load() {
       const [t, q] = await Promise.all([
@@ -55,11 +83,12 @@ export const QuizScreen: React.FC<Props> = ({ navigation, route }) => {
         getQuizItemsByTopic(topicId),
       ]);
       setTopic(t);
+      setAllQuestions(q);
       setQuestions(q);
     }
     load().catch(() => undefined);
     return () => {
-      Speech.stop();
+      cleanupAudio().catch(() => undefined);
     };
   }, [topicId]);
 
@@ -68,7 +97,7 @@ export const QuizScreen: React.FC<Props> = ({ navigation, route }) => {
   const shuffledRightOptions = useMemo(() => {
     if (!currentQuestion || currentQuestion.type !== 'matching') return [];
     const pairs = currentQuestion.options as MatchingPair[];
-    return [...pairs.map((p) => p.right)].sort();
+    return fisherYatesShuffle(pairs.map((p) => p.right));
   }, [currentQuestion]);
 
   const resetQuestionState = () => {
@@ -92,17 +121,30 @@ export const QuizScreen: React.FC<Props> = ({ navigation, route }) => {
     return false;
   }, [currentQuestion, matchedPairs, selectedChoice, selectedWords.length]);
 
-  const handlePlayClip = () => {
-    if (!currentQuestion?.audio_clip_text) return;
-    Speech.stop();
-    const isEnglish =
-      currentQuestion.topic_id.includes('eng') ||
-      /[a-zA-Z]/.test(currentQuestion.audio_clip_text) &&
-        currentQuestion.audio_clip_text.includes('She ');
-    Speech.speak(currentQuestion.audio_clip_text, {
-      language: isEnglish ? 'en-US' : 'id-ID',
-      rate: 0.95,
-    });
+  const handlePlayClip = async () => {
+    if (!currentQuestion) return;
+    await cleanupAudio();
+
+    if (currentQuestion.audio_clip_url) {
+      try {
+        const { sound } = await Audio.Sound.createAsync(
+          { uri: currentQuestion.audio_clip_url },
+          { shouldPlay: true }
+        );
+        clipSoundRef.current = sound;
+        return;
+      } catch {
+        // Fallback ke teks audio jika URL tidak dapat diputar
+      }
+    }
+
+    if (currentQuestion.audio_clip_text) {
+      const lang = currentQuestion.audio_lang || topic?.audio_lang || 'id-ID';
+      Speech.speak(currentQuestion.audio_clip_text, {
+        language: lang,
+        rate: 0.95,
+      });
+    }
   };
 
   const handleCheck = () => {
@@ -144,6 +186,7 @@ export const QuizScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const handleNext = async () => {
+    await cleanupAudio();
     const nextIndex = currentIndex + 1;
     if (nextIndex >= questions.length || hearts === 0) {
       const score =
@@ -165,15 +208,20 @@ export const QuizScreen: React.FC<Props> = ({ navigation, route }) => {
   const handleRetryWrong = () => {
     const subset = questions.filter((q) => wrongIds.includes(q.id));
     if (subset.length === 0) {
-      setCurrentIndex(0);
-      setCorrectCount(0);
-      setWrongIds([]);
-      setHearts(MAX_HEARTS);
-      setFinished(false);
-      resetQuestionState();
+      handleRestartAll();
       return;
     }
     setQuestions(subset);
+    setCurrentIndex(0);
+    setCorrectCount(0);
+    setWrongIds([]);
+    setHearts(MAX_HEARTS);
+    setFinished(false);
+    resetQuestionState();
+  };
+
+  const handleRestartAll = () => {
+    setQuestions(allQuestions);
     setCurrentIndex(0);
     setCorrectCount(0);
     setWrongIds([]);
@@ -233,6 +281,11 @@ export const QuizScreen: React.FC<Props> = ({ navigation, route }) => {
               />
             ) : null}
             <Button
+              title="Ulangi Seluruh Kuis"
+              variant="secondary"
+              onPress={handleRestartAll}
+            />
+            <Button
               title="Selesai & Kembali"
               onPress={() => navigation.goBack()}
             />
@@ -273,22 +326,27 @@ export const QuizScreen: React.FC<Props> = ({ navigation, route }) => {
       </View>
 
       <ScrollView contentContainerStyle={styles.body}>
-        <View style={styles.typeBadge}>
-          <Text style={styles.typeBadgeText}>
-            {currentQuestion.type === 'word_bank'
-              ? 'Susun Kata'
-              : currentQuestion.type === 'fill_blank'
-              ? 'Lengkapi Kalimat'
-              : currentQuestion.type === 'matching'
-              ? 'Pasangkan Kartu'
-              : 'Tebak Audio'}
+        <View style={styles.badgeRow}>
+          <View style={styles.typeBadge}>
+            <Text style={styles.typeBadgeText}>
+              {currentQuestion.type === 'word_bank'
+                ? 'Susun Kata'
+                : currentQuestion.type === 'fill_blank'
+                ? 'Lengkapi Kalimat'
+                : currentQuestion.type === 'matching'
+                ? 'Pasangkan Kartu'
+                : 'Tebak Audio'}
+            </Text>
+          </View>
+          <Text style={styles.questionCounter}>
+            Soal {currentIndex + 1} / {questions.length}
           </Text>
         </View>
 
         <Text style={styles.prompt}>{currentQuestion.prompt}</Text>
 
         {/* Tombol Putar Audio untuk Audio Guess atau Word Bank dengan audio */}
-        {currentQuestion.audio_clip_text ? (
+        {currentQuestion.audio_clip_text || currentQuestion.audio_clip_url ? (
           <Pressable onPress={handlePlayClip} style={styles.audioCard}>
             <View style={styles.audioIconCircle}>
               <Ionicons name="volume-high" size={20} color={colors.accent.primary} />
@@ -381,7 +439,16 @@ export const QuizScreen: React.FC<Props> = ({ navigation, route }) => {
                   <Pressable
                     key={pair.left}
                     disabled={!!feedback}
-                    onPress={() => setSelectedLeft(pair.left)}
+                    onPress={() => {
+                      if (pairedRight && !isSelected) {
+                        setMatchedPairs((prev) => {
+                          const next = { ...prev };
+                          delete next[pair.left];
+                          return next;
+                        });
+                      }
+                      setSelectedLeft(pair.left);
+                    }}
                     style={[
                       styles.matchCard,
                       isSelected && styles.matchCardActive,
@@ -390,7 +457,7 @@ export const QuizScreen: React.FC<Props> = ({ navigation, route }) => {
                   >
                     <Text style={styles.matchText}>{pair.left}</Text>
                     {pairedRight ? (
-                      <Text style={styles.matchSub}>→ {pairedRight}</Text>
+                      <Text style={styles.matchSub}>→ {pairedRight} (ketuk untuk ubah)</Text>
                     ) : null}
                   </Pressable>
                 );
@@ -406,10 +473,15 @@ export const QuizScreen: React.FC<Props> = ({ navigation, route }) => {
                     disabled={!!feedback || !selectedLeft}
                     onPress={() => {
                       if (!selectedLeft) return;
-                      setMatchedPairs((prev) => ({
-                        ...prev,
-                        [selectedLeft]: rightVal,
-                      }));
+                      setMatchedPairs((prev) => {
+                        const next = { ...prev };
+                        // Hapus pasangan lama jika nilai kanan ini sebelumnya dipakai kartu kiri lain
+                        for (const [k, v] of Object.entries(next)) {
+                          if (v === rightVal) delete next[k];
+                        }
+                        next[selectedLeft] = rightVal;
+                        return next;
+                      });
                       setSelectedLeft(null);
                     }}
                     style={[
@@ -517,20 +589,28 @@ const styles = StyleSheet.create({
     paddingTop: spacing.md,
     paddingBottom: 24,
   },
+  badgeRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 12,
+  },
   typeBadge: {
-    alignSelf: 'flex-start',
     backgroundColor: colors.accent.soft,
     borderWidth: 1,
     borderColor: colors.border.default,
     borderRadius: radius.pill,
     paddingHorizontal: 12,
     paddingVertical: 4,
-    marginBottom: 12,
   },
   typeBadgeText: {
     fontSize: 12,
     fontWeight: '600',
     color: colors.accent.primary,
+  },
+  questionCounter: {
+    ...typography.caption,
+    fontWeight: '600',
   },
   prompt: {
     ...typography.h2,

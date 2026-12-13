@@ -1,8 +1,8 @@
 {
-  "version": "1.0.0",
-  "updated_at": "2026-12-12T00:00:00Z",
-  "total_subjects": 7,
-  "total_topics": 10,
-  "total_quizzes": 15,
-  "checksum_sha256": "959dae23dfa1e0c610adbce1b6b00a4b192fa4e1d9f85d1f4b846f0a510dcc6c"
+  "version": "2.0.0",
+  "updated_at": "2026-12-13T00:00:00Z",
+  "total_subjects": 21,
+  "total_topics": 64,
+  "total_quizzes": 192,
+  "checksum_sha256": "9515ff74895b8724fd092e36b8738d891620767051a7ce633e2da50f0ebbdae9"
 }

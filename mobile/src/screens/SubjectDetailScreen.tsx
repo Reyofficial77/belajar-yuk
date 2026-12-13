@@ -27,18 +27,26 @@ export const SubjectDetailScreen: React.FC<Props> = ({ navigation, route }) => {
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
   const [topics, setTopics] = useState<Array<{ topic: Topic; progress: UserProgress }>>([]);
+  const [filterByMyLevel, setFilterByMyLevel] = useState(false);
 
-  const loadTopicsForSubject = useCallback(async (sub: Subject) => {
-    setSelectedSubject(sub);
-    const list = await getTopicsBySubject(sub.id);
-    const enriched = await Promise.all(
-      list.map(async (t) => ({
-        topic: t,
-        progress: await getTopicProgress(t.id),
-      }))
-    );
-    setTopics(enriched);
-  }, []);
+  const loadTopicsForSubject = useCallback(
+    async (sub: Subject, onlyMyLevel: boolean) => {
+      setSelectedSubject(sub);
+      const list = await getTopicsBySubject(
+        sub.id,
+        onlyMyLevel ? profile?.education_level : undefined
+      );
+      const finalList = list.length > 0 ? list : await getTopicsBySubject(sub.id);
+      const enriched = await Promise.all(
+        finalList.map(async (t) => ({
+          topic: t,
+          progress: await getTopicProgress(t.id),
+        }))
+      );
+      setTopics(enriched);
+    },
+    [profile?.education_level]
+  );
 
   useFocusEffect(
     useCallback(() => {
@@ -47,19 +55,37 @@ export const SubjectDetailScreen: React.FC<Props> = ({ navigation, route }) => {
           const sub = await getSubjectById(subjectId);
           if (sub) {
             setSubjects([sub]);
-            await loadTopicsForSubject(sub);
+            await loadTopicsForSubject(sub, filterByMyLevel);
           }
           return;
         }
-        const subs = await getSubjectsByPillar(pillar, profile?.education_level);
+        const subs = await getSubjectsByPillar(
+          pillar,
+          filterByMyLevel ? profile?.education_level : undefined
+        );
         setSubjects(subs);
         if (subs.length > 0) {
-          await loadTopicsForSubject(subs[0]);
+          const stillExists = subs.find((s) => s.id === selectedSubject?.id);
+          await loadTopicsForSubject(stillExists || subs[0], filterByMyLevel);
+        } else {
+          setSelectedSubject(null);
+          setTopics([]);
         }
       }
       load().catch(() => undefined);
-    }, [loadTopicsForSubject, pillar, profile?.education_level, subjectId])
+    }, [
+      filterByMyLevel,
+      loadTopicsForSubject,
+      pillar,
+      profile?.education_level,
+      selectedSubject?.id,
+      subjectId,
+    ])
   );
+
+  const completedInSubject = topics.filter((t) => t.progress.is_completed).length;
+  const completionPct =
+    topics.length > 0 ? Math.round((completedInSubject / topics.length) * 100) : 0;
 
   return (
     <SafeAreaView style={styles.safe}>
@@ -74,6 +100,37 @@ export const SubjectDetailScreen: React.FC<Props> = ({ navigation, route }) => {
           { paddingBottom: currentTopic ? 96 : 28 },
         ]}
       >
+        {profile?.education_level ? (
+          <View style={styles.levelFilterRow}>
+            <Pressable
+              onPress={() => setFilterByMyLevel(false)}
+              style={[styles.levelToggle, !filterByMyLevel && styles.levelToggleActive]}
+            >
+              <Text
+                style={[
+                  styles.levelToggleText,
+                  !filterByMyLevel && styles.levelToggleTextActive,
+                ]}
+              >
+                Semua Jenjang
+              </Text>
+            </Pressable>
+            <Pressable
+              onPress={() => setFilterByMyLevel(true)}
+              style={[styles.levelToggle, filterByMyLevel && styles.levelToggleActive]}
+            >
+              <Text
+                style={[
+                  styles.levelToggleText,
+                  filterByMyLevel && styles.levelToggleTextActive,
+                ]}
+              >
+                Sesuai Jenjang ({profile.education_level})
+              </Text>
+            </Pressable>
+          </View>
+        ) : null}
+
         {subjects.length > 1 ? (
           <ScrollView
             horizontal
@@ -85,7 +142,7 @@ export const SubjectDetailScreen: React.FC<Props> = ({ navigation, route }) => {
               return (
                 <Pressable
                   key={sub.id}
-                  onPress={() => loadTopicsForSubject(sub)}
+                  onPress={() => loadTopicsForSubject(sub, filterByMyLevel)}
                   style={[styles.subPill, active && styles.subPillActive]}
                 >
                   <Text style={[styles.subPillText, active && styles.subPillTextActive]}>
@@ -101,6 +158,14 @@ export const SubjectDetailScreen: React.FC<Props> = ({ navigation, route }) => {
           <View style={styles.subjectBanner}>
             <Text style={styles.subjectTitle}>{selectedSubject.title}</Text>
             <Text style={styles.subjectSub}>{selectedSubject.subtitle}</Text>
+            <View style={styles.progressWrap}>
+              <View style={styles.progressTrack}>
+                <View style={[styles.progressFill, { width: `${completionPct}%` }]} />
+              </View>
+              <Text style={styles.progressCaption}>
+                {completedInSubject} dari {topics.length} materi selesai ({completionPct}%)
+              </Text>
+            </View>
           </View>
         ) : null}
 
@@ -120,7 +185,10 @@ export const SubjectDetailScreen: React.FC<Props> = ({ navigation, route }) => {
                   {topic.summary}
                 </Text>
                 <View style={styles.metaRow}>
-                  <Text style={styles.metaText}>{topic.read_minutes} mnt baca</Text>
+                  <Text style={styles.metaText}>
+                    {topic.read_minutes} mnt • {topic.sections.length} bagian
+                  </Text>
+                  <Text style={styles.metaText}>{topic.education_levels.join(', ')}</Text>
                   {progress.is_completed ? (
                     <View style={styles.doneBadge}>
                       <Ionicons name="checkmark-circle" size={14} color={colors.status.success} />
@@ -149,6 +217,34 @@ const styles = StyleSheet.create({
   content: {
     paddingHorizontal: spacing.screenHorizontal,
     paddingTop: spacing.lg,
+  },
+  levelFilterRow: {
+    flexDirection: 'row',
+    gap: 8,
+    marginBottom: 14,
+  },
+  levelToggle: {
+    flex: 1,
+    minHeight: 38,
+    borderRadius: radius.pill,
+    borderWidth: 1,
+    borderColor: colors.border.default,
+    backgroundColor: colors.bg.surface,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 10,
+  },
+  levelToggleActive: {
+    backgroundColor: colors.accent.soft,
+    borderColor: colors.accent.primary,
+  },
+  levelToggleText: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: colors.text.secondary,
+  },
+  levelToggleTextActive: {
+    color: colors.accent.primary,
   },
   subTabs: {
     gap: 8,
@@ -190,6 +286,28 @@ const styles = StyleSheet.create({
   },
   subjectSub: {
     ...typography.caption,
+  },
+  progressWrap: {
+    marginTop: 12,
+    gap: 6,
+  },
+  progressTrack: {
+    height: 6,
+    borderRadius: radius.pill,
+    backgroundColor: colors.bg.canvas,
+    borderWidth: 1,
+    borderColor: colors.border.default,
+    overflow: 'hidden',
+  },
+  progressFill: {
+    height: '100%',
+    backgroundColor: colors.accent.primary,
+    borderRadius: radius.pill,
+  },
+  progressCaption: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: colors.accent.primary,
   },
   topicList: {
     gap: spacing.md,

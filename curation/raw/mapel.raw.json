@@ -1,0 +1,3591 @@
+{
+  "version": "2.0.0",
+  "updated_at": "2026-12-13T00:00:00Z",
+  "subjects": [
+    {
+      "id": "sub-mapel-koding-ka",
+      "pillar": "mapel",
+      "title": "Koding & Kecerdasan Artifisial",
+      "subtitle": "Kurikulum Merdeka 2025–2026 • Algoritma, data & etika KA",
+      "education_levels": [
+        "SD",
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "total_topics": 4
+    },
+    {
+      "id": "sub-mapel-matematika",
+      "pillar": "mapel",
+      "title": "Matematika",
+      "subtitle": "Bilangan, aljabar, Pythagoras, trigonometri & kalkulus",
+      "education_levels": [
+        "SD",
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "total_topics": 4
+    },
+    {
+      "id": "sub-mapel-fisika",
+      "pillar": "mapel",
+      "title": "Fisika",
+      "subtitle": "Mekanika Newton, termodinamika, listrik & gelombang",
+      "education_levels": [
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "total_topics": 3
+    },
+    {
+      "id": "sub-mapel-kimia",
+      "pillar": "mapel",
+      "title": "Kimia",
+      "subtitle": "Tabel periodik, stoikiometri, mol & skala pH",
+      "education_levels": [
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "total_topics": 3
+    },
+    {
+      "id": "sub-mapel-biologi",
+      "pillar": "mapel",
+      "title": "Biologi & IPA Terpadu",
+      "subtitle": "Fotosintesis, sel, genetika DNA & Tata Surya",
+      "education_levels": [
+        "SD",
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "total_topics": 4
+    },
+    {
+      "id": "sub-mapel-geografi",
+      "pillar": "mapel",
+      "title": "Geografi",
+      "subtitle": "Lempeng tektonik, atmosfer, hidrologi & SIG",
+      "education_levels": [
+        "SD",
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "total_topics": 3
+    },
+    {
+      "id": "sub-mapel-ekonomi",
+      "pillar": "mapel",
+      "title": "Ekonomi & Akuntansi",
+      "subtitle": "Permintaan-penawaran, inflasi, PDB & akuntansi dasar",
+      "education_levels": [
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "total_topics": 3
+    },
+    {
+      "id": "sub-mapel-pkn",
+      "pillar": "mapel",
+      "title": "Pendidikan Pancasila & Kewarganegaraan",
+      "subtitle": "Pancasila, UUD NRI 1945, lembaga negara & HAM",
+      "education_levels": [
+        "SD",
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "total_topics": 3
+    },
+    {
+      "id": "sub-mapel-sosiologi",
+      "pillar": "mapel",
+      "title": "Sosiologi",
+      "subtitle": "Interaksi sosial, norma & stratifikasi masyarakat",
+      "education_levels": [
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "total_topics": 2
+    },
+    {
+      "id": "sub-mapel-informatika",
+      "pillar": "mapel",
+      "title": "Informatika & Keamanan Siber",
+      "subtitle": "Arsitektur Von Neumann, jaringan TCP/IP & kriptografi",
+      "education_levels": [
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "total_topics": 2
+    },
+    {
+      "id": "sub-mapel-seni-budaya",
+      "pillar": "mapel",
+      "title": "Seni & Budaya Indonesia",
+      "subtitle": "Warisan budaya takbenda Indonesia yang diakui UNESCO",
+      "education_levels": [
+        "SD",
+        "SMP",
+        "SMA/SMK"
+      ],
+      "total_topics": 1
+    }
+  ],
+  "topics": [
+    {
+      "id": "top-kka-berpikir-komputasional",
+      "subject_id": "sub-mapel-koding-ka",
+      "title": "Berpikir Komputasional: 4 Pilar Pemecahan Masalah",
+      "read_minutes": 5,
+      "education_levels": [
+        "SD",
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Fondasi mata pelajaran Koding dan Kecerdasan Artifisial dalam Kurikulum Merdeka 2025–2026 melalui dekomposisi, pengenalan pola, abstraksi, dan algoritma.",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Konsep Berpikir Komputasional",
+          "body": "Berpikir komputasional (computational thinking) adalah proses kognitif untuk merumuskan masalah kompleks dan merancang solusinya secara sistematis agar dapat dijalankan oleh manusia maupun sistem komputer. Dalam panduan Kemendikdasmen 2025–2026, kemampuan ini menjadi dasar pembelajaran Koding dan KA sejak Fase C (kelas V–VI SD)."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Dekomposisi & Pengenalan Pola",
+          "body": "Dekomposisi adalah memecah masalah besar menjadi sub-masalah kecil yang lebih mudah dikelola. Setelah dipecah, Pengenalan Pola mencari kesamaan sifat, keteraturan, atau tren yang berulang di antara bagian-bagian tersebut untuk mempercepat penyelesaian."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Abstraksi & Algoritma",
+          "body": "Abstraksi berfokus menyaring informasi yang relevan dan mengabaikan detail yang tidak penting. Selanjutnya, Algoritma menyusun langkah-langkah instruksi yang logis, jelas, dan berurutan untuk mencapai solusi yang tepat."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Penerapan Unplugged & Nyata",
+          "body": "Di tingkat SD, berpikir komputasional sering dilatih secara unplugged (tanpa komputer) misalnya menyusun rute terpendek di peta kelas, lalu meningkat ke pemrograman blok dan teks di jenjang SMP dan SMA/SMK."
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Berpikir_komputasional",
+          "https://kurikulum.kemdikbud.go.id/",
+          "https://cs.stackexchange.com/questions/3/why-is-quicksort-better-than-other-sorting-algorithms-in-practice",
+          "https://cs.stackexchange.com/questions/23593/is-there-a-system-behind-the-magic-of-algorithm-analysis"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Berpikir_komputasional",
+        "wikipedia_revision": "28728186",
+        "forum_urls": [
+          "https://cs.stackexchange.com/questions/3/why-is-quicksort-better-than-other-sorting-algorithms-in-practice",
+          "https://cs.stackexchange.com/questions/23593/is-there-a-system-behind-the-magic-of-algorithm-analysis"
+        ],
+        "official_urls": [
+          "https://kurikulum.kemdikbud.go.id/"
+        ],
+        "reference_type": "curriculum_guideline",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-kka-algoritma-pemrograman",
+      "subject_id": "sub-mapel-koding-ka",
+      "title": "Algoritma, Pseudocode, Percabangan & Perulangan",
+      "read_minutes": 5,
+      "education_levels": [
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Memahami tiga struktur kontrol dasar algoritma pemrograman (sekuensial, percabangan, perulangan) serta penulisan flowchart dan pseudocode.",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Pengertian Algoritma yang Terukur",
+          "body": "Dalam ilmu komputer dan matematika, algoritma adalah urutan instruksi terbatas, terdefinisi dengan jelas, dan tidak ambigu untuk menyelesaikan suatu persoalan dari masukan (input) hingga menghasilkan keluaran (output) yang benar."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Representasi Flowchart dan Pseudocode",
+          "body": "Sebelum menulis kode dalam bahasa pemrograman seperti Python atau TypeScript, algoritma dapat digambarkan secara visual menggunakan diagram alir (flowchart) atau ditulis secara ringkas dengan notasi teks terstruktur bernama pseudocode."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Sekuensial & Percabangan (Conditional)",
+          "body": "Alur sekuensial mengeksekusi perintah satu per satu dari atas ke bawah. Struktur percabangan (if–else) memungkinkan program mengambil keputusan berbeda berdasarkan kondisi logika bernilai benar (true) atau salah (false)."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Perulangan (Looping) & Modularitas",
+          "body": "Perulangan (for atau while) menjalankan blok instruksi secara berulang hingga kondisi berhenti tercapai, sehingga kode lebih ringkas. Fungsi atau subprogram memecah logika menjadi modul yang dapat dipakai ulang."
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Algoritma",
+          "https://kurikulum.kemdikbud.go.id/",
+          "https://cs.stackexchange.com/questions/3/why-is-quicksort-better-than-other-sorting-algorithms-in-practice",
+          "https://cs.stackexchange.com/questions/23593/is-there-a-system-behind-the-magic-of-algorithm-analysis"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Algoritma",
+        "wikipedia_revision": "30111222",
+        "forum_urls": [
+          "https://cs.stackexchange.com/questions/3/why-is-quicksort-better-than-other-sorting-algorithms-in-practice",
+          "https://cs.stackexchange.com/questions/23593/is-there-a-system-behind-the-magic-of-algorithm-analysis"
+        ],
+        "official_urls": [
+          "https://kurikulum.kemdikbud.go.id/"
+        ],
+        "reference_type": "curriculum_guideline",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-kka-struktur-data",
+      "subject_id": "sub-mapel-koding-ka",
+      "title": "Struktur Data Dasar: Array, Stack, Queue & Graph",
+      "read_minutes": 5,
+      "education_levels": [
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Cara mengorganisasi data di memori secara efisien menggunakan Array, Stack (LIFO), Queue (FIFO), dan representasi jaringan Graph.",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Mengapa Struktur Data Penting?",
+          "body": "Struktur data adalah cara menyimpan dan mengorganisasikan data di komputer agar operasi pencarian, penyisipan, dan penghapusan berjalan efisien dari sisi waktu maupun memori."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Array (Larik)",
+          "body": "Array menyimpan sekumpulan elemen bertipe seragam dalam lokasi memori berurutan yang dapat diakses langsung melalui indeksnya dalam waktu konstan O(1). Namun, penyisipan elemen di tengah array memerlukan pergeseran elemen lain."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Stack (LIFO) vs Queue (FIFO)",
+          "body": "Stack (tumpukan) bekerja dengan prinsip Last-In First-Out (LIFO): elemen terakhir yang masuk melalui 'push' akan keluar lebih dulu saat 'pop' (contoh: fitur Undo). Queue (antrean) bekerja dengan prinsip First-In First-Out (FIFO): elemen pertama yang masuk akan diproses lebih dulu."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Tree dan Graph untuk Hubungan Kompleks",
+          "body": "Tree memodelkan data hierarkis seperti struktur folder komputer, sedangkan Graph terdiri atas simpul (node/vertex) dan sisi (edge) untuk memodelkan peta rute jalan raya atau jejaring sosial."
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Struktur_data",
+          "https://developer.mozilla.org/en-US/docs/Glossary/Data_structure",
+          "https://cs.stackexchange.com/questions/27860/whats-the-difference-between-a-binary-search-tree-and-a-binary-heap",
+          "https://cs.stackexchange.com/questions/11029/why-is-it-best-to-use-a-prime-number-as-a-mod-in-a-hashing-function"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Struktur_data",
+        "wikipedia_revision": "29923626",
+        "forum_urls": [
+          "https://cs.stackexchange.com/questions/27860/whats-the-difference-between-a-binary-search-tree-and-a-binary-heap",
+          "https://cs.stackexchange.com/questions/11029/why-is-it-best-to-use-a-prime-number-as-a-mod-in-a-hashing-function"
+        ],
+        "official_urls": [
+          "https://developer.mozilla.org/en-US/docs/Glossary/Data_structure"
+        ],
+        "reference_type": "computer_science_reference",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-kka-kecerdasan-artifisial",
+      "subject_id": "sub-mapel-koding-ka",
+      "title": "Kecerdasan Artifisial, Machine Learning & Etika KA",
+      "read_minutes": 5,
+      "education_levels": [
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Memahami cara kerja sistem Kecerdasan Artifisial dari data latih, jenis pembelajaran mesin, risiko bias/halusinasi, serta etika penggunaannya.",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Empat Elemen Koding & KA Kemendikdasmen",
+          "body": "Dalam kerangka Kurikulum Merdeka 2025–2026, mata pelajaran Koding dan KA mencakup empat elemen: Algoritma Pemrograman, Analisis Data, Literasi dan Etika KA, serta Pemanfaatan dan Pengembangan KA."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Bagaimana Machine Learning Bekerja",
+          "body": "Kecerdasan Artifisial (KA) modern banyak memanfaatkan Machine Learning, yaitu sistem yang belajar mengenali pola statistik dari data latih (training data) dalam jumlah besar—baik melalui supervised learning (data berlabel) maupun unsupervised learning (pengelompokan pola)."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Bias Data & Batasan Sistem KA",
+          "body": "Keluaran model KA sangat bergantung pada mutu data latihnya. Data yang tidak seimbang atau mengandung prasangka akan menghasilkan prediksi yang bias. Selain itu, model bahasa generatif dapat mengalami halusinasi atau menghasilkan informasi yang tampak meyakinkan tetapi keliru secara faktual."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Etika Penggunaan KA bagi Pelajar",
+          "body": "Penggunaan KA secara bertanggung jawab menuntut pengguna melindungi data pribadi agar tidak diunggah sembarangan, selalu memverifikasi fakta dari sumber primer terpercaya, serta tidak memakai keluaran KA untuk plagiarisme."
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Kecerdasan_buatan",
+          "https://kurikulum.kemdikbud.go.id/",
+          "https://ai.stackexchange.com/questions/35/what-is-the-difference-between-artificial-intelligence-and-machine-learning",
+          "https://ai.stackexchange.com/questions/2008/how-can-neural-networks-deal-with-varying-input-sizes"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Kecerdasan_buatan",
+        "wikipedia_revision": "30233281",
+        "forum_urls": [
+          "https://ai.stackexchange.com/questions/35/what-is-the-difference-between-artificial-intelligence-and-machine-learning",
+          "https://ai.stackexchange.com/questions/2008/how-can-neural-networks-deal-with-varying-input-sizes"
+        ],
+        "official_urls": [
+          "https://kurikulum.kemdikbud.go.id/"
+        ],
+        "reference_type": "curriculum_guideline",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-mtk-bilangan-pecahan",
+      "subject_id": "sub-mapel-matematika",
+      "title": "Bilangan Bulat, Pecahan, Rasio & Persentase",
+      "read_minutes": 5,
+      "education_levels": [
+        "SD",
+        "SMP"
+      ],
+      "summary": "Operasi hitung bilangan bulat, menyamakan penyebut pecahan, perbandingan senilai dan berbalik nilai, serta perhitungan persentase.",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Bilangan Bulat & Urutan Operasi",
+          "body": "Bilangan bulat terdiri atas bilangan negatif, nol, dan bilangan bulat positif. Dalam operasi hitung campuran, selesaikan terlebih dahulu operasi di dalam tanda kurung, disusul pangkat/akar, perkalian atau pembagian dari kiri ke kanan, lalu penjumlahan atau pengurangan."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Pecahan Biasa, Desimal & Operasi Hitung",
+          "body": "Pecahan a/b menyatakan bagian a dari b bagian yang sama besar (dengan penyebut b tidak sama dengan nol). Untuk menjumlahkan atau mengurangkan dua pecahan berpenyebut berbeda, samakan penyebutnya menggunakan Kelipatan Persekutuan Terkecil (KPK)."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Persentase dalam Kehidupan Sehari-hari",
+          "body": "Persen (%) berarti per seratus; misalnya 25% sama dengan 25/100 atau 1/4 atau 0,25. Jika harga buku Rp80.000 mendapat diskon 15%, besar potongannya adalah (15/100) × 80.000 = Rp12.000."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Rasio & Perbandingan Senilai",
+          "body": "Rasio membandingkan dua besaran sejenis (misalnya skala peta 1 : 100.000 berarti 1 cm pada peta mewakili 100.000 cm atau 1 km jarak sebenarnya). Pada perbandingan senilai, bertambahnya satu besaran diikuti bertambahnya besaran pasangannya secara proporsional."
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Pecahan",
+          "https://buku.kemdikbud.go.id/",
+          "https://math.stackexchange.com/questions/379927/if-it-took-10-minutes-to-saw-a-board-into-2-pieces-how-long-will-it-take-to-saw"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Pecahan",
+        "wikipedia_revision": "29863947",
+        "forum_urls": [
+          "https://math.stackexchange.com/questions/379927/if-it-took-10-minutes-to-saw-a-board-into-2-pieces-how-long-will-it-take-to-saw"
+        ],
+        "official_urls": [
+          "https://buku.kemdikbud.go.id/"
+        ],
+        "reference_type": "textbook",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-mtk-aljabar-linear",
+      "subject_id": "sub-mapel-matematika",
+      "title": "Aljabar, Persamaan & Sistem Persamaan Linear",
+      "read_minutes": 5,
+      "education_levels": [
+        "SMP",
+        "SMA/SMK"
+      ],
+      "summary": "Mengenal variabel, koefisien, konstanta, menyelesaikan persamaan linear satu variabel, dan sistem persamaan linear dua variabel (SPLDV).",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Unsur Bentuk Aljabar",
+          "body": "Bentuk aljabar seperti 3x + 5 terdiri atas koefisien (3), variabel (x, huruf yang mewakili bilangan belum diketahui), dan konstanta (5, bilangan tetap tanpa variabel). Hanya suku-suku sejenis bervariabel dan berpangkat sama yang dapat dijumlahkan."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Persamaan Linear Satu Variabel (PLSV)",
+          "body": "PLSV berbentuk ax + b = c dengan a tidak nol. Prinsip penyelesaiannya adalah menjaga kesetimbangan kedua ruas: operasi yang sama dilakukan pada ruas kiri dan kanan hingga variabel berdiri sendiri. Contoh: 2x + 4 = 14 menghasilkan 2x = 10, sehingga x = 5."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Sistem Persamaan Linear Dua Variabel (SPLDV)",
+          "body": "SPLDV terdiri atas dua persamaan linear dengan dua variabel (misalnya x dan y) yang dicari nilai persekutuannya. Secara geometris, solusi SPLDV adalah titik potong dua garis lurus pada bidang Kartesius."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Metode Eliminasi dan Substitusi",
+          "body": "SPLDV dapat diselesaikan dengan metode eliminasi (menyamakan koefisien salah satu variabel lalu mengurangkan atau menjumlahkan kedua persamaan) dan substitusi (mengganti variabel dari satu persamaan ke persamaan lain)."
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Aljabar_linear",
+          "https://buku.kemdikbud.go.id/",
+          "https://math.stackexchange.com/questions/668/whats-an-intuitive-way-to-think-about-the-determinant",
+          "https://math.stackexchange.com/questions/3869/what-is-the-intuitive-relationship-between-svd-and-pca"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Aljabar_linear",
+        "wikipedia_revision": "29758445",
+        "forum_urls": [
+          "https://math.stackexchange.com/questions/668/whats-an-intuitive-way-to-think-about-the-determinant",
+          "https://math.stackexchange.com/questions/3869/what-is-the-intuitive-relationship-between-svd-and-pca"
+        ],
+        "official_urls": [
+          "https://buku.kemdikbud.go.id/"
+        ],
+        "reference_type": "textbook",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-mtk-pythagoras-trigonometri",
+      "subject_id": "sub-mapel-matematika",
+      "title": "Teorema Pythagoras & Trigonometri Segitiga Siku-Siku",
+      "read_minutes": 5,
+      "education_levels": [
+        "SMP",
+        "SMA/SMK"
+      ],
+      "summary": "Hubungan panjang sisi segitiga siku-siku (a² + b² = c²), Tripel Pythagoras, serta perbandingan sinus, kosinus, dan tangen.",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Bunyi Teorema Pythagoras",
+          "body": "Pada setiap segitiga siku-siku, kuadrat panjang sisi miring (hipotenusa, sisi terpanjang di hadapan sudut 90 derajat) sama dengan jumlah kuadrat panjang kedua sisi penyikunya: a² + b² = c²."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Tripel Pythagoras & Contoh Hitung",
+          "body": "Kelompok tiga bilangan asli yang memenuhi a² + b² = c² disebut Tripel Pythagoras, misalnya (3, 4, 5), (5, 12, 13), (8, 15, 17), dan kelipatannya seperti (6, 8, 10). Jika sisi siku-siku 6 m dan 8 m, sisi miringnya adalah akar(36 + 64) = 10 m."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Perbandingan Trigonometri Dasar",
+          "body": "Untuk sudut lancip θ pada segitiga siku-siku, didefinisikan sin θ = sisi depan / hipotenusa, cos θ = sisi samping / hipotenusa, dan tan θ = sisi depan / sisi samping."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Sudut Istimewa & Identitas Dasar",
+          "body": "Nilai sudut istimewa seperti sin 30° = 1/2, cos 60° = 1/2, dan tan 45° = 1 sering dipakai dalam pengukuran tinggi benda atau jarak tak langsung. Dari Teorema Pythagoras diturunkan identitas fundamental sin²θ + cos²θ = 1."
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Teorema_Pythagoras",
+          "https://mathworld.wolfram.com/PythagoreanTheorem.html",
+          "https://math.stackexchange.com/questions/75130/how-to-prove-that-lim-limits-x-to0-frac-sin-xx-1"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Teorema_Pythagoras",
+        "wikipedia_revision": "29910209",
+        "forum_urls": [
+          "https://math.stackexchange.com/questions/75130/how-to-prove-that-lim-limits-x-to0-frac-sin-xx-1"
+        ],
+        "official_urls": [
+          "https://mathworld.wolfram.com/PythagoreanTheorem.html"
+        ],
+        "reference_type": "mathematical_reference",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-mtk-statistika-kalkulus",
+      "subject_id": "sub-mapel-matematika",
+      "title": "Statistika Deskriptif, Peluang & Pengantar Kalkulus",
+      "read_minutes": 5,
+      "education_levels": [
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Ukuran pemusatan data (mean, median, modus), peluang kejadian, serta konsep limit dan turunan dalam kalkulus diferensial.",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Ukuran Pemusatan Data",
+          "body": "Dalam statistika deskriptif, rata-rata hitung (mean) adalah jumlah seluruh data dibagi banyak data; median adalah nilai tengah setelah data diurutkan dari terkecil ke terbesar; dan modus adalah nilai yang paling sering muncul."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Konsep Dasar Peluang",
+          "body": "Peluang suatu kejadian A adalah P(A) = n(A) / n(S), yaitu rasio jumlah titik sampel kejadian A terhadap seluruh anggota ruang sampel S. Nilai peluang selalu berada di antara 0 (mustahil) hingga 1 (pasti terjadi)."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Limit & Turunan (Diferensial)",
+          "body": "Kalkulus mempelajari perubahan kontinu. Limit f(x) saat x mendekati c menggambarkan nilai pendekatan fungsi. Turunan pertama f'(x) mengukur laju perubahan sesaat atau kemiringan garis singgung kurva; untuk f(x) = xⁿ, turunannya adalah f'(x) = n·xⁿ⁻¹."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Integral sebagai Kebalikan Turunan",
+          "body": "Integral adalah operasi kebalikan dari turunan (antiturunan) dan secara geometris integral tentu digunakan untuk menghitung luas daerah di bawah kurva suatu fungsi kontinu."
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Kalkulus",
+          "https://mathworld.wolfram.com/Calculus.html",
+          "https://math.stackexchange.com/questions/21199/is-frac-textrmdy-textrmdx-not-a-ratio",
+          "https://math.stackexchange.com/questions/562694/integral-int-11-frac1x-sqrt-frac1x1-x-ln-left-frac2-x22-x1"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Kalkulus",
+        "wikipedia_revision": "29904169",
+        "forum_urls": [
+          "https://math.stackexchange.com/questions/21199/is-frac-textrmdy-textrmdx-not-a-ratio",
+          "https://math.stackexchange.com/questions/562694/integral-int-11-frac1x-sqrt-frac1x1-x-ln-left-frac2-x22-x1"
+        ],
+        "official_urls": [
+          "https://mathworld.wolfram.com/Calculus.html"
+        ],
+        "reference_type": "mathematical_reference",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-fis-hukum-newton",
+      "subject_id": "sub-mapel-fisika",
+      "title": "Hukum Gerak Newton, Gaya, Usaha & Energi",
+      "read_minutes": 5,
+      "education_levels": [
+        "SMP",
+        "SMA/SMK"
+      ],
+      "summary": "Tiga Hukum Newton yang dipublikasikan dalam Principia (1687), hubungan gaya dengan percepatan (F = m·a), serta kekekalan energi mekanik.",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Hukum I Newton (Inersia / Kelembaman)",
+          "body": "Isaac Newton merumuskan tiga hukum gerak dalam bukunya Philosophiæ Naturalis Principia Mathematica (1687). Hukum I Newton menyatakan bahwa benda akan tetap diam atau bergerak lurus beraturan dengan kecepatan konstan apabila resultan gaya yang bekerja padanya sama dengan nol."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Hukum II Newton (F = m · a)",
+          "body": "Hukum II Newton menyatakan bahwa percepatan suatu benda berbanding lurus dengan resultan gaya yang bekerja padanya dan berbanding terbalik dengan massanya: ΣF = m · a. Satuan gaya dalam SI adalah Newton (1 N = 1 kg·m/s²)."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Hukum III Newton (Aksi–Reaksi)",
+          "body": "Jika benda A memberikan gaya pada benda B, maka benda B memberikan gaya yang sama besar tetapi berlawanan arah pada benda A (F_aksi = -F_reaksi). Pasangan gaya aksi-reaksi selalu bekerja pada dua benda yang berbeda."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Usaha & Kekekalan Energi Mekanik",
+          "body": "Usaha (W) terjadi jika gaya menghasilkan perpindahan (W = F · s cos θ, dalam Joule). Dalam sistem tanpa gaya non-konservatif seperti gesekan, jumlah energi potensial (m·g·h) dan energi kinetik (½·m·v²) selalu konstan."
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Hukum_gerak_Newton",
+          "https://www.britannica.com/science/Newtons-laws-of-motion",
+          "https://physics.stackexchange.com/questions/535/why-does-kinetic-energy-increase-quadratically-not-linearly-with-speed",
+          "https://physics.stackexchange.com/questions/361679/why-do-ballpoint-pens-write-better-on-pages-that-have-pages-below-them"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Hukum_gerak_Newton",
+        "wikipedia_revision": "29958369",
+        "forum_urls": [
+          "https://physics.stackexchange.com/questions/535/why-does-kinetic-energy-increase-quadratically-not-linearly-with-speed",
+          "https://physics.stackexchange.com/questions/361679/why-do-ballpoint-pens-write-better-on-pages-that-have-pages-below-them"
+        ],
+        "official_urls": [
+          "https://www.britannica.com/science/Newtons-laws-of-motion"
+        ],
+        "reference_type": "science_reference",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-fis-termodinamika",
+      "subject_id": "sub-mapel-fisika",
+      "title": "Suhu, Kalor & Hukum Termodinamika",
+      "read_minutes": 5,
+      "education_levels": [
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Skala suhu Kelvin dan Celcius, perpindahan kalor (konduksi, konveksi, radiasi), serta Hukum Ke-0, Pertama, dan Kedua Termodinamika.",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Suhu dan Kalor",
+          "body": "Suhu menyatakan derajat panas dingin suatu benda dengan satuan SI Kelvin (K = °C + 273,15). Kalor (Q) adalah energi termal yang berpindah dari benda bersuhu tinggi ke benda bersuhu rendah, dihitung dengan Q = m · c · ΔT."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Konduksi, Konveksi & Radiasi",
+          "body": "Kalor berpindah melalui tiga cara: konduksi (merambat melalui zat padat tanpa perpindahan partikel), konveksi (melalui aliran fluida cair atau gas), dan radiasi (gelombang elektromagnetik yang dapat merambat di ruang hampa seperti sinar Matahari ke Bumi)."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Hukum Pertama Termodinamika",
+          "body": "Hukum Pertama Termodinamika merupakan bentuk hukum kekekalan energi: perubahan energi dalam sistem (ΔU) sama dengan kalor yang masuk ke sistem dikurangi usaha yang dilakukan sistem (ΔU = Q - W)."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Hukum Kedua Termodinamika & Entropi",
+          "body": "Hukum Kedua menyatakan bahwa kalor secara spontan mengalir dari benda bersuhu tinggi ke bersuhu rendah dan tidak mungkin 100% kalor diubah seluruhnya menjadi usaha dalam satu siklus mesin kalor; entropi total sistem terisolasi cenderung meningkat."
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Termodinamika",
+          "https://www.britannica.com/science/thermodynamics",
+          "https://physics.stackexchange.com/questions/5265/cooling-a-cup-of-coffee-with-help-of-a-spoon"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Termodinamika",
+        "wikipedia_revision": "30271582",
+        "forum_urls": [
+          "https://physics.stackexchange.com/questions/5265/cooling-a-cup-of-coffee-with-help-of-a-spoon"
+        ],
+        "official_urls": [
+          "https://www.britannica.com/science/thermodynamics"
+        ],
+        "reference_type": "science_reference",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-fis-listrik-gelombang",
+      "subject_id": "sub-mapel-fisika",
+      "title": "Listrik Dinamis (Hukum Ohm) & Gelombang Elektromagnetik",
+      "read_minutes": 5,
+      "education_levels": [
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Hubungan tegangan, arus, dan hambatan pada Hukum Ohm (V = I · R), rangkaian seri-paralel, daya listrik, dan spektrum gelombang elektromagnetik.",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Hukum Ohm (V = I · R)",
+          "body": "Dikemukakan oleh Georg Simon Ohm pada tahun 1827, Hukum Ohm menyatakan bahwa beda potensial atau tegangan (V, Volt) pada suatu penghantar ohmik berbanding lurus dengan kuat arus listrik (I, Ampere) dan hambatannya (R, Ohm): V = I · R."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Rangkaian Seri vs Paralel & Daya Listrik",
+          "body": "Pada rangkaian seri, arus listrik bernilai sama di setiap komponen dan hambatan total adalah R_total = R1 + R2. Pada rangkaian paralel, tegangan tiap cabang sama dan 1/R_total = 1/R1 + 1/R2. Daya listrik dihitung dengan P = V · I (Watt)."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Karakteristik Gelombang",
+          "body": "Gelombang memindahkan energi tanpa memindahkan mediumnya secara permanen. Cepat rambat gelombang memenuhi persamaan v = λ · f, di mana λ adalah panjang gelombang dan f adalah frekuensi (Hertz)."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Spektrum Gelombang Elektromagnetik",
+          "body": "Gelombang elektromagnetik tidak memerlukan medium dan bergerak di ruang hampa dengan kelajuan cahaya c ≈ 3 × 10⁸ m/s. Urutan dari frekuensi terendah ke tertinggi meliputi gelombang radio, mikro, inframerah, cahaya tampak, ultraviolet, sinar-X, hingga sinar gamma."
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Hukum_Ohm",
+          "https://www.britannica.com/science/Ohms-law",
+          "https://physics.stackexchange.com/questions/5265/cooling-a-cup-of-coffee-with-help-of-a-spoon",
+          "https://physics.stackexchange.com/questions/121879/can-i-compute-the-mass-of-a-coin-based-on-the-sound-of-its-fall"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Hukum_Ohm",
+        "wikipedia_revision": "30022294",
+        "forum_urls": [
+          "https://physics.stackexchange.com/questions/5265/cooling-a-cup-of-coffee-with-help-of-a-spoon",
+          "https://physics.stackexchange.com/questions/121879/can-i-compute-the-mass-of-a-coin-based-on-the-sound-of-its-fall"
+        ],
+        "official_urls": [
+          "https://www.britannica.com/science/Ohms-law"
+        ],
+        "reference_type": "science_reference",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-kim-struktur-atom",
+      "subject_id": "sub-mapel-kimia",
+      "title": "Struktur Atom, Konfigurasi Elektron & Tabel Periodik",
+      "read_minutes": 5,
+      "education_levels": [
+        "SMP",
+        "SMA/SMK"
+      ],
+      "summary": "Partikel penyusun atom (proton, neutron, elektron), makna nomor atom dan nomor massa, serta pengelompokan unsur di Tabel Periodik.",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Partikel Penyusun Atom",
+          "body": "Atom tersusun atas inti atom yang mengandung proton bermuatan positif (+) dan neutron tidak bermuatan (netral), serta elektron bermuatan negatif (-) yang bergerak di kulit atau orbital sekitar inti."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Nomor Atom, Nomor Massa & Isotop",
+          "body": "Nomor atom (Z) menunjukkan jumlah proton dalam inti dan menentukan identitas unsur; pada atom netral jumlah elektron sama dengan proton. Nomor massa (A) adalah jumlah proton ditambah neutron. Isotop adalah atom-atom unsur sama yang memiliki jumlah neutron berbeda."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Konfigurasi Elektron & Elektron Valensi",
+          "body": "Elektron mengisi tingkat energi dari yang terendah menuju yang lebih tinggi (prinsip Aufbau). Elektron pada kulit terluar disebut elektron valensi dan sangat menentukan sifat kimia serta cara unsur berikatan."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Tabel Periodik Unsur Modern",
+          "body": "Tabel periodik modern (dirintis Dmitri Mendeleev dan disusun berdasarkan kenaikan nomor atom oleh Henry Moseley) memiliki 18 golongan vertikal (elektron valensi serupa) dan 7 periode horizontal (jumlah kulit elektron sama), seperti golongan 18 Gas Mulia yang stabil."
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Tabel_periodik",
+          "https://iupac.org/what-we-do/periodic-table-of-elements/",
+          "https://chemistry.stackexchange.com/questions/16633/why-is-gold-golden",
+          "https://chemistry.stackexchange.com/questions/7916/why-can-we-smell-copper"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Tabel_periodik",
+        "wikipedia_revision": "29986126",
+        "forum_urls": [
+          "https://chemistry.stackexchange.com/questions/16633/why-is-gold-golden",
+          "https://chemistry.stackexchange.com/questions/7916/why-can-we-smell-copper"
+        ],
+        "official_urls": [
+          "https://iupac.org/what-we-do/periodic-table-of-elements/"
+        ],
+        "reference_type": "science_reference",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-kim-ikatan-stoikiometri",
+      "subject_id": "sub-mapel-kimia",
+      "title": "Ikatan Kimia, Konsep Mol & Stoikiometri",
+      "read_minutes": 5,
+      "education_levels": [
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Perbedaan ikatan ion dan kovalen, bilangan Avogadro (6,022 × 10²³), serta penyetaraan reaksi dalam stoikiometri kimia.",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Ikatan Ion vs Ikatan Kovalen",
+          "body": "Atom cenderung mencapai kestabilan oktet (8 elektron valensi). Ikatan ion terbentuk melalui serah-terima elektron antara logam dan nonlogam (contoh: NaCl). Ikatan kovalen terbentuk melalui pemakaian bersama pasangan elektron antarunsur nonlogam (contoh: H2O dan CO2)."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Konsep Mol & Tetapan Avogadro",
+          "body": "Dalam satuan SI, satu mol mengandung tepat 6,02214076 × 10²³ entitas partikel (bilangan Avogadro). Jumlah mol (n) dihitung dari massa dibagi massa molar (n = massa / Mr)."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Hukum Dasar Kimia & Penyetaraan Reaksi",
+          "body": "Hukum Kekekalan Massa Lavoisier menyatakan massa total zat sebelum dan sesudah reaksi tertutup adalah sama. Oleh sebab itu, persamaan reaksi kimia harus disetarakan sehingga jumlah setiap jenis atom di ruas reaktan sama dengan produk."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Stoikiometri & Pereaksi Pembatas",
+          "body": "Stoikiometri menghitung perbandingan kuantitatif reaktan dan produk berdasarkan koefisien reaksi yang sebanding dengan rasio mol. Reaktan yang habis lebih dulu dan membatasi jumlah produk yang terbentuk disebut pereaksi pembatas."
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Stoikiometri",
+          "https://www.britannica.com/science/stoichiometry",
+          "https://chemistry.stackexchange.com/questions/16633/why-is-gold-golden",
+          "https://chemistry.stackexchange.com/questions/7916/why-can-we-smell-copper"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Stoikiometri",
+        "wikipedia_revision": "25112081",
+        "forum_urls": [
+          "https://chemistry.stackexchange.com/questions/16633/why-is-gold-golden",
+          "https://chemistry.stackexchange.com/questions/7916/why-can-we-smell-copper"
+        ],
+        "official_urls": [
+          "https://www.britannica.com/science/stoichiometry"
+        ],
+        "reference_type": "science_reference",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-kim-asam-basa-organik",
+      "subject_id": "sub-mapel-kimia",
+      "title": "Asam-Basa, Skala pH & Senyawa Hidrokarbon",
+      "read_minutes": 5,
+      "education_levels": [
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Teori asam-basa Arrhenius dan Brønsted-Lowry, perhitungan pH = -log[H+], reaksi netralisasi, serta pengenalan alkana, alkena, dan alkuna.",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Definisi Asam dan Basa",
+          "body": "Menurut Arrhenius, asam melepaskan ion H⁺ dalam air sedangkan basa melepaskan ion OH⁻. Teori Brønsted-Lowry memperluasnya: asam adalah donor proton (H⁺) dan basa adalah akseptor proton."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Skala pH & Netralisasi",
+          "body": "Derajat keasaman dinyatakan oleh skala pH (pH = -log[H⁺]). Pada suhu 25 °C, larutan netral seperti air murni memiliki pH = 7, larutan asam memiliki pH < 7, dan larutan basa memiliki pH > 7. Reaksi asam dengan basa menghasilkan garam dan air (netralisasi)."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Kekhasan Atom Karbon",
+          "body": "Atom karbon (nomor atom 6, 4 elektron valensi) mampu membentuk empat ikatan kovalen dan merangkai rantai lurus, bercabang, maupun siklik yang menjadi tulang punggung seluruh senyawa organik."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Alkana, Alkena & Alkuna",
+          "body": "Hidrokarbon alifatik dikelompokkan menurut jenis ikatan C–C: Alkana berikatan tunggal (rumus umum CₙH₂ₙ₊₂, contoh metana CH4), Alkena memiliki ikatan rangkap dua (CₙH₂ₙ, contoh etena), dan Alkuna memiliki ikatan rangkap tiga (CₙH₂ₙ₋₂, contoh etuna)."
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/PH",
+          "https://www.britannica.com/science/pH",
+          "https://chemistry.stackexchange.com/questions/5737/is-a-negative-ph-level-physically-possible",
+          "https://chemistry.stackexchange.com/questions/4877/is-it-actually-possible-to-dispose-of-a-body-with-hydrofluoric-acid"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/PH",
+        "wikipedia_revision": "28454875",
+        "forum_urls": [
+          "https://chemistry.stackexchange.com/questions/5737/is-a-negative-ph-level-physically-possible",
+          "https://chemistry.stackexchange.com/questions/4877/is-it-actually-possible-to-dispose-of-a-body-with-hydrofluoric-acid"
+        ],
+        "official_urls": [
+          "https://www.britannica.com/science/pH"
+        ],
+        "reference_type": "science_reference",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-bio-fotosintesis-ekosistem",
+      "subject_id": "sub-mapel-biologi",
+      "title": "Fotosintesis, Respirasi Sel & Ekosistem",
+      "read_minutes": 5,
+      "education_levels": [
+        "SD",
+        "SMP",
+        "SMA/SMK"
+      ],
+      "summary": "Reaksi terang dan gelap fotosintesis di kloroplas, hubungan timbal balik dengan respirasi seluler, serta aliran energi dalam rantai makanan.",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Konsep Inti Fotosintesis",
+          "body": "Fotosintesis adalah proses biokimia pada tumbuhan hijau, alga, dan sianobakteri yang mengubah bahan anorganik—air (H2O) dan karbon dioksida (CO2)—menjadi karbohidrat/glukosa (C6H12O6) dan oksigen (O2) menggunakan energi cahaya matahari."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Reaksi Terang dan Siklus Calvin",
+          "body": "Di dalam kloroplas, reaksi terang terjadi di membran tilakoid (menangkap foton oleh klorofil, memecah molekul air menjadi O2, serta menghasilkan ATP dan NADPH). Reaksi gelap (Siklus Calvin) di stroma mengikat CO2 menjadi gula."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Respirasi Seluler di Mitokondria",
+          "body": "Makhluk hidup memecah glukosa dengan bantuan oksigen di mitokondria melalui respirasi aerobik untuk menghasilkan energi kimia ATP, melepaskan CO2 dan H2O sebagai produk samping."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Komponen Ekosistem & Rantai Makanan",
+          "body": "Ekosistem terdiri atas komponen biotik dan abiotik. Tumbuhan berperan sebagai produsen (autotrof) yang mendasari piramida energi, diikuti konsumen tingkat I (herbivor), konsumen puncak, dan pengurai (dekomposer) yang mendaur ulang nutrien."
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Fotosintesis",
+          "https://www.britannica.com/science/photosynthesis",
+          "https://biology.stackexchange.com/questions/510/is-there-a-reason-why-human-eyesight-and-plants-make-use-of-the-same-wavelength",
+          "https://biology.stackexchange.com/questions/450/why-do-plants-have-green-leaves-and-not-red"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Fotosintesis",
+        "wikipedia_revision": "30006562",
+        "forum_urls": [
+          "https://biology.stackexchange.com/questions/510/is-there-a-reason-why-human-eyesight-and-plants-make-use-of-the-same-wavelength",
+          "https://biology.stackexchange.com/questions/450/why-do-plants-have-green-leaves-and-not-red"
+        ],
+        "official_urls": [
+          "https://www.britannica.com/science/photosynthesis"
+        ],
+        "reference_type": "science_reference",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-bio-sel-organ-manusia",
+      "subject_id": "sub-mapel-biologi",
+      "title": "Struktur Sel & Sistem Organ Manusia",
+      "read_minutes": 5,
+      "education_levels": [
+        "SMP",
+        "SMA/SMK"
+      ],
+      "summary": "Perbedaan sel prokariotik dan eukariotik, fungsi organel utama, serta cara kerja sistem peredaran darah dan pernapasan manusia.",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Sel sebagai Unit Dasar Kehidupan",
+          "body": "Sel adalah unit struktural dan fungsional terkecil penyusun makhluk hidup. Sel prokariotik (seperti bakteri) tidak memiliki membran inti, sedangkan sel eukariotik (tumbuhan, hewan, jamur) memiliki inti sel (nukleus) bermembran dan organel terstruktur."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Organel Utama & Perbedaan Sel Hewan-Tumbuhan",
+          "body": "Nukleus mengendalikan aktivitas sel dan menyimpan DNA, mitokondria memproduksi ATP, dan ribosom menyintesis protein. Sel tumbuhan memiliki dinding sel selulosa, vakuola besar, dan kloroplas yang tidak dimiliki sel hewan."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Sistem Peredaran Darah Manusia",
+          "body": "Manusia memiliki sistem peredaran darah tertutup dan ganda: peredaran darah kecil (jantung -> paru-paru -> jantung untuk mengikat O2 dan melepas CO2) serta peredaran darah besar (jantung -> seluruh tubuh -> jantung)."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Sistem Pernapasan & Pertukaran Gas",
+          "body": "Udara masuk melalui hidung, faring, laring, trakea, bronkus, dan berakhir di gelembung alveolus paru-paru. Di dinding alveolus yang tipis, oksigen berdifusi ke kapiler darah dan diikat hemoglobin eritrosit."
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Sel",
+          "https://www.britannica.com/science/cell-biology",
+          "https://biology.stackexchange.com/questions/21216/why-do-i-only-breathe-out-of-one-nostril",
+          "https://biology.stackexchange.com/questions/56476/why-are-so-few-foods-blue"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Sel",
+        "wikipedia_revision": "30037918",
+        "forum_urls": [
+          "https://biology.stackexchange.com/questions/21216/why-do-i-only-breathe-out-of-one-nostril",
+          "https://biology.stackexchange.com/questions/56476/why-are-so-few-foods-blue"
+        ],
+        "official_urls": [
+          "https://www.britannica.com/science/cell-biology"
+        ],
+        "reference_type": "science_reference",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-bio-genetika-dna",
+      "subject_id": "sub-mapel-biologi",
+      "title": "Genetika Mendel, Struktur DNA, RNA & Sintesis Protein",
+      "read_minutes": 5,
+      "education_levels": [
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Hukum pewarisan sifat Gregor Mendel, struktur heliks ganda DNA (A–T, G–C), peran RNA, serta tahap transkripsi dan translasi.",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Hukum Pewarisan Sifat Mendel",
+          "body": "Gregor Mendel merumuskan dua prinsip dasar genetika dari persilangan kacang kapri: Hukum I Mendel (Segregasi bebas, yaitu pemisahan pasangan alel saat pembentukan gamet) dan Hukum II Mendel (Asortasi bebas pada persilangan dua sifat beda)."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Struktur Heliks Ganda DNA",
+          "body": "Asam deoksiribonukleat (DNA) berbentuk untai ganda berpilin (double helix) yang tersusun atas nukleotida (gula deoksiribosa, gugus fosfat, dan basa nitrogen). Pada DNA berlaku pasangan basa komplementer tetap: Adenin (A) berpasangan dengan Timin (T), dan Guanin (G) berpasangan dengan Sitosin (C)."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Perbedaan DNA dan RNA",
+          "body": "Berbeda dari DNA yang beruntai ganda dengan gula deoksiribosa dan basa Timin, RNA (Asam Ribonukleat) umumnya beruntai tunggal, memiliki gula ribosa, serta menggantikan basa Timin dengan Urasil (U)."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Dogma Sentral: Transkripsi & Translasi",
+          "body": "Sintesis protein mengikuti alur DNA -> RNA -> Protein. Pada tahap transkripsi di nukleus, DNA disalin menjadi mRNA. Selanjutnya pada tahap translasi di ribosom, kodon pada mRNA diterjemahkan tRNA menjadi rangkaian asam amino penyusun protein."
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Asam_deoksiribonukleat",
+          "https://www.genome.gov/about-genomics/fact-sheets/Deoxyribonucleic-Acid-Fact-Sheet",
+          "https://biology.stackexchange.com/questions/90793/whats-the-evidence-against-sars-cov-2-being-engineered-by-humans",
+          "https://biology.stackexchange.com/questions/653/why-20-amino-acids-instead-of-64"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Asam_deoksiribonukleat",
+        "wikipedia_revision": "30011312",
+        "forum_urls": [
+          "https://biology.stackexchange.com/questions/90793/whats-the-evidence-against-sars-cov-2-being-engineered-by-humans",
+          "https://biology.stackexchange.com/questions/653/why-20-amino-acids-instead-of-64"
+        ],
+        "official_urls": [
+          "https://www.genome.gov/about-genomics/fact-sheets/Deoxyribonucleic-Acid-Fact-Sheet"
+        ],
+        "reference_type": "science_reference",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-bio-tata-surya",
+      "subject_id": "sub-mapel-biologi",
+      "title": "Sistem Tata Surya, Rotasi-Revolusi Bumi & Gerhana",
+      "read_minutes": 5,
+      "education_levels": [
+        "SD",
+        "SMP"
+      ],
+      "summary": "Susunan delapan planet mengelilingi Matahari, perbedaan rotasi dan revolusi Bumi, serta terjadinya gerhana Matahari dan Bulan.",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Matahari dan Delapan Planet Tata Surya",
+          "body": "Tata Surya berpusat pada bintang Matahari yang dikelilingi oleh delapan planet utama. Empat planet dalam bersifat berbatu (terestrial): Merkurius, Venus, Bumi, dan Mars; sedangkan empat planet luar adalah raksasa gas dan es: Jupiter, Saturnus, Uranus, dan Neptunus."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Status Planet Kerdil Pluto",
+          "body": "Sejak resolusi International Astronomical Union (IAU) pada Agustus 2006, Pluto diklasifikasikan sebagai planet kerdil (dwarf planet) bersama Ceres dan Eris karena belum membersihkan lingkungan orbitnya dari benda-benda sabuk Kuiper."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Rotasi dan Revolusi Bumi",
+          "body": "Bumi berputar pada porosnya (rotasi) selama sekitar 24 jam sehingga menimbulkan pergantian siang-malam dan gerak semu harian Matahari. Bumi juga mengelilingi Matahari (revolusi) selama sekitar 365,25 hari dengan kemiringan sumbu 23,5° yang menyebabkan pergantian musim."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Terjadinya Gerhana Bulan & Gerhana Matahari",
+          "body": "Gerhana Matahari terjadi saat Bulan berada di antara Matahari dan Bumi sehingga bayangan Bulan jatuh ke permukaan Bumi. Gerhana Bulan terjadi saat Bumi berada di antara Matahari dan Bulan sehingga Bulan memasuki bayangan umbra atau penumbra Bumi."
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Tata_Surya",
+          "https://science.nasa.gov/solar-system/",
+          "https://astronomy.stackexchange.com/questions/13330/why-hasnt-the-9th-planet-been-detected-already",
+          "https://astronomy.stackexchange.com/questions/539/how-many-planets-are-there-in-this-solar-system"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Tata_Surya",
+        "wikipedia_revision": "30068469",
+        "forum_urls": [
+          "https://astronomy.stackexchange.com/questions/13330/why-hasnt-the-9th-planet-been-detected-already",
+          "https://astronomy.stackexchange.com/questions/539/how-many-planets-are-there-in-this-solar-system"
+        ],
+        "official_urls": [
+          "https://science.nasa.gov/solar-system/"
+        ],
+        "reference_type": "science_reference",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-geo-lempeng-tektonik",
+      "subject_id": "sub-mapel-geografi",
+      "title": "Litosfer, Lempeng Tektonik & Cincin Api Indonesia",
+      "read_minutes": 5,
+      "education_levels": [
+        "SMP",
+        "SMA/SMK"
+      ],
+      "summary": "Teori pergerakan lempeng litosfer (konvergen, divergen, transform) dan posisi geologis Indonesia di pertemuan tiga lempeng besar dunia.",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Teori Tektonika Lempeng",
+          "body": "Tektonika lempeng menjelaskan bahwa lapisan terluar Bumi yang kaku (litosfer) terpecah menjadi sejumlah lempeng besar dan kecil yang bergerak perlahan di atas lapisan astenosfer yang plastis akibat arus konveksi panas dari mantel Bumi."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Tiga Jenis Batas Lempeng",
+          "body": "Interaksi antar-lempeng dibagi menjadi tiga batas: Konvergen (saling bertumbukan dan membentuk zona subduksi atau pegunungan lipatan), Divergen (saling menjauh membentuk pematang tengah samudra), dan Transform (saling bergesekan mendatar, seperti Sesar San Andreas)."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Pertemuan Tiga Lempeng di Indonesia",
+          "body": "Secara geologis, Indonesia berada pada pertemuan tiga lempeng tektonik utama—Lempeng Eurasia, Lempeng Indo-Australia, dan Lempeng Pasifik (ditambah Lempeng Laut Filipina). Posisi ini menempatkan Indonesia di jalur Cincin Api Pasifik (Ring of Fire)."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Dampak Geologis & Mitigasi Bencana",
+          "body": "Aktivitas subduksi lempeng menjadikan tanah Indonesia subur oleh abu vulkanik sekaligus rawan gempa bumi tektonik, letusan gunung api, dan tsunami. Pemahaman tata ruang aman dan peringatan dini merupakan kunci mitigasi bencana."
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Tektonika_lempeng",
+          "https://www.usgs.gov/programs/earthquake-hazards/science/plate-tectonics",
+          "https://earthscience.stackexchange.com/questions/12159/how-can-a-storm-drop-40-inches-1-metre-of-rain",
+          "https://earthscience.stackexchange.com/questions/239/impossible-or-improbable-hurricane-crossing-the-equator"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Tektonika_lempeng",
+        "wikipedia_revision": "30134370",
+        "forum_urls": [
+          "https://earthscience.stackexchange.com/questions/12159/how-can-a-storm-drop-40-inches-1-metre-of-rain",
+          "https://earthscience.stackexchange.com/questions/239/impossible-or-improbable-hurricane-crossing-the-equator"
+        ],
+        "official_urls": [
+          "https://www.usgs.gov/programs/earthquake-hazards/science/plate-tectonics"
+        ],
+        "reference_type": "earth_science_reference",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-geo-atmosfer-hidrologi",
+      "subject_id": "sub-mapel-geografi",
+      "title": "Lapisan Atmosfer, Iklim Monsun & Siklus Hidrologi",
+      "read_minutes": 5,
+      "education_levels": [
+        "SD",
+        "SMP",
+        "SMA/SMK"
+      ],
+      "summary": "Lima lapisan atmosfer Bumi beserta fungsi lapisan ozon, pola angin monsun Indonesia, serta tahapan siklus air.",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Komposisi & Lima Lapisan Atmosfer",
+          "body": "Atmosfer Bumi tersusun terutama oleh gas nitrogen (~78%) dan oksigen (~21%). Dari permukaan ke luar angkasa, atmosfer terbagi menjadi Troposfer (tempat terjadinya cuaca dan hujan), Stratosfer (terdapat lapisan ozon O3 yang menyerap radiasi UV berbahaya), Mesosfer (membakar meteor), Termosfer (tempat aurora dan ionosfer), dan Eksosfer."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Perbedaan Cuaca dan Iklim",
+          "body": "Cuaca adalah kondisi atmosfer harian di wilayah sempit dalam waktu singkat, sedangkan iklim adalah rata-rata pola cuaca di wilayah luas dalam jangka panjang (umumnya minimal 30 tahun menurut WMO)."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Iklim Tropis & Angin Monsun Indonesia",
+          "body": "Terletak di sekitar khatulistiwa, Indonesia beriklim tropis yang dipengaruhi angin monsun: Monsun Barat (umumnya membawa banyak uap air dan musim hujan sekitar Oktober–Maret) serta Monsun Timur (bertiup dari Benua Australia yang kering, terkait musim kemarau sekitar April–September)."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Siklus Hidrologi",
+          "body": "Air di Bumi bersirkulasi terus-menerus melalui evaporasi (penguapan dari perairan) dan transpirasi tumbuhan, kondensasi (pembentukan awan), presipitasi (turunnya hujan), infiltrasi (peresapan ke tanah), dan limpasan permukaan kembali ke laut."
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Atmosfer_Bumi",
+          "https://climate.nasa.gov/news/2919/earths-atmosphere-a-multi-layered-cake/",
+          "https://earthscience.stackexchange.com/questions/14706/how-do-greenhouse-gases-let-heat-in-but-not-let-it-out",
+          "https://earthscience.stackexchange.com/questions/432/how-long-would-earths-atmosphere-last-without-a-global-magnetic-field"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Atmosfer_Bumi",
+        "wikipedia_revision": "30124469",
+        "forum_urls": [
+          "https://earthscience.stackexchange.com/questions/14706/how-do-greenhouse-gases-let-heat-in-but-not-let-it-out",
+          "https://earthscience.stackexchange.com/questions/432/how-long-would-earths-atmosphere-last-without-a-global-magnetic-field"
+        ],
+        "official_urls": [
+          "https://climate.nasa.gov/news/2919/earths-atmosphere-a-multi-layered-cake/"
+        ],
+        "reference_type": "earth_science_reference",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-geo-peta-sig",
+      "subject_id": "sub-mapel-geografi",
+      "title": "Kartografi Peta, Penginderaan Jauh & SIG",
+      "read_minutes": 5,
+      "education_levels": [
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Komponen peta, klasifikasi skala peta, prinsip penginderaan jauh satelit, serta pengolahan data vektor dan raster dalam Sistem Informasi Geografis.",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Komponen Pokok Peta",
+          "body": "Peta adalah gambaran permukaan bumi pada bidang datar yang diperkecil dengan skala tertentu. Peta yang baik wajib memuat judul, skala (angka atau grafis), orientasi arah mata angin, legenda simbol, garis astronomis (lintang-bujur), serta sumber dan tahun pembuatan."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Penginderaan Jauh (Remote Sensing)",
+          "body": "Penginderaan jauh memperoleh informasi objek permukaan bumi dari kejauhan menggunakan sensor pada pesawat atau satelit tanpa kontak langsung, dengan memanfaatkan pantulan atau pancaran gelombang elektromagnetik."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Sistem Informasi Geografis (SIG)",
+          "body": "Sistem Informasi Geografis (SIG/GIS) adalah sistem berbasis komputer untuk memasukkan, menyimpan, menganalisis, dan memvisualisasikan data bereferensi geografis (spasial). SIG menggabungkan perangkat keras, perangkat lunak, data geografis, manusia, dan metode analisis."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Model Data Vektor vs Raster",
+          "body": "Dalam SIG, data spasial direpresentasikan sebagai data vektor (titik lokasi sekolah, garis jalan/sungai, dan poligon batas wilayah) atau data raster (susunan sel piksel matriks seperti citra satelit dan model elevasi digital)."
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Sistem_informasi_geografis",
+          "https://www.usgs.gov/faqs/what-a-geographic-information-system-gis",
+          "https://gis.stackexchange.com/questions/8650/measuring-accuracy-of-latitude-and-longitude",
+          "https://gis.stackexchange.com/questions/664/difference-between-projection-and-datum"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Sistem_informasi_geografis",
+        "wikipedia_revision": "30257532",
+        "forum_urls": [
+          "https://gis.stackexchange.com/questions/8650/measuring-accuracy-of-latitude-and-longitude",
+          "https://gis.stackexchange.com/questions/664/difference-between-projection-and-datum"
+        ],
+        "official_urls": [
+          "https://www.usgs.gov/faqs/what-a-geographic-information-system-gis"
+        ],
+        "reference_type": "earth_science_reference",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-eko-kelangkaan-pasar",
+      "subject_id": "sub-mapel-ekonomi",
+      "title": "Kelangkaan, Biaya Peluang & Mekanisme Pasar",
+      "read_minutes": 5,
+      "education_levels": [
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Masalah pokok ekonomi akibat kelangkaan sumber daya, konsep biaya peluang, serta hukum permintaan-penawaran dalam membentuk harga keseimbangan.",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Kelangkaan & Biaya Peluang",
+          "body": "Inti masalah ekonomi adalah kelangkaan (scarcity): kebutuhan manusia tidak terbatas sementara alat pemuasnya terbatas. Setiap pilihan menimbulkan biaya peluang (opportunity cost), yaitu nilai manfaat dari alternatif terbaik berikutnya yang harus dikorbankan."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Hukum Permintaan (Demand)",
+          "body": "Dengan asumsi faktor lain tetap (ceteris paribus), hukum permintaan menyatakan hubungan berbanding terbalik antara harga dan jumlah barang yang diminta: jika harga barang naik, jumlah yang diminta konsumen turun, dan sebaliknya."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Hukum Penawaran (Supply)",
+          "body": "Sebaliknya, hukum penawaran menyatakan hubungan searah dari sudut pandang produsen: jika harga barang naik (ceteris paribus), jumlah barang yang ditawarkan cenderung meningkat karena potensi keuntungan lebih besar."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Harga Keseimbangan Pasar (Equilibrium)",
+          "body": "Harga keseimbangan terbentuk pada titik perpotongan kurva permintaan dan kurva penawaran, di mana jumlah barang yang bersedia dibeli konsumen sama persis dengan jumlah barang yang bersedia dijual produsen."
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Penawaran_dan_permintaan",
+          "https://www.britannica.com/money/supply-and-demand",
+          "https://economics.stackexchange.com/questions/9176/how-will-non-rich-citizens-make-a-living-if-jobs-keep-getting-replaced-by-robots",
+          "https://economics.stackexchange.com/questions/42999/if-women-are-paid-less-for-the-same-work-why-dont-employers-hire-just-women"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Penawaran_dan_permintaan",
+        "wikipedia_revision": "30131884",
+        "forum_urls": [
+          "https://economics.stackexchange.com/questions/9176/how-will-non-rich-citizens-make-a-living-if-jobs-keep-getting-replaced-by-robots",
+          "https://economics.stackexchange.com/questions/42999/if-women-are-paid-less-for-the-same-work-why-dont-employers-hire-just-women"
+        ],
+        "official_urls": [
+          "https://www.britannica.com/money/supply-and-demand"
+        ],
+        "reference_type": "economics_reference",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-eko-makro-moneter",
+      "subject_id": "sub-mapel-ekonomi",
+      "title": "Pendapatan Nasional (PDB), Inflasi & Kebijakan Moneter",
+      "read_minutes": 5,
+      "education_levels": [
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Cara mengukur Produk Domestik Bruto (PDB), memahami penyebab dan dampak inflasi, serta peran Bank Indonesia melalui kebijakan moneter.",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Produk Domestik Bruto (PDB / GDP)",
+          "body": "Produk Domestik Bruto adalah nilai pasar seluruh barang dan jasa akhir yang diproduksi di dalam batas wilayah suatu negara dalam periode tertentu (biasanya satu tahun). Melalui pendekatan pengeluaran, PDB = C (Konsumsi) + I (Investasi) + G (Belanja Pemerintah) + (X - M) (Ekspor neto)."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Pengertian dan Jenis Inflasi",
+          "body": "Inflasi adalah kenaikan harga barang dan jasa secara umum dan terus-menerus dalam jangka waktu tertentu, sehingga menurunkan daya beli uang. Inflasi dapat dipicu tarikan permintaan berlebih (demand-pull) maupun kenaikan biaya produksi (cost-push)."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Peran Bank Indonesia & Kebijakan Moneter",
+          "body": "Sebagai bank sentral independen, Bank Indonesia bertugas menjaga kestabilan nilai rupiah terhadap barang dan jasa (inflasi) serta mata uang asing. Instrumen moneter utamanya meliputi penetapan suku bunga acuan (BI-Rate), operasi pasar terbuka, dan giro wajib minimum."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Kebijakan Moneter Kontraktif vs Ekspansif",
+          "body": "Saat inflasi tinggi, bank sentral menerapkan kebijakan moneter kontraktif (menaikkan suku bunga acuan agar uang beredar berkurang). Saat ekonomi lesu, diterapkan kebijakan ekspansif (menurunkan suku bunga untuk mendorong kredit dan investasi)."
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Inflasi",
+          "https://www.bi.go.id/id/fungsi-utama/moneter/inflasi/default.aspx",
+          "https://economics.stackexchange.com/questions/35/fundamental-equations-in-economics",
+          "https://economics.stackexchange.com/questions/19738/why-do-economists-disagree-so-much"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Inflasi",
+        "wikipedia_revision": "29903578",
+        "forum_urls": [
+          "https://economics.stackexchange.com/questions/35/fundamental-equations-in-economics",
+          "https://economics.stackexchange.com/questions/19738/why-do-economists-disagree-so-much"
+        ],
+        "official_urls": [
+          "https://www.bi.go.id/id/fungsi-utama/moneter/inflasi/default.aspx"
+        ],
+        "reference_type": "official_central_bank",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-eko-akuntansi-keuangan",
+      "subject_id": "sub-mapel-ekonomi",
+      "title": "Persamaan Dasar Akuntansi & Literasi Keuangan",
+      "read_minutes": 5,
+      "education_levels": [
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Memahami persamaan Aset = Liabilitas + Ekuitas, jenis laporan keuangan utama, dan prinsip pengelolaan anggaran serta dana darurat.",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Persamaan Dasar Akuntansi",
+          "body": "Akuntansi adalah sistem pencatatan, penggolongan, dan pelaporan transaksi keuangan secara sistematis. Fondasi utamanya adalah Persamaan Dasar Akuntansi yang selalu seimbang: Aset (Harta) = Liabilitas (Utang) + Ekuitas (Modal)."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Tiga Laporan Keuangan Utama",
+          "body": "Laporan Laba Rugi menyajikan pendapatan dikurangi beban selama suatu periode; Laporan Posisi Keuangan (Neraca) menampilkan aset, liabilitas, dan ekuitas pada tanggal tertentu; serta Laporan Arus Kas mencatat aliran kas masuk dan keluar."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Prinsip Literasi Keuangan Pribadi",
+          "body": "Dalam pengelolaan keuangan pribadi yang sehat, utamakan membedakan kebutuhan pokok (needs) dan keinginan (wants), mencatat pemasukan serta pengeluaran secara jujur, dan menyisihkan tabungan sebelum berbelanja."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Dana Darurat & Kewaspadaan Investasi",
+          "body": "Menyiapkan dana darurat yang likuid melindungi diri dari risiko tak terduga tanpa harus berutang berbunga tinggi. Sebelum berinvestasi, pastikan memahami profil risiko serta memeriksa legalitas lembaga melalui otoritas resmi seperti OJK."
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Akuntansi",
+          "https://www.ojk.go.id/",
+          "https://money.stackexchange.com/questions/1625/best-way-to-start-investing-for-a-young-person-just-starting-their-career",
+          "https://money.stackexchange.com/questions/43967/who-can-truly-afford-luxury-cars"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Akuntansi",
+        "wikipedia_revision": "30107014",
+        "forum_urls": [
+          "https://money.stackexchange.com/questions/1625/best-way-to-start-investing-for-a-young-person-just-starting-their-career",
+          "https://money.stackexchange.com/questions/43967/who-can-truly-afford-luxury-cars"
+        ],
+        "official_urls": [
+          "https://www.ojk.go.id/"
+        ],
+        "reference_type": "financial_literacy",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-pkn-pancasila",
+      "subject_id": "sub-mapel-pkn",
+      "title": "Sejarah Perumusan Pancasila & Lima Sila",
+      "read_minutes": 5,
+      "education_levels": [
+        "SD",
+        "SMP",
+        "SMA/SMK"
+      ],
+      "summary": "Sidang BPUPKI, pidato Soekarno 1 Juni 1945, Piagam Jakarta, hingga pengesahan rumusan final Pancasila pada 18 Agustus 1945.",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Sidang Pertama BPUPKI (29 Mei–1 Juni 1945)",
+          "body": "Badan Penyelidik Usaha-usaha Persiapan Kemerdekaan Indonesia (BPUPKI) membahas dasar negara pada sidang pertama. Mohammad Yamin, Soepomo, dan Ir. Soekarno menyampaikan gagasan dasar negara; pada 1 Juni 1945 Soekarno memperkenalkan istilah 'Pancasila' yang kini diperingati sebagai Hari Lahir Pancasila."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Piagam Jakarta & Pengesahan 18 Agustus 1945",
+          "body": "Panitia Sembilan merumuskan Piagam Jakarta pada 22 Juni 1945. Demi menjaga persatuan seluruh bangsa yang majemuk, pada sidang PPKI tanggal 18 Agustus 1945 rumusan sila pertama disepakati menjadi 'Ketuhanan Yang Maha Esa' dalam Pembukaan UUD 1945."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Kedudukan Pancasila",
+          "body": "Pancasila berkedudukan sebagai dasar negara (sumber dari segala sumber hukum di Indonesia) sekaligus ideologi dan pandangan hidup bangsa yang bersifat terbuka terhadap perkembangan zaman tanpa mengubah nilai dasarnya."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Pengamalan Nilai Lima Sila",
+          "body": "Lima sila merupakan kesatuan utuh: toleransi beragama (Sila 1), menjunjung martabat kemanusiaan yang adil (Sila 2), mengutamakan persatuan Indonesia (Sila 3), bermusyawarah untuk mufakat (Sila 4), dan mewujudkan keadilan sosial bagi seluruh rakyat (Sila 5)."
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Pancasila",
+          "https://bpip.go.id/",
+          "https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite",
+          "https://history.stackexchange.com/questions/41249/when-did-people-decide-that-all-caps-means-the-writer-is-shouting"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Pancasila",
+        "wikipedia_revision": "30203023",
+        "forum_urls": [
+          "https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite",
+          "https://history.stackexchange.com/questions/41249/when-did-people-decide-that-all-caps-means-the-writer-is-shouting"
+        ],
+        "official_urls": [
+          "https://bpip.go.id/"
+        ],
+        "reference_type": "official_state_doctrine",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-pkn-uud-lembaga",
+      "subject_id": "sub-mapel-pkn",
+      "title": "Konstitusi UUD NRI 1945 & Lembaga Negara",
+      "read_minutes": 5,
+      "education_levels": [
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Kedudukan UUD NRI Tahun 1945 sebagai hukum tertinggi, pokok pikiran Pembukaan, serta pembagian kekuasaan antarlembaga negara pasca-amandemen.",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "UUD NRI 1945 sebagai Hukum Tertinggi",
+          "body": "Undang-Undang Dasar Negara Republik Indonesia Tahun 1945 adalah konstitusi tertulis dan hukum dasar tertinggi di Indonesia. Seluruh peraturan perundang-undangan di bawahnya tidak boleh bertentangan dengan UUD 1945."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Pembukaan UUD 1945 yang Tidak Diubah",
+          "body": "Meskipun batang tubuh UUD 1945 telah diamandemen empat kali pada 1999–2002, Pembukaan UUD 1945 disepakati tetap dipertahankan karena memuat tujuan negara, pernyataan kemerdekaan, dan dasar negara Pancasila."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Sistem Presidensial & Checks and Balances",
+          "body": "Indonesia menganut sistem pemerintahan presidensial dengan mekanisme pengawasan dan keseimbangan (checks and balances) antarlembaga sejajar: kekuasaan eksekutif dipegang Presiden, legislatif oleh DPR bersama DPD dan MPR, serta yudikatif oleh Mahkamah Agung dan Mahkamah Konstitusi."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Peran Mahkamah Konstitusi & BPK",
+          "body": "Mahkamah Konstitusi (MK) berwenang menguji undang-undang terhadap UUD 1945 dan memutus sengketa hasil pemilu, sedangkan Badan Pemeriksa Keuangan (BPK) memeriksa pengelolaan dan tanggung jawab keuangan negara secara bebas dan mandiri."
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Undang-Undang_Dasar_Negara_Republik_Indonesia_Tahun_1945",
+          "https://www.mkri.id/",
+          "https://politics.stackexchange.com/questions/18620/why-are-so-many-americans-against-obamacare",
+          "https://politics.stackexchange.com/questions/30223/why-doesn-t-the-irs-just-send-me-a-bill-for-the-taxes-i-owe-based-on-the-info-th"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Undang-Undang_Dasar_Negara_Republik_Indonesia_Tahun_1945",
+        "wikipedia_revision": "30213874",
+        "forum_urls": [
+          "https://politics.stackexchange.com/questions/18620/why-are-so-many-americans-against-obamacare",
+          "https://politics.stackexchange.com/questions/30223/why-doesn-t-the-irs-just-send-me-a-bill-for-the-taxes-i-owe-based-on-the-info-th"
+        ],
+        "official_urls": [
+          "https://www.mkri.id/"
+        ],
+        "reference_type": "constitutional_reference",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-pkn-ham-demokrasi",
+      "subject_id": "sub-mapel-pkn",
+      "title": "Hak Asasi Manusia, Demokrasi & Wawasan Nusantara",
+      "read_minutes": 4,
+      "education_levels": [
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Sifat universal Hak Asasi Manusia, jaminan HAM dalam UUD 1945 serta UU No. 39 Tahun 1999, prinsip demokrasi konstitusional, dan Wawasan Nusantara.",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Pengertian & Ciri Hak Asasi Manusia",
+          "body": "Hak Asasi Manusia (HAM) adalah hak dasar yang secara kodrati melekat pada setiap manusia sejak lahir, bersifat universal, tidak dapat dicabut, dan wajib dihormati serta dilindungi oleh negara (tercantum dalam Deklarasi Universal HAM PBB 10 Desember 1948 dan Pasal 28A–28J UUD 1945)."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Keseimbangan Hak dan Kewajiban Asasi",
+          "body": "Dalam UU No. 39 Tahun 1999 dan Pasal 28J UUD 1945, pelaksanaan HAM seseorang dibatasi oleh kewajiban menghormati hak asasi orang lain serta mematuhi aturan hukum demi ketertiban umum dalam masyarakat demokratis."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Prinsip Demokrasi Pancasila",
+          "body": "Demokrasi menempatkan kedaulatan di tangan rakyat dan dilaksanakan menurut UUD. Pilar utamanya mencakup pemilu yang langsung, umum, bebas, rahasia, jujur, dan adil (luber jurdil), supremasi hukum, dan kebebasan berpendapat yang bertanggung jawab."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Wawasan Nusantara",
+          "body": "Wawasan Nusantara adalah cara pandang bangsa Indonesia mengenai diri dan lingkungannya berdasarkan Pancasila dan UUD 1945 yang memandang Indonesia sebagai satu kesatuan politik, ekonomi, sosial budaya, serta pertahanan dan keamanan."
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Hak_asasi_manusia",
+          "https://www.ohchr.org/en/what-are-human-rights",
+          "https://politics.stackexchange.com/questions/18620/why-are-so-many-americans-against-obamacare",
+          "https://politics.stackexchange.com/questions/30223/why-doesn-t-the-irs-just-send-me-a-bill-for-the-taxes-i-owe-based-on-the-info-th"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Hak_asasi_manusia",
+        "wikipedia_revision": "30205796",
+        "forum_urls": [
+          "https://politics.stackexchange.com/questions/18620/why-are-so-many-americans-against-obamacare",
+          "https://politics.stackexchange.com/questions/30223/why-doesn-t-the-irs-just-send-me-a-bill-for-the-taxes-i-owe-based-on-the-info-th"
+        ],
+        "official_urls": [
+          "https://www.ohchr.org/en/what-are-human-rights"
+        ],
+        "reference_type": "civic_reference",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-sos-interaksi-norma",
+      "subject_id": "sub-mapel-sosiologi",
+      "title": "Interaksi Sosial, Nilai, Norma & Lembaga Sosial",
+      "read_minutes": 4,
+      "education_levels": [
+        "SMP",
+        "SMA/SMK"
+      ],
+      "summary": "Syarat terjadinya interaksi sosial (kontak dan komunikasi), bentuk asosiatif-disosiatif, tingkatan norma sosial, dan peran lembaga sosial.",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Syarat Interaksi Sosial",
+          "body": "Interaksi sosial adalah hubungan timbal balik antarindividu maupun antarkelompok. Menurut sosiolog Soerjono Soekanto, interaksi sosial hanya terjadi jika memenuhi dua syarat utama: adanya kontak sosial (langsung maupun tidak langsung) dan komunikasi yang menyampaikan makna."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Bentuk Asosiatif & Disosiatif",
+          "body": "Interaksi asosiatif mempererat persatuan, meliputi kerja sama (gotong royong), akomodasi (penyelesaian konflik melalui mediasi/arbitrase), dan asimilasi. Interaksi disosiatif bersifat memecah atau bersaing, meliputi persaingan sehat, kontravensi, dan konflik sosial."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Tingkatan Norma Sosial",
+          "body": "Norma adalah aturan sosial berdasar nilai masyarakat dengan kekuatan mengikat bertingkat: cara (usage, sanksi ringan seperti teguran), kebiasaan (folkways), tata kelakuan (mores), adat istiadat (customs), hingga norma hukum yang bersanksi tegas dan tertulis."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Lembaga Sosial",
+          "body": "Lembaga sosial (seperti keluarga, pendidikan, ekonomi, agama, dan politik) merupakan himpunan norma yang terorganisasi untuk memenuhi kebutuhan pokok masyarakat dan menjaga keteraturan sosial."
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Interaksi_sosial",
+          "https://buku.kemdikbud.go.id/",
+          "https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite",
+          "https://history.stackexchange.com/questions/41249/when-did-people-decide-that-all-caps-means-the-writer-is-shouting"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Interaksi_sosial",
+        "wikipedia_revision": "30168997",
+        "forum_urls": [
+          "https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite",
+          "https://history.stackexchange.com/questions/41249/when-did-people-decide-that-all-caps-means-the-writer-is-shouting"
+        ],
+        "official_urls": [
+          "https://buku.kemdikbud.go.id/"
+        ],
+        "reference_type": "textbook",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-sos-stratifikasi-perubahan",
+      "subject_id": "sub-mapel-sosiologi",
+      "title": "Stratifikasi Sosial, Mobilitas & Perubahan Sosial",
+      "read_minutes": 5,
+      "education_levels": [
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Pelapisan masyarakat (terbuka, tertutup, campuran), mobilitas sosial vertikal-horizontal, serta faktor pendorong perubahan sosial budaya.",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Pengertian Stratifikasi & Diferensiasi Sosial",
+          "body": "Diferensiasi sosial mengelompokkan masyarakat secara horizontal (setara) berdasarkan ras, suku, agama, atau profesi. Sebaliknya, stratifikasi sosial adalah penggolongan masyarakat secara vertikal (bertingkat) menurut ukuran kekayaan, kekuasaan, kehormatan, atau tingkat pendidikan."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Sifat Stratifikasi: Terbuka, Tertutup & Campuran",
+          "body": "Stratifikasi terbuka memungkinkan seseorang berpindah status melalui usaha dan pendidikan (meritokrasi). Stratifikasi tertutup (seperti sistem kasta ketat) membatasi perpindahan status karena ditentukan kelahiran. Stratifikasi campuran memadukan kedua unsur tersebut."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Mobilitas Sosial Vertikal & Horizontal",
+          "body": "Mobilitas sosial horizontal adalah perpindahan posisi individu tanpa mengubah derajat sosialnya (misalnya pindah kerja pada level sama). Mobilitas vertikal dapat berupa kenaikan status (social climbing) atau penurunan status (social sinking)."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Faktor Perubahan Sosial Budaya",
+          "body": "Perubahan sosial terjadi pada lembaga dan pola perilaku masyarakat akibat faktor internal (penemuan baru/inovasi teknologi, perubahan demografi, konflik) maupun eksternal (kontak budaya asing, globalisasi, dan perubahan lingkungan alam)."
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Stratifikasi_sosial",
+          "https://www.britannica.com/topic/social-stratification",
+          "https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite",
+          "https://history.stackexchange.com/questions/41249/when-did-people-decide-that-all-caps-means-the-writer-is-shouting"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Stratifikasi_sosial",
+        "wikipedia_revision": "30294494",
+        "forum_urls": [
+          "https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite",
+          "https://history.stackexchange.com/questions/41249/when-did-people-decide-that-all-caps-means-the-writer-is-shouting"
+        ],
+        "official_urls": [
+          "https://www.britannica.com/topic/social-stratification"
+        ],
+        "reference_type": "encyclopedia",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-inf-arsitektur-jaringan",
+      "subject_id": "sub-mapel-informatika",
+      "title": "Arsitektur Von Neumann, Biner & Jaringan TCP/IP",
+      "read_minutes": 5,
+      "education_levels": [
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Komponen komputer modern rancangan John von Neumann, representasi sistem biner, serta cara kerja protokol TCP/IP dan DNS di internet.",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Arsitektur Von Neumann",
+          "body": "Diperkenalkan oleh John von Neumann pada 1945, arsitektur komputer modern menyimpan data dan instruksi program bersama-sama dalam satu memori utama. Komponen intinya meliputi Unit Masukan (Input), CPU (Control Unit dan Arithmetic Logic Unit/ALU), Memori, dan Unit Keluaran (Output)."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Sistem Bilangan Biner",
+          "body": "Perangkat keras komputer memproses informasi menggunakan dua keadaan tegangan listrik yang diwakili sistem biner berbasis 2 (digit 0 dan 1, disebut bit). Satu byte terdiri atas 8 bit yang dapat merepresentasikan 256 kombinasi nilai (0 hingga 255)."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Model Protokol TCP/IP",
+          "body": "Komunikasi data internet mengandalkan protokol TCP/IP. Alamat IP (IPv4 32-bit atau IPv6 128-bit) menentukan lokasi tujuan paket data di jaringan, sedangkan TCP memecah pesan menjadi paket-paket dan memastikan seluruh paket tiba utuh dan berurutan."
+        },
+        {
+          "id": "sec-4",
+          "heading": "DNS & Protokol Web HTTPS",
+          "body": "Domain Name System (DNS) menerjemahkan nama domain yang mudah dibaca manusia menjadi alamat IP numerik server. Saat membuka situs web, protokol HTTPS mengenkripsi pertukaran data antara peramban dan server menggunakan TLS."
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Arsitektur_von_Neumann",
+          "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/How_does_the_Internet_work",
+          "https://cs.stackexchange.com/questions/3/why-is-quicksort-better-than-other-sorting-algorithms-in-practice",
+          "https://cs.stackexchange.com/questions/9556/what-is-the-definition-of-p-np-np-complete-and-np-hard"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Arsitektur_von_Neumann",
+        "wikipedia_revision": "25454166",
+        "forum_urls": [
+          "https://cs.stackexchange.com/questions/3/why-is-quicksort-better-than-other-sorting-algorithms-in-practice",
+          "https://cs.stackexchange.com/questions/9556/what-is-the-definition-of-p-np-np-complete-and-np-hard"
+        ],
+        "official_urls": [
+          "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/How_does_the_Internet_work"
+        ],
+        "reference_type": "computer_science_reference",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-inf-keamanan-siber",
+      "subject_id": "sub-mapel-informatika",
+      "title": "Keamanan Siber, Kriptografi & Privasi Digital",
+      "read_minutes": 5,
+      "education_levels": [
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Tiga prinsip CIA Triad dalam keamanan informasi, perbedaan enkripsi simetris dan asimetris, hashing kata sandi, serta pencegahan phishing.",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Prinsip CIA Triad",
+          "body": "Keamanan informasi bertumpu pada tiga pilar utama (CIA Triad): Confidentiality (kerahasiaan agar data hanya diakses pihak berwenang), Integrity (keutuhan data agar tidak dimodifikasi tanpa izin), dan Availability (ketersediaan layanan saat dibutuhkan pengguna sah)."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Enkripsi Simetris vs Asimetris",
+          "body": "Kriptografi melindungi pesan menggunakan sandi matematis. Enkripsi simetris (seperti AES) memakai satu kunci rahasia yang sama untuk mengenkripsi dan mendekripsi data. Enkripsi asimetris (seperti RSA atau ECC) memakai sepasang kunci: kunci publik untuk mengenkripsi dan kunci privat untuk mendekripsi."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Fungsi Hash & Penyimpanan Kata Sandi",
+          "body": "Fungsi hash kriptografis (seperti SHA-256) mengubah input menjadi sidik jari tetap satu arah yang tidak dapat dibalik ke teks asli. Dalam aplikasi yang aman, kata sandi tidak pernah disimpan dalam bentuk teks polos, melainkan sebagai hash yang diberi salt."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Pertahanan Terhadap Phishing & MFA",
+          "body": "Serangan phishing memancing korban menyerahkan kredensial melalui tautan atau situs palsu. Perlindungan efektif meliputi memeriksa URL asli, memakai kata sandi unik yang kuat, dan mengaktifkan Autentikasi Multifaktor (MFA/2FA)."
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Keamanan_komputer",
+          "https://owasp.org/www-project-top-ten/",
+          "https://security.stackexchange.com/questions/211/how-to-securely-hash-passwords",
+          "https://security.stackexchange.com/questions/4781/do-any-security-experts-recommend-bcrypt-for-password-storage"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Keamanan_komputer",
+        "wikipedia_revision": "30276691",
+        "forum_urls": [
+          "https://security.stackexchange.com/questions/211/how-to-securely-hash-passwords",
+          "https://security.stackexchange.com/questions/4781/do-any-security-experts-recommend-bcrypt-for-password-storage"
+        ],
+        "official_urls": [
+          "https://owasp.org/www-project-top-ten/"
+        ],
+        "reference_type": "security_standard",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-sen-warisan-unesco",
+      "subject_id": "sub-mapel-seni-budaya",
+      "title": "Warisan Budaya Takbenda Indonesia di UNESCO",
+      "read_minutes": 4,
+      "education_levels": [
+        "SD",
+        "SMP",
+        "SMA/SMK"
+      ],
+      "summary": "Mengenal seni budaya Indonesia yang ditetapkan dalam Daftar Representatif Warisan Budaya Takbenda UNESCO: Wayang (2008), Batik (2009), Angklung (2010), dan Gamelan (2021).",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Wayang Indonesia (Terdaftar 2008)",
+          "body": "Seni pertunjukan Wayang merupakan perpaduan seni rupa, sastra, musik, dan filsafat yang dipentaskan oleh dalang. Wayang Indonesia pertama kali diproklamasikan UNESCO sebagai Masterpiece pada 2003 dan resmi masuk Daftar Representatif Warisan Budaya Takbenda Kemanusiaan pada tahun 2008."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Batik Indonesia (Terdaftar 2009)",
+          "body": "Batik adalah teknik pewarnaan kain rintang malam (lilin) menggunakan canting tulis maupun cap yang sarat makna filosofis siklus kehidupan. Batik resmi diakui dalam Daftar Representatif UNESCO pada 2 Oktober 2009—tanggal yang kini diperingati sebagai Hari Batik Nasional."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Angklung Indonesia (Terdaftar 2010)",
+          "body": "Angklung adalah alat musik tradisional dari bambu asal Jawa Barat yang dimainkan dengan cara digoyangkan sehingga menghasilkan nada tertentu secara kolektif. Angklung melatih kerja sama dan keharmonisan sosial, dan resmi diakui UNESCO pada tahun 2010."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Gamelan (Terdaftar 2021)",
+          "body": "Gamelan adalah ansambel musik perkusi tradisional Indonesia yang terdiri atas instrumen berlaras pelog dan slendro seperti saron, bonang, kendang, dan gong. Pada Desember 2021, UNESCO resmi menetapkan Gamelan sebagai Warisan Budaya Takbenda Kemanusiaan."
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Batik",
+          "https://ich.unesco.org/en/state/indonesia-ID",
+          "https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite",
+          "https://history.stackexchange.com/questions/41249/when-did-people-decide-that-all-caps-means-the-writer-is-shouting"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Batik",
+        "wikipedia_revision": "30014705",
+        "forum_urls": [
+          "https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite",
+          "https://history.stackexchange.com/questions/41249/when-did-people-decide-that-all-caps-means-the-writer-is-shouting"
+        ],
+        "official_urls": [
+          "https://ich.unesco.org/en/state/indonesia-ID"
+        ],
+        "reference_type": "unesco_heritage",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    }
+  ],
+  "quiz_items": [
+    {
+      "id": "q-kka-bp-1",
+      "topic_id": "top-kka-berpikir-komputasional",
+      "type": "matching",
+      "prompt": "Pasangkan empat pilar berpikir komputasional dengan definisinya:",
+      "options": [
+        {
+          "left": "Dekomposisi",
+          "right": "Memecah masalah besar"
+        },
+        {
+          "left": "Abstraksi",
+          "right": "Menyaring detail penting"
+        },
+        {
+          "left": "Algoritma",
+          "right": "Urutan langkah solusi"
+        }
+      ],
+      "correct_answer": {
+        "Dekomposisi": "Memecah masalah besar",
+        "Abstraksi": "Menyaring detail penting",
+        "Algoritma": "Urutan langkah solusi"
+      },
+      "fact_explanation": "Empat pilar berpikir komputasional meliputi dekomposisi, pengenalan pola, abstraksi, dan algoritma."
+    },
+    {
+      "id": "q-kka-bp-2",
+      "topic_id": "top-kka-berpikir-komputasional",
+      "type": "fill_blank",
+      "prompt": "Proses mencari kesamaan atau keteraturan yang berulang antarbagian masalah disebut ____.",
+      "options": [
+        "Pengenalan Pola",
+        "Dekomposisi",
+        "Abstraksi",
+        "Kompilasi"
+      ],
+      "correct_answer": "Pengenalan Pola",
+      "fact_explanation": "Pengenalan pola mengidentifikasi kesamaan agar solusi yang sudah terbukti dapat diterapkan ulang."
+    },
+    {
+      "id": "q-kka-bp-3",
+      "topic_id": "top-kka-berpikir-komputasional",
+      "type": "word_bank",
+      "prompt": "Urutkan langkah penerapan berpikir komputasional dari awal hingga akhir:",
+      "options": [
+        "Dekomposisi",
+        "Pengenalan Pola",
+        "Abstraksi",
+        "Algoritma"
+      ],
+      "correct_answer": [
+        "Dekomposisi",
+        "Pengenalan Pola",
+        "Abstraksi",
+        "Algoritma"
+      ],
+      "fact_explanation": "Mulai dari memecah masalah (dekomposisi), mengenali pola, menyaring inti (abstraksi), hingga menyusun algoritma."
+    },
+    {
+      "id": "q-kka-alg-1",
+      "topic_id": "top-kka-algoritma-pemrograman",
+      "type": "fill_blank",
+      "prompt": "Struktur kontrol yang memilih cabang eksekusi berbeda berdasarkan kondisi bernilai true atau false adalah ____.",
+      "options": [
+        "Percabangan (if–else)",
+        "Perulangan (loop)",
+        "Sekuensial",
+        "Variabel"
+      ],
+      "correct_answer": "Percabangan (if–else)",
+      "fact_explanation": "Percabangan mengevaluasi ekspresi kondisi untuk menentukan jalur instruksi yang dijalankan."
+    },
+    {
+      "id": "q-kka-alg-2",
+      "topic_id": "top-kka-algoritma-pemrograman",
+      "type": "matching",
+      "prompt": "Pasangkan istilah pemrograman dasar dengan fungsinya:",
+      "options": [
+        {
+          "left": "Flowchart",
+          "right": "Diagram alir visual algoritma"
+        },
+        {
+          "left": "Pseudocode",
+          "right": "Notasi teks logika terstruktur"
+        },
+        {
+          "left": "Looping",
+          "right": "Menjalankan instruksi berulang"
+        }
+      ],
+      "correct_answer": {
+        "Flowchart": "Diagram alir visual algoritma",
+        "Pseudocode": "Notasi teks logika terstruktur",
+        "Looping": "Menjalankan instruksi berulang"
+      },
+      "fact_explanation": "Flowchart dan pseudocode membantu perancangan algoritma sebelum implementasi kode."
+    },
+    {
+      "id": "q-kka-alg-3",
+      "topic_id": "top-kka-algoritma-pemrograman",
+      "type": "fill_blank",
+      "prompt": "Algoritma yang baik harus bersifat terbatas (finite), jelas, dan mampu mengubah input menjadi ____ yang benar.",
+      "options": [
+        "output",
+        "bias",
+        "sintaks",
+        "server"
+      ],
+      "correct_answer": "output",
+      "fact_explanation": "Setiap algoritma memproses masukan (input) melalui langkah terhingga untuk menghasilkan keluaran (output)."
+    },
+    {
+      "id": "q-kka-sd-1",
+      "topic_id": "top-kka-struktur-data",
+      "type": "matching",
+      "prompt": "Pasangkan struktur data dengan prinsip atau karakteristiknya:",
+      "options": [
+        {
+          "left": "Stack",
+          "right": "Last-In First-Out (LIFO)"
+        },
+        {
+          "left": "Queue",
+          "right": "First-In First-Out (FIFO)"
+        },
+        {
+          "left": "Array",
+          "right": "Akses elemen via indeks O(1)"
+        }
+      ],
+      "correct_answer": {
+        "Stack": "Last-In First-Out (LIFO)",
+        "Queue": "First-In First-Out (FIFO)",
+        "Array": "Akses elemen via indeks O(1)"
+      },
+      "fact_explanation": "Stack seperti tumpukan piring (LIFO), sedangkan Queue seperti antrean loket (FIFO)."
+    },
+    {
+      "id": "q-kka-sd-2",
+      "topic_id": "top-kka-struktur-data",
+      "type": "fill_blank",
+      "prompt": "Struktur data non-linear yang terdiri atas simpul (node) dan sisi (edge) untuk memodelkan peta rute jalan adalah ____.",
+      "options": [
+        "Graph",
+        "Stack",
+        "Queue",
+        "Array"
+      ],
+      "correct_answer": "Graph",
+      "fact_explanation": "Graph memodelkan jaringan relasi kompleks seperti jalan raya dan jejaring sosial."
+    },
+    {
+      "id": "q-kka-sd-3",
+      "topic_id": "top-kka-struktur-data",
+      "type": "fill_blank",
+      "prompt": "Operasi memasukkan elemen baru ke bagian paling atas sebuah Stack disebut ____.",
+      "options": [
+        "Push",
+        "Pop",
+        "Enqueue",
+        "Sort"
+      ],
+      "correct_answer": "Push",
+      "fact_explanation": "Pada Stack, 'push' menambahkan elemen ke puncak tumpukan dan 'pop' mengambilnya kembali."
+    },
+    {
+      "id": "q-kka-ka-1",
+      "topic_id": "top-kka-kecerdasan-artifisial",
+      "type": "fill_blank",
+      "prompt": "Jika data latih sistem Kecerdasan Artifisial tidak seimbang atau berat sebelah, keluaran sistem berisiko mengalami ____.",
+      "options": [
+        "Bias",
+        "Kompresi",
+        "Hashing",
+        "Sorting"
+      ],
+      "correct_answer": "Bias",
+      "fact_explanation": "Kualitas model machine learning bergantung pada representasi dan kebersihan data latih."
+    },
+    {
+      "id": "q-kka-ka-2",
+      "topic_id": "top-kka-kecerdasan-artifisial",
+      "type": "word_bank",
+      "prompt": "Susun empat elemen mata pelajaran Koding & KA dalam panduan Kemendikdasmen:",
+      "options": [
+        "Algoritma Pemrograman",
+        "Analisis Data",
+        "Literasi & Etika KA",
+        "Pemanfaatan KA",
+        "Akuntansi"
+      ],
+      "correct_answer": [
+        "Algoritma Pemrograman",
+        "Analisis Data",
+        "Literasi & Etika KA",
+        "Pemanfaatan KA"
+      ],
+      "fact_explanation": "Kemendikdasmen membagi mata pelajaran Koding dan KA ke dalam 4 elemen utama tersebut."
+    },
+    {
+      "id": "q-kka-ka-3",
+      "topic_id": "top-kka-kecerdasan-artifisial",
+      "type": "fill_blank",
+      "prompt": "Tindakan wajib pelajar sebelum mengutip informasi yang dihasilkan oleh model KA generatif adalah ____.",
+      "options": [
+        "memverifikasi fakta dari sumber primer",
+        "langsung menyalin tanpa memeriksa",
+        "mengunggah kata sandi pribadi",
+        "menghapus nama penulis asli"
+      ],
+      "correct_answer": "memverifikasi fakta dari sumber primer",
+      "fact_explanation": "Model bahasa dapat berhalusinasi sehingga verifikasi fakta dan etika anti-plagiarisme wajib diterapkan."
+    },
+    {
+      "id": "q-mtk-bil-1",
+      "topic_id": "top-mtk-bilangan-pecahan",
+      "type": "fill_blank",
+      "prompt": "Jika sebuah buku seharga Rp80.000 mendapat diskon 15%, maka besar potongan harganya adalah ____.",
+      "options": [
+        "Rp10.000",
+        "Rp12.000",
+        "Rp15.000",
+        "Rp20.000"
+      ],
+      "correct_answer": "Rp12.000",
+      "fact_explanation": "15% × Rp80.000 = (15/100) × 80.000 = Rp12.000."
+    },
+    {
+      "id": "q-mtk-bil-2",
+      "topic_id": "top-mtk-bilangan-pecahan",
+      "type": "fill_blank",
+      "prompt": "Untuk menjumlahkan 1/4 + 1/6, kita menyamakan penyebutnya menggunakan KPK dari 4 dan 6, yaitu ____.",
+      "options": [
+        "10",
+        "12",
+        "18",
+        "24"
+      ],
+      "correct_answer": "12",
+      "fact_explanation": "KPK dari 4 dan 6 adalah 12, sehingga 3/12 + 2/12 = 5/12."
+    },
+    {
+      "id": "q-mtk-bil-3",
+      "topic_id": "top-mtk-bilangan-pecahan",
+      "type": "fill_blank",
+      "prompt": "Pada peta berskala 1 : 100.000, jarak 3 cm pada peta mewakili jarak sebenarnya sejauh ____.",
+      "options": [
+        "300 meter",
+        "3 kilometer",
+        "30 kilometer",
+        "300 kilometer"
+      ],
+      "correct_answer": "3 kilometer",
+      "fact_explanation": "3 × 100.000 cm = 300.000 cm = 3.000 m = 3 km."
+    },
+    {
+      "id": "q-mtk-alj-1",
+      "topic_id": "top-mtk-aljabar-linear",
+      "type": "fill_blank",
+      "prompt": "Nilai x yang memenuhi persamaan linear 2x + 4 = 14 adalah ____.",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "correct_answer": "5",
+      "fact_explanation": "Kurangi kedua ruas dengan 4 menjadi 2x = 10, lalu bagi 2 sehingga x = 5."
+    },
+    {
+      "id": "q-mtk-alj-2",
+      "topic_id": "top-mtk-aljabar-linear",
+      "type": "matching",
+      "prompt": "Pasangkan unsur bentuk aljabar 3x + 5 dengan istilahnya:",
+      "options": [
+        {
+          "left": "3",
+          "right": "Koefisien"
+        },
+        {
+          "left": "x",
+          "right": "Variabel"
+        },
+        {
+          "left": "5",
+          "right": "Konstanta"
+        }
+      ],
+      "correct_answer": {
+        "3": "Koefisien",
+        "5": "Konstanta",
+        "x": "Variabel"
+      },
+      "fact_explanation": "Koefisien mengalikan variabel, sedangkan konstanta adalah bilangan tetap tanpa variabel."
+    },
+    {
+      "id": "q-mtk-alj-3",
+      "topic_id": "top-mtk-aljabar-linear",
+      "type": "fill_blank",
+      "prompt": "Secara geometris, himpunan penyelesaian SPLDV dua garis yang berpotongan pada bidang Kartesius berupa ____.",
+      "options": [
+        "satu titik potong (x, y)",
+        "sebuah lingkaran",
+        "parabola terbuka",
+        "himpunan kosong selalu"
+      ],
+      "correct_answer": "satu titik potong (x, y)",
+      "fact_explanation": "Koordinat titik potong dua garis lurus memenuhi kedua persamaan sekaligus."
+    },
+    {
+      "id": "q-mtk-pyt-1",
+      "topic_id": "top-mtk-pythagoras-trigonometri",
+      "type": "fill_blank",
+      "prompt": "Jika sisi penyiku segitiga siku-siku adalah 6 m dan 8 m, panjang hipotenusanya adalah ____ m.",
+      "options": [
+        "9",
+        "10",
+        "12",
+        "14"
+      ],
+      "correct_answer": "10",
+      "fact_explanation": "Dari a² + b² = c², diperoleh 6² + 8² = 36 + 64 = 100, sehingga c = akar(100) = 10 meter."
+    },
+    {
+      "id": "q-mtk-pyt-2",
+      "topic_id": "top-mtk-pythagoras-trigonometri",
+      "type": "matching",
+      "prompt": "Pasangkan rasio trigonometri segitiga siku-siku untuk sudut lancip θ:",
+      "options": [
+        {
+          "left": "sin θ",
+          "right": "Sisi depan / hipotenusa"
+        },
+        {
+          "left": "cos θ",
+          "right": "Sisi samping / hipotenusa"
+        },
+        {
+          "left": "tan θ",
+          "right": "Sisi depan / sisi samping"
+        }
+      ],
+      "correct_answer": {
+        "sin θ": "Sisi depan / hipotenusa",
+        "cos θ": "Sisi samping / hipotenusa",
+        "tan θ": "Sisi depan / sisi samping"
+      },
+      "fact_explanation": "Rasio sinus, kosinus, dan tangen berlaku pada segitiga siku-siku."
+    },
+    {
+      "id": "q-mtk-pyt-3",
+      "topic_id": "top-mtk-pythagoras-trigonometri",
+      "type": "fill_blank",
+      "prompt": "Identitas trigonometri dasar yang diturunkan langsung dari Teorema Pythagoras adalah ____.",
+      "options": [
+        "sin²θ + cos²θ = 1",
+        "sin θ + cos θ = 1",
+        "tan θ = cos θ / sin θ",
+        "a + b = c"
+      ],
+      "correct_answer": "sin²θ + cos²θ = 1",
+      "fact_explanation": "Karena (depan/miring)² + (samping/miring)² = (miring²)/(miring²) = 1."
+    },
+    {
+      "id": "q-mtk-kal-1",
+      "topic_id": "top-mtk-statistika-kalkulus",
+      "type": "matching",
+      "prompt": "Pasangkan ukuran pemusatan data dalam statistika dengan maknanya:",
+      "options": [
+        {
+          "left": "Mean",
+          "right": "Rata-rata jumlah dibagi banyak data"
+        },
+        {
+          "left": "Median",
+          "right": "Nilai tengah data terurut"
+        },
+        {
+          "left": "Modus",
+          "right": "Nilai yang paling sering muncul"
+        }
+      ],
+      "correct_answer": {
+        "Mean": "Rata-rata jumlah dibagi banyak data",
+        "Median": "Nilai tengah data terurut",
+        "Modus": "Nilai yang paling sering muncul"
+      },
+      "fact_explanation": "Mean, median, dan modus adalah tiga ukuran pemusatan data utama."
+    },
+    {
+      "id": "q-mtk-kal-2",
+      "topic_id": "top-mtk-statistika-kalkulus",
+      "type": "fill_blank",
+      "prompt": "Turunan pertama dari fungsi f(x) = x³ adalah f'(x) = ____.",
+      "options": [
+        "3x²",
+        "x²",
+        "3x",
+        "x⁴/4"
+      ],
+      "correct_answer": "3x²",
+      "fact_explanation": "Menggunakan aturan pangkat turunan f'(x) = n·xⁿ⁻¹, untuk n = 3 diperoleh 3x²."
+    },
+    {
+      "id": "q-mtk-kal-3",
+      "topic_id": "top-mtk-statistika-kalkulus",
+      "type": "fill_blank",
+      "prompt": "Nilai peluang P(A) dari suatu kejadian selalu berada pada rentang ____.",
+      "options": [
+        "0 hingga 1",
+        "-1 hingga 1",
+        "1 hingga 100",
+        "0 hingga tak terhingga"
+      ],
+      "correct_answer": "0 hingga 1",
+      "fact_explanation": "Peluang 0 berarti kejadian mustahil, sedangkan 1 berarti kejadian pasti terjadi."
+    },
+    {
+      "id": "q-fis-new-1",
+      "topic_id": "top-fis-hukum-newton",
+      "type": "fill_blank",
+      "prompt": "Sebuah benda bermassa 4 kg diberi resultan gaya 20 N. Berdasarkan Hukum II Newton, percepatannya adalah ____ m/s².",
+      "options": [
+        "4",
+        "5",
+        "16",
+        "80"
+      ],
+      "correct_answer": "5",
+      "fact_explanation": "Dari F = m · a, diperoleh a = F / m = 20 / 4 = 5 m/s²."
+    },
+    {
+      "id": "q-fis-new-2",
+      "topic_id": "top-fis-hukum-newton",
+      "type": "matching",
+      "prompt": "Pasangkan ketiga Hukum Gerak Newton dengan konsep utamanya:",
+      "options": [
+        {
+          "left": "Hukum I Newton",
+          "right": "Inersia saat resultan gaya nol"
+        },
+        {
+          "left": "Hukum II Newton",
+          "right": "Percepatan sebanding gaya (F=ma)"
+        },
+        {
+          "left": "Hukum III Newton",
+          "right": "Pasangan gaya aksi-reaksi"
+        }
+      ],
+      "correct_answer": {
+        "Hukum I Newton": "Inersia saat resultan gaya nol",
+        "Hukum II Newton": "Percepatan sebanding gaya (F=ma)",
+        "Hukum III Newton": "Pasangan gaya aksi-reaksi"
+      },
+      "fact_explanation": "Ketiga hukum ini menjadi dasar mekanika klasik dalam Principia (1687)."
+    },
+    {
+      "id": "q-fis-new-3",
+      "topic_id": "top-fis-hukum-newton",
+      "type": "fill_blank",
+      "prompt": "Pasangan gaya aksi dan reaksi menurut Hukum III Newton selalu bekerja pada ____.",
+      "options": [
+        "dua benda yang berbeda",
+        "satu benda yang sama",
+        "arah yang searah",
+        "massa yang harus sama"
+      ],
+      "correct_answer": "dua benda yang berbeda",
+      "fact_explanation": "Gaya aksi dan reaksi sama besar berlawanan arah, tetapi bekerja pada dua benda berinteraksi yang berbeda."
+    },
+    {
+      "id": "q-fis-ter-1",
+      "topic_id": "top-fis-termodinamika",
+      "type": "fill_blank",
+      "prompt": "Perpindahan kalor dari Matahari ke Bumi melalui ruang hampa terjadi secara ____.",
+      "options": [
+        "Radiasi",
+        "Konduksi",
+        "Konveksi",
+        "Adveksi"
+      ],
+      "correct_answer": "Radiasi",
+      "fact_explanation": "Radiasi memancarkan energi melalui gelombang elektromagnetik tanpa membutuhkan medium perantara."
+    },
+    {
+      "id": "q-fis-ter-2",
+      "topic_id": "top-fis-termodinamika",
+      "type": "fill_blank",
+      "prompt": "Suhu air sebesar 27 °C jika dikonversi ke skala SI Kelvin bernilai sekitar ____ K.",
+      "options": [
+        "246 K",
+        "273 K",
+        "300 K",
+        "373 K"
+      ],
+      "correct_answer": "300 K",
+      "fact_explanation": "Konversi Celcius ke Kelvin adalah T(K) = t(°C) + 273,15 ≈ 27 + 273 = 300 K."
+    },
+    {
+      "id": "q-fis-ter-3",
+      "topic_id": "top-fis-termodinamika",
+      "type": "fill_blank",
+      "prompt": "Persamaan ΔU = Q - W merupakan rumusan matematis dari ____.",
+      "options": [
+        "Hukum I Termodinamika",
+        "Hukum II Newton",
+        "Hukum Ohm",
+        "Hukum Lavoisier"
+      ],
+      "correct_answer": "Hukum I Termodinamika",
+      "fact_explanation": "Hukum I Termodinamika menyatakan kekekalan energi: perubahan energi dalam sama dengan kalor masuk dikurangi usaha."
+    },
+    {
+      "id": "q-fis-lis-1",
+      "topic_id": "top-fis-listrik-gelombang",
+      "type": "fill_blank",
+      "prompt": "Sebuah resistor 6 Ohm dialiri arus listrik 2 Ampere. Menurut Hukum Ohm, tegangannya adalah ____ Volt.",
+      "options": [
+        "3",
+        "4",
+        "8",
+        "12"
+      ],
+      "correct_answer": "12",
+      "fact_explanation": "Berdasarkan Hukum Ohm V = I · R, diperoleh V = 2 A × 6 Ω = 12 Volt."
+    },
+    {
+      "id": "q-fis-lis-2",
+      "topic_id": "top-fis-listrik-gelombang",
+      "type": "word_bank",
+      "prompt": "Urutkan gelombang elektromagnetik dari frekuensi paling rendah ke paling tinggi:",
+      "options": [
+        "Gelombang Radio",
+        "Inframerah",
+        "Cahaya Tampak",
+        "Sinar-X",
+        "Bunyi"
+      ],
+      "correct_answer": [
+        "Gelombang Radio",
+        "Inframerah",
+        "Cahaya Tampak",
+        "Sinar-X"
+      ],
+      "fact_explanation": "Urutan frekuensi naik: radio -> mikro -> inframerah -> cahaya tampak -> UV -> sinar-X -> gamma (bunyi bukan gelombang EM)."
+    },
+    {
+      "id": "q-fis-lis-3",
+      "topic_id": "top-fis-listrik-gelombang",
+      "type": "fill_blank",
+      "prompt": "Pada rangkaian listrik paralel, besaran yang bernilai sama di setiap cabang adalah ____.",
+      "options": [
+        "Tegangan (beda potensial)",
+        "Hambatan selalu",
+        "Kuat arus selalu",
+        "Daya selalu"
+      ],
+      "correct_answer": "Tegangan (beda potensial)",
+      "fact_explanation": "Rangkaian paralel membagi arus ke cabang, sementara beda potensial antarcabang sama besar."
+    },
+    {
+      "id": "q-kim-ato-1",
+      "topic_id": "top-kim-struktur-atom",
+      "type": "matching",
+      "prompt": "Pasangkan partikel subatom dengan muatan listriknya:",
+      "options": [
+        {
+          "left": "Proton",
+          "right": "Bermuatan positif (+)"
+        },
+        {
+          "left": "Neutron",
+          "right": "Tidak bermuatan (netral)"
+        },
+        {
+          "left": "Elektron",
+          "right": "Bermuatan negatif (-)"
+        }
+      ],
+      "correct_answer": {
+        "Proton": "Bermuatan positif (+)",
+        "Neutron": "Tidak bermuatan (netral)",
+        "Elektron": "Bermuatan negatif (-)"
+      },
+      "fact_explanation": "Proton dan neutron berada di inti atom, sedangkan elektron berada di kulit atom."
+    },
+    {
+      "id": "q-kim-ato-2",
+      "topic_id": "top-kim-struktur-atom",
+      "type": "fill_blank",
+      "prompt": "Atom-atom dari unsur yang sama (nomor atom sama) tetapi memiliki jumlah neutron berbeda disebut ____.",
+      "options": [
+        "Isotop",
+        "Isobar",
+        "Isomer",
+        "Kation"
+      ],
+      "correct_answer": "Isotop",
+      "fact_explanation": "Contoh isotop adalah Karbon-12 (6 proton, 6 neutron) dan Karbon-14 (6 proton, 8 neutron)."
+    },
+    {
+      "id": "q-kim-ato-3",
+      "topic_id": "top-kim-struktur-atom",
+      "type": "fill_blank",
+      "prompt": "Elektron yang berada di kulit terluar dan berperan dalam pembentukan ikatan kimia disebut ____.",
+      "options": [
+        "Elektron valensi",
+        "Nomor massa",
+        "Proton inti",
+        "Isotop"
+      ],
+      "correct_answer": "Elektron valensi",
+      "fact_explanation": "Unsur dalam satu golongan Tabel Periodik memiliki kesamaan jumlah elektron valensi."
+    },
+    {
+      "id": "q-kim-sto-1",
+      "topic_id": "top-kim-ikatan-stoikiometri",
+      "type": "fill_blank",
+      "prompt": "Ikatan kimia yang terbentuk melalui pemakaian bersama pasangan elektron antarunsur nonlogam disebut ikatan ____.",
+      "options": [
+        "Kovalen",
+        "Ion",
+        "Logam",
+        "Hidrogen"
+      ],
+      "correct_answer": "Kovalen",
+      "fact_explanation": "Ikatan ion melibatkan serah-terima elektron, sedangkan ikatan kovalen berbagi pasangan elektron."
+    },
+    {
+      "id": "q-kim-sto-2",
+      "topic_id": "top-kim-ikatan-stoikiometri",
+      "type": "fill_blank",
+      "prompt": "Satu mol zat mengandung partikel sejumlah tetapan Avogadro, yaitu sekitar ____ partikel.",
+      "options": [
+        "6,022 × 10²³",
+        "3,00 × 10⁸",
+        "9,81 × 10²",
+        "1,60 × 10⁻¹⁹"
+      ],
+      "correct_answer": "6,022 × 10²³",
+      "fact_explanation": "Tetapan Avogadro (N_A ≈ 6,022 × 10²³ mol⁻¹) menghubungkan skala mikroskopik partikel dengan skala makroskopik mol."
+    },
+    {
+      "id": "q-kim-sto-3",
+      "topic_id": "top-kim-ikatan-stoikiometri",
+      "type": "fill_blank",
+      "prompt": "Hukum Kekekalan Massa pada sistem tertutup yang melandasi penyetaraan reaksi kimia dikemukakan oleh ____.",
+      "options": [
+        "Antoine Lavoisier",
+        "Georg Ohm",
+        "Isaac Newton",
+        "Dmitri Mendeleev"
+      ],
+      "correct_answer": "Antoine Lavoisier",
+      "fact_explanation": "Lavoisier membuktikan massa total zat sebelum dan sesudah reaksi dalam wadah tertutup tetap sama."
+    },
+    {
+      "id": "q-kim-ph-1",
+      "topic_id": "top-kim-asam-basa-organik",
+      "type": "fill_blank",
+      "prompt": "Pada suhu 25 °C, suatu larutan bersifat basa apabila memiliki nilai pH ____.",
+      "options": [
+        "lebih dari 7",
+        "kurang dari 7",
+        "tepat 7",
+        "selalu 0"
+      ],
+      "correct_answer": "lebih dari 7",
+      "fact_explanation": "Pada 25 °C: pH < 7 bersifat asam, pH = 7 netral, dan pH > 7 bersifat basa."
+    },
+    {
+      "id": "q-kim-ph-2",
+      "topic_id": "top-kim-asam-basa-organik",
+      "type": "matching",
+      "prompt": "Pasangkan golongan hidrokarbon dengan jenis ikatan karbonnya:",
+      "options": [
+        {
+          "left": "Alkana (CₙH₂ₙ₊₂)",
+          "right": "Ikatan tunggal C–C"
+        },
+        {
+          "left": "Alkena (CₙH₂ₙ)",
+          "right": "Ikatan rangkap dua C=C"
+        },
+        {
+          "left": "Alkuna (CₙH₂ₙ₋₂)",
+          "right": "Ikatan rangkap tiga C≡C"
+        }
+      ],
+      "correct_answer": {
+        "Alkana (CₙH₂ₙ₊₂)": "Ikatan tunggal C–C",
+        "Alkena (CₙH₂ₙ)": "Ikatan rangkap dua C=C",
+        "Alkuna (CₙH₂ₙ₋₂)": "Ikatan rangkap tiga C≡C"
+      },
+      "fact_explanation": "Ketiga deret homolog hidrokarbon dibedakan oleh jenis ikatan antaratom karbonnya."
+    },
+    {
+      "id": "q-kim-ph-3",
+      "topic_id": "top-kim-asam-basa-organik",
+      "type": "word_bank",
+      "prompt": "Susun hasil utama dari reaksi netralisasi antara asam dan basa:",
+      "options": [
+        "Garam",
+        "dan",
+        "air",
+        "karbon dioksida"
+      ],
+      "correct_answer": [
+        "Garam",
+        "dan",
+        "air"
+      ],
+      "fact_explanation": "Reaksi netralisasi antara asam (H⁺) dan basa (OH⁻) membentuk garam serta molekul air (H2O)."
+    },
+    {
+      "id": "q-bio-fot-1",
+      "topic_id": "top-bio-fotosintesis-ekosistem",
+      "type": "word_bank",
+      "prompt": "Susun dua hasil utama proses fotosintesis pada tumbuhan hijau:",
+      "options": [
+        "Glukosa",
+        "dan",
+        "oksigen",
+        "karbon dioksida",
+        "nitrogen"
+      ],
+      "correct_answer": [
+        "Glukosa",
+        "dan",
+        "oksigen"
+      ],
+      "fact_explanation": "Fotosintesis mengubah air dan karbon dioksida dengan cahaya matahari menjadi glukosa (C6H12O6) dan gas oksigen (O2)."
+    },
+    {
+      "id": "q-bio-fot-2",
+      "topic_id": "top-bio-fotosintesis-ekosistem",
+      "type": "fill_blank",
+      "prompt": "Tahap reaksi terang fotosintesis yang memecah molekul air dan melepaskan oksigen berlangsung di ____.",
+      "options": [
+        "Membran tilakoid",
+        "Mitokondria",
+        "Ribosom",
+        "Vakuola"
+      ],
+      "correct_answer": "Membran tilakoid",
+      "fact_explanation": "Membran tilakoid dalam kloroplas mengandung klorofil untuk reaksi terang, sedangkan Siklus Calvin berlangsung di stroma."
+    },
+    {
+      "id": "q-bio-fot-3",
+      "topic_id": "top-bio-fotosintesis-ekosistem",
+      "type": "fill_blank",
+      "prompt": "Dalam rantai makanan, organisme yang mampu membuat makanan sendiri melalui fotosintesis disebut ____.",
+      "options": [
+        "Produsen (autotrof)",
+        "Konsumen puncak",
+        "Dekomposer",
+        "Herbivor"
+      ],
+      "correct_answer": "Produsen (autotrof)",
+      "fact_explanation": "Tumbuhan hijau merupakan produsen yang menjadi dasar aliran energi ekosistem."
+    },
+    {
+      "id": "q-bio-sel-1",
+      "topic_id": "top-bio-sel-organ-manusia",
+      "type": "matching",
+      "prompt": "Pasangkan organel sel eukariotik dengan fungsi utamanya:",
+      "options": [
+        {
+          "left": "Mitokondria",
+          "right": "Menghasilkan energi ATP"
+        },
+        {
+          "left": "Ribosom",
+          "right": "Sintesis protein"
+        },
+        {
+          "left": "Nukleus",
+          "right": "Menyimpan DNA & mengendalikan sel"
+        }
+      ],
+      "correct_answer": {
+        "Mitokondria": "Menghasilkan energi ATP",
+        "Ribosom": "Sintesis protein",
+        "Nukleus": "Menyimpan DNA & mengendalikan sel"
+      },
+      "fact_explanation": "Setiap organel memiliki fungsi spesifik yang menopang kehidupan sel."
+    },
+    {
+      "id": "q-bio-sel-2",
+      "topic_id": "top-bio-sel-organ-manusia",
+      "type": "fill_blank",
+      "prompt": "Pertukaran gas oksigen dan karbon dioksida antara paru-paru dan kapiler darah berlangsung di ____.",
+      "options": [
+        "Alveolus",
+        "Trakea",
+        "Laring",
+        "Bronkus"
+      ],
+      "correct_answer": "Alveolus",
+      "fact_explanation": "Dinding alveolus yang sangat tipis dan dikelilingi kapiler memungkinkan difusi O2 dan CO2 secara efisien."
+    },
+    {
+      "id": "q-bio-sel-3",
+      "topic_id": "top-bio-sel-organ-manusia",
+      "type": "fill_blank",
+      "prompt": "Perbedaan utama sel prokariotik (seperti bakteri) dibandingkan sel eukariotik adalah ____.",
+      "options": [
+        "tidak memiliki membran inti sel",
+        "memiliki kloroplas ganda",
+        "tidak memiliki materi genetik",
+        "selalu berukuran lebih besar"
+      ],
+      "correct_answer": "tidak memiliki membran inti sel",
+      "fact_explanation": "Sel prokariotik menyimpan DNA di daerah nukleoid tanpa selubung membran inti."
+    },
+    {
+      "id": "q-bio-dna-1",
+      "topic_id": "top-bio-genetika-dna",
+      "type": "fill_blank",
+      "prompt": "Pada struktur untai ganda DNA, basa nitrogen Adenin (A) selalu berpasangan secara komplementer dengan ____.",
+      "options": [
+        "Timin (T)",
+        "Urasil (U)",
+        "Guanin (G)",
+        "Sitosin (C)"
+      ],
+      "correct_answer": "Timin (T)",
+      "fact_explanation": "Aturan pasangan basa DNA adalah A–T dan G–C; basa Urasil (U) menggantikan Timin pada molekul RNA."
+    },
+    {
+      "id": "q-bio-dna-2",
+      "topic_id": "top-bio-genetika-dna",
+      "type": "matching",
+      "prompt": "Pasangkan proses sintesis protein dengan lokasi atau perannya:",
+      "options": [
+        {
+          "left": "Transkripsi",
+          "right": "Menyalin DNA menjadi mRNA di nukleus"
+        },
+        {
+          "left": "Translasi",
+          "right": "Penerjemahan kodon mRNA di ribosom"
+        },
+        {
+          "left": "Hukum I Mendel",
+          "right": "Segregasi bebas pasangan alel"
+        }
+      ],
+      "correct_answer": {
+        "Transkripsi": "Menyalin DNA menjadi mRNA di nukleus",
+        "Translasi": "Penerjemahan kodon mRNA di ribosom",
+        "Hukum I Mendel": "Segregasi bebas pasangan alel"
+      },
+      "fact_explanation": "Alur dogma sentral biologi molekuler berlangsung dari DNA -> mRNA (transkripsi) -> Protein (translasi)."
+    },
+    {
+      "id": "q-bio-dna-3",
+      "topic_id": "top-bio-genetika-dna",
+      "type": "word_bank",
+      "prompt": "Urutkan alur Dogma Sentral biologi molekuler pada sintesis protein:",
+      "options": [
+        "DNA",
+        "mRNA",
+        "Protein",
+        "Klorofil"
+      ],
+      "correct_answer": [
+        "DNA",
+        "mRNA",
+        "Protein"
+      ],
+      "fact_explanation": "Informasi genetik di DNA ditranskripsi menjadi mRNA lalu ditranslasi menjadi rantai protein."
+    },
+    {
+      "id": "q-bio-tat-1",
+      "topic_id": "top-bio-tata-surya",
+      "type": "fill_blank",
+      "prompt": "Pada tahun 2006, International Astronomical Union (IAU) menetapkan Pluto sebagai ____.",
+      "options": [
+        "Planet kerdil (dwarf planet)",
+        "Planet terestrial",
+        "Satelit Jupiter",
+        "Bintang katai"
+      ],
+      "correct_answer": "Planet kerdil (dwarf planet)",
+      "fact_explanation": "Sejak Agustus 2006, Tata Surya memiliki 8 planet utama dan Pluto diklasifikasikan sebagai planet kerdil."
+    },
+    {
+      "id": "q-bio-tat-2",
+      "topic_id": "top-bio-tata-surya",
+      "type": "word_bank",
+      "prompt": "Urutkan empat planet terestrial (dalam) dari yang paling dekat dengan Matahari:",
+      "options": [
+        "Merkurius",
+        "Venus",
+        "Bumi",
+        "Mars",
+        "Jupiter"
+      ],
+      "correct_answer": [
+        "Merkurius",
+        "Venus",
+        "Bumi",
+        "Mars"
+      ],
+      "fact_explanation": "Empat planet berbatu terdekat dari Matahari adalah Merkurius, Venus, Bumi, dan Mars."
+    },
+    {
+      "id": "q-bio-tat-3",
+      "topic_id": "top-bio-tata-surya",
+      "type": "fill_blank",
+      "prompt": "Gerhana Matahari terjadi ketika posisi benda langit secara berurutan adalah ____.",
+      "options": [
+        "Matahari – Bulan – Bumi",
+        "Matahari – Bumi – Bulan",
+        "Bulan – Matahari – Bumi",
+        "Bumi – Matahari – Mars"
+      ],
+      "correct_answer": "Matahari – Bulan – Bumi",
+      "fact_explanation": "Saat Bulan berada di antara Matahari dan Bumi, bayangan Bulan menutupi cahaya Matahari ke sebagian Bumi."
+    },
+    {
+      "id": "q-geo-lem-1",
+      "topic_id": "top-geo-lempeng-tektonik",
+      "type": "matching",
+      "prompt": "Pasangkan jenis batas lempeng tektonik dengan gerakannya:",
+      "options": [
+        {
+          "left": "Konvergen",
+          "right": "Lempeng saling bertumbukan"
+        },
+        {
+          "left": "Divergen",
+          "right": "Lempeng saling menjauh"
+        },
+        {
+          "left": "Transform",
+          "right": "Lempeng bergesekan mendatar"
+        }
+      ],
+      "correct_answer": {
+        "Konvergen": "Lempeng saling bertumbukan",
+        "Divergen": "Lempeng saling menjauh",
+        "Transform": "Lempeng bergesekan mendatar"
+      },
+      "fact_explanation": "Pergerakan tiga batas lempeng ini membentuk palung, pegunungan, dan zona sesar aktif."
+    },
+    {
+      "id": "q-geo-lem-2",
+      "topic_id": "top-geo-lempeng-tektonik",
+      "type": "word_bank",
+      "prompt": "Susun tiga lempeng tektonik utama dunia yang bertemu di wilayah Indonesia:",
+      "options": [
+        "Eurasia",
+        "Indo-Australia",
+        "Pasifik",
+        "Antartika"
+      ],
+      "correct_answer": [
+        "Eurasia",
+        "Indo-Australia",
+        "Pasifik"
+      ],
+      "fact_explanation": "Pertemuan Eurasia, Indo-Australia, dan Pasifik menyebabkan tingginya aktivitas vulkanik dan tektonik di Indonesia."
+    },
+    {
+      "id": "q-geo-lem-3",
+      "topic_id": "top-geo-lempeng-tektonik",
+      "type": "fill_blank",
+      "prompt": "Lapisan batuan terluar Bumi yang kaku dan terpecah menjadi lempeng-lempeng tektonik disebut ____.",
+      "options": [
+        "Litosfer",
+        "Troposfer",
+        "Ionosfer",
+        "Hidrosfer"
+      ],
+      "correct_answer": "Litosfer",
+      "fact_explanation": "Lempeng litosfer bergerak di atas lapisan astenosfer akibat arus konveksi mantel."
+    },
+    {
+      "id": "q-geo-atm-1",
+      "topic_id": "top-geo-atmosfer-hidrologi",
+      "type": "word_bank",
+      "prompt": "Urutkan lapisan atmosfer Bumi dari yang paling dekat dengan permukaan ke luar angkasa:",
+      "options": [
+        "Troposfer",
+        "Stratosfer",
+        "Mesosfer",
+        "Termosfer"
+      ],
+      "correct_answer": [
+        "Troposfer",
+        "Stratosfer",
+        "Mesosfer",
+        "Termosfer"
+      ],
+      "fact_explanation": "Urutan dari bawah ke atas adalah Troposfer, Stratosfer (ozon), Mesosfer, Termosfer, lalu Eksosfer."
+    },
+    {
+      "id": "q-geo-atm-2",
+      "topic_id": "top-geo-atmosfer-hidrologi",
+      "type": "fill_blank",
+      "prompt": "Lapisan ozon (O3) yang menyerap sebagian besar radiasi ultraviolet Matahari berada di lapisan ____.",
+      "options": [
+        "Stratosfer",
+        "Troposfer",
+        "Mesosfer",
+        "Eksosfer"
+      ],
+      "correct_answer": "Stratosfer",
+      "fact_explanation": "Konsentrasi gas ozon tertinggi terletak di lapisan Stratosfer pada ketinggian sekitar 15–35 km."
+    },
+    {
+      "id": "q-geo-atm-3",
+      "topic_id": "top-geo-atmosfer-hidrologi",
+      "type": "fill_blank",
+      "prompt": "Dalam siklus hidrologi, proses pengembunan uap air menjadi titik-titik air pembentuk awan disebut ____.",
+      "options": [
+        "Kondensasi",
+        "Evaporasi",
+        "Infiltrasi",
+        "Presipitasi"
+      ],
+      "correct_answer": "Kondensasi",
+      "fact_explanation": "Uap air hasil evaporasi mendingin di atmosfer dan mengalami kondensasi menjadi awan sebelum turun sebagai presipitasi."
+    },
+    {
+      "id": "q-geo-sig-1",
+      "topic_id": "top-geo-peta-sig",
+      "type": "matching",
+      "prompt": "Pasangkan model data spasial dalam SIG dengan representasinya:",
+      "options": [
+        {
+          "left": "Data Vektor",
+          "right": "Titik, garis & poligon"
+        },
+        {
+          "left": "Data Raster",
+          "right": "Susunan sel piksel matriks"
+        },
+        {
+          "left": "Legenda Peta",
+          "right": "Keterangan arti simbol peta"
+        }
+      ],
+      "correct_answer": {
+        "Data Vektor": "Titik, garis & poligon",
+        "Data Raster": "Susunan sel piksel matriks",
+        "Legenda Peta": "Keterangan arti simbol peta"
+      },
+      "fact_explanation": "SIG mengolah data vektor dan raster untuk analisis keruangan."
+    },
+    {
+      "id": "q-geo-sig-2",
+      "topic_id": "top-geo-peta-sig",
+      "type": "fill_blank",
+      "prompt": "Pengukuran informasi permukaan Bumi melalui pantulan gelombang elektromagnetik dari satelit atau pesawat tanpa kontak langsung disebut ____.",
+      "options": [
+        "Penginderaan Jauh",
+        "Infiltrasi",
+        "Subduksi",
+        "Stoikiometri"
+      ],
+      "correct_answer": "Penginderaan Jauh",
+      "fact_explanation": "Penginderaan jauh (remote sensing) menghasilkan citra yang dianalisis lebih lanjut dalam SIG."
+    },
+    {
+      "id": "q-geo-sig-3",
+      "topic_id": "top-geo-peta-sig",
+      "type": "fill_blank",
+      "prompt": "Pada data vektor SIG, batas wilayah provinsi atau penggunaan lahan direpresentasikan dalam bentuk ____.",
+      "options": [
+        "Poligon (area)",
+        "Titik tunggal",
+        "Piksel raster",
+        "Garis lintang"
+      ],
+      "correct_answer": "Poligon (area)",
+      "fact_explanation": "Titik mewakili lokasi, garis mewakili jaringan jalan/sungai, dan poligon mewakili area tertutup."
+    },
+    {
+      "id": "q-eko-kel-1",
+      "topic_id": "top-eko-kelangkaan-pasar",
+      "type": "fill_blank",
+      "prompt": "Nilai manfaat dari alternatif terbaik yang harus dikorbankan akibat memilih suatu keputusan ekonomi disebut ____.",
+      "options": [
+        "Biaya peluang (opportunity cost)",
+        "Harga keseimbangan",
+        "Inflasi inti",
+        "Ekuitas modal"
+      ],
+      "correct_answer": "Biaya peluang (opportunity cost)",
+      "fact_explanation": "Kelangkaan memaksa manusia menentukan pilihan dan menanggung biaya peluang atas alternatif yang dilepas."
+    },
+    {
+      "id": "q-eko-kel-2",
+      "topic_id": "top-eko-kelangkaan-pasar",
+      "type": "fill_blank",
+      "prompt": "Menurut Hukum Permintaan (ceteris paribus), apabila harga suatu barang naik, maka jumlah barang yang diminta konsumen akan ____.",
+      "options": [
+        "turun",
+        "naik",
+        "selalu tetap",
+        "menjadi nol selalu"
+      ],
+      "correct_answer": "turun",
+      "fact_explanation": "Hukum permintaan menunjukkan hubungan negatif (berbanding terbalik) antara harga dan kuantitas diminta."
+    },
+    {
+      "id": "q-eko-kel-3",
+      "topic_id": "top-eko-kelangkaan-pasar",
+      "type": "matching",
+      "prompt": "Pasangkan konsep mekanisme pasar dengan artinya:",
+      "options": [
+        {
+          "left": "Ceteris paribus",
+          "right": "Faktor lain dianggap tetap"
+        },
+        {
+          "left": "Harga keseimbangan",
+          "right": "Perpotongan kurva demand & supply"
+        },
+        {
+          "left": "Kelangkaan",
+          "right": "Kebutuhan tak terbatas, sumber terbatas"
+        }
+      ],
+      "correct_answer": {
+        "Ceteris paribus": "Faktor lain dianggap tetap",
+        "Harga keseimbangan": "Perpotongan kurva demand & supply",
+        "Kelangkaan": "Kebutuhan tak terbatas, sumber terbatas"
+      },
+      "fact_explanation": "Ketiga konsep ini adalah dasar ilmu ekonomi mikro."
+    },
+    {
+      "id": "q-eko-mak-1",
+      "topic_id": "top-eko-makro-moneter",
+      "type": "fill_blank",
+      "prompt": "Lembaga negara independen di Indonesia yang menetapkan kebijakan moneter dan menjaga kestabilan nilai rupiah adalah ____.",
+      "options": [
+        "Bank Indonesia",
+        "Mahkamah Konstitusi",
+        "Badan Bahasa",
+        "Otoritas Pelabuhan"
+      ],
+      "correct_answer": "Bank Indonesia",
+      "fact_explanation": "Bank Indonesia bertugas mencapai dan memelihara kestabilan nilai rupiah melalui kebijakan moneter."
+    },
+    {
+      "id": "q-eko-mak-2",
+      "topic_id": "top-eko-makro-moneter",
+      "type": "fill_blank",
+      "prompt": "Kenaikan harga barang dan jasa secara umum dan terus-menerus dalam jangka waktu tertentu disebut ____.",
+      "options": [
+        "Inflasi",
+        "Deflasi",
+        "Equilibrium",
+        "Resesi"
+      ],
+      "correct_answer": "Inflasi",
+      "fact_explanation": "Inflasi menggerus daya beli uang jika laju kenaikan harga lebih tinggi daripada kenaikan pendapatan."
+    },
+    {
+      "id": "q-eko-mak-3",
+      "topic_id": "top-eko-makro-moneter",
+      "type": "fill_blank",
+      "prompt": "Untuk meredam inflasi yang terlalu tinggi, bank sentral menerapkan kebijakan moneter kontraktif dengan cara ____.",
+      "options": [
+        "menaikkan suku bunga acuan",
+        "mencetak uang sebanyak-banyaknya",
+        "menghapus pajak impor",
+        "menurunkan cadangan wajib bank"
+      ],
+      "correct_answer": "menaikkan suku bunga acuan",
+      "fact_explanation": "Kenaikan suku bunga mendorong masyarakat menabung dan mengerem kelebihan uang beredar."
+    },
+    {
+      "id": "q-eko-aku-1",
+      "topic_id": "top-eko-akuntansi-keuangan",
+      "type": "word_bank",
+      "prompt": "Susun Persamaan Dasar Akuntansi yang selalu seimbang:",
+      "options": [
+        "Aset =",
+        "Liabilitas",
+        "+",
+        "Ekuitas",
+        "Inflasi"
+      ],
+      "correct_answer": [
+        "Aset =",
+        "Liabilitas",
+        "+",
+        "Ekuitas"
+      ],
+      "fact_explanation": "Seluruh harta perusahaan (Aset) berasal dari kewajiban kepada pihak luar (Liabilitas) dan modal pemilik (Ekuitas)."
+    },
+    {
+      "id": "q-eko-aku-2",
+      "topic_id": "top-eko-akuntansi-keuangan",
+      "type": "matching",
+      "prompt": "Pasangkan laporan keuangan dengan isinya:",
+      "options": [
+        {
+          "left": "Neraca",
+          "right": "Posisi aset, utang & modal"
+        },
+        {
+          "left": "Laba Rugi",
+          "right": "Pendapatan dikurangi beban"
+        },
+        {
+          "left": "Arus Kas",
+          "right": "Aliran uang masuk dan keluar"
+        }
+      ],
+      "correct_answer": {
+        "Neraca": "Posisi aset, utang & modal",
+        "Laba Rugi": "Pendapatan dikurangi beban",
+        "Arus Kas": "Aliran uang masuk dan keluar"
+      },
+      "fact_explanation": "Tiga laporan keuangan pokok tersebut saling melengkapi dalam mengevaluasi kesehatan usaha."
+    },
+    {
+      "id": "q-eko-aku-3",
+      "topic_id": "top-eko-akuntansi-keuangan",
+      "type": "fill_blank",
+      "prompt": "Sebelum memilih produk investasi di Indonesia, masyarakat perlu memeriksa legalitas lembaganya melalui otoritas resmi ____.",
+      "options": [
+        "OJK (Otoritas Jasa Keuangan)",
+        "BPUPKI",
+        "PPKI",
+        "UNESCO"
+      ],
+      "correct_answer": "OJK (Otoritas Jasa Keuangan)",
+      "fact_explanation": "OJK mengawasi sektor jasa keuangan dan melindungi konsumen dari investasi ilegal."
+    },
+    {
+      "id": "q-pkn-pan-1",
+      "topic_id": "top-pkn-pancasila",
+      "type": "fill_blank",
+      "prompt": "Tanggal pidato Ir. Soekarno yang memperkenalkan nama 'Pancasila' pada sidang BPUPKI tahun 1945 dan diperingati sebagai Hari Lahir Pancasila adalah ____.",
+      "options": [
+        "1 Juni 1945",
+        "22 Juni 1945",
+        "17 Agustus 1945",
+        "18 Agustus 1945"
+      ],
+      "correct_answer": "1 Juni 1945",
+      "fact_explanation": "Pidato Soekarno tanggal 1 Juni 1945 mengemukakan lima prinsip dasar negara dengan nama Pancasila."
+    },
+    {
+      "id": "q-pkn-pan-2",
+      "topic_id": "top-pkn-pancasila",
+      "type": "fill_blank",
+      "prompt": "Rumusan final Pancasila yang tercantum dalam Pembukaan UUD 1945 disahkan oleh PPKI pada tanggal ____.",
+      "options": [
+        "18 Agustus 1945",
+        "1 Juni 1945",
+        "20 Mei 1908",
+        "28 Oktober 1928"
+      ],
+      "correct_answer": "18 Agustus 1945",
+      "fact_explanation": "PPKI mengesahkan UUD 1945 beserta rumusan final Pancasila dengan sila pertama 'Ketuhanan Yang Maha Esa' pada 18 Agustus 1945."
+    },
+    {
+      "id": "q-pkn-pan-3",
+      "topic_id": "top-pkn-pancasila",
+      "type": "matching",
+      "prompt": "Pasangkan sila Pancasila dengan pengamalannya:",
+      "options": [
+        {
+          "left": "Sila Pertama",
+          "right": "Toleransi antarumat beragama"
+        },
+        {
+          "left": "Sila Keempat",
+          "right": "Musyawarah untuk mufakat"
+        },
+        {
+          "left": "Sila Kelima",
+          "right": "Keadilan sosial bagi semua rakyat"
+        }
+      ],
+      "correct_answer": {
+        "Sila Pertama": "Toleransi antarumat beragama",
+        "Sila Keempat": "Musyawarah untuk mufakat",
+        "Sila Kelima": "Keadilan sosial bagi semua rakyat"
+      },
+      "fact_explanation": "Kelima sila Pancasila saling menjiwai dalam kehidupan berbangsa dan bernegara."
+    },
+    {
+      "id": "q-pkn-uud-1",
+      "topic_id": "top-pkn-uud-lembaga",
+      "type": "fill_blank",
+      "prompt": "Lembaga yudikatif di Indonesia yang berwenang menguji undang-undang terhadap UUD NRI Tahun 1945 adalah ____.",
+      "options": [
+        "Mahkamah Konstitusi (MK)",
+        "Badan Pemeriksa Keuangan (BPK)",
+        "Dewan Perwakilan Daerah (DPD)",
+        "Komisi Pemilihan Umum (KPU)"
+      ],
+      "correct_answer": "Mahkamah Konstitusi (MK)",
+      "fact_explanation": "MK dibentuk melalui Amandemen UUD 1945 untuk menjaga konstitusionalitas undang-undang dan memutus sengketa pemilu."
+    },
+    {
+      "id": "q-pkn-uud-2",
+      "topic_id": "top-pkn-uud-lembaga",
+      "type": "matching",
+      "prompt": "Pasangkan cabang kekuasaan di Indonesia dengan lembaganya:",
+      "options": [
+        {
+          "left": "Eksekutif",
+          "right": "Presiden dan Wakil Presiden"
+        },
+        {
+          "left": "Legislatif",
+          "right": "DPR dan DPD"
+        },
+        {
+          "left": "Yudikatif",
+          "right": "Mahkamah Agung & Mahkamah Konstitusi"
+        }
+      ],
+      "correct_answer": {
+        "Eksekutif": "Presiden dan Wakil Presiden",
+        "Legislatif": "DPR dan DPD",
+        "Yudikatif": "Mahkamah Agung & Mahkamah Konstitusi"
+      },
+      "fact_explanation": "Pembagian kekuasaan tersebut menerapkan mekanisme checks and balances."
+    },
+    {
+      "id": "q-pkn-uud-3",
+      "topic_id": "top-pkn-uud-lembaga",
+      "type": "fill_blank",
+      "prompt": "Bagian UUD NRI Tahun 1945 yang disepakati tidak diubah selama empat kali amandemen (1999–2002) adalah ____.",
+      "options": [
+        "Pembukaan UUD 1945",
+        "Pasal tentang Pemilu",
+        "Pasal tentang Kementerian",
+        "Aturan Tambahan"
+      ],
+      "correct_answer": "Pembukaan UUD 1945",
+      "fact_explanation": "Pembukaan UUD 1945 memuat cita-cita proklamasi dan Pancasila sehingga tidak diamandemen."
+    },
+    {
+      "id": "q-pkn-ham-1",
+      "topic_id": "top-pkn-ham-demokrasi",
+      "type": "fill_blank",
+      "prompt": "Deklarasi Universal Hak Asasi Manusia disahkan oleh Majelis Umum PBB pada tanggal ____.",
+      "options": [
+        "10 Desember 1948",
+        "17 Agustus 1945",
+        "24 Oktober 1945",
+        "21 Mei 1998"
+      ],
+      "correct_answer": "10 Desember 1948",
+      "fact_explanation": "Tanggal 10 Desember diperingati sebagai Hari HAM Sedunia merujuk pengesahan Deklarasi Universal HAM PBB tahun 1948."
+    },
+    {
+      "id": "q-pkn-ham-2",
+      "topic_id": "top-pkn-ham-demokrasi",
+      "type": "word_bank",
+      "prompt": "Susun asas penyelenggaraan pemilu yang demokratis di Indonesia:",
+      "options": [
+        "Langsung",
+        "Umum",
+        "Bebas",
+        "Rahasia",
+        "Jujur",
+        "Adil",
+        "Tertutup"
+      ],
+      "correct_answer": [
+        "Langsung",
+        "Umum",
+        "Bebas",
+        "Rahasia",
+        "Jujur",
+        "Adil"
+      ],
+      "fact_explanation": "Asas pemilu di Indonesia dikenal dengan akronim LUBER JURDIL (Langsung, Umum, Bebas, Rahasia, Jujur, dan Adil)."
+    },
+    {
+      "id": "q-pkn-ham-3",
+      "topic_id": "top-pkn-ham-demokrasi",
+      "type": "fill_blank",
+      "prompt": "Dalam Pasal 28J UUD 1945, pelaksanaan hak asasi setiap orang wajib disertai kewajiban untuk ____.",
+      "options": [
+        "menghormati hak asasi orang lain",
+        "mengabaikan peraturan umum",
+        "membatasi pendapat warga",
+        "menolak pemilihan umum"
+      ],
+      "correct_answer": "menghormati hak asasi orang lain",
+      "fact_explanation": "Pasal 28J menegaskan keseimbangan antara kebebasan individu dan kewajiban menghormati hak orang lain."
+    },
+    {
+      "id": "q-sos-int-1",
+      "topic_id": "top-sos-interaksi-norma",
+      "type": "word_bank",
+      "prompt": "Susun dua syarat utama terjadinya interaksi sosial menurut Soerjono Soekanto:",
+      "options": [
+        "Kontak sosial",
+        "dan",
+        "komunikasi",
+        "stratifikasi"
+      ],
+      "correct_answer": [
+        "Kontak sosial",
+        "dan",
+        "komunikasi"
+      ],
+      "fact_explanation": "Tanpa kontak sosial dan komunikasi yang saling dimengerti maknanya, interaksi sosial tidak berlangsung."
+    },
+    {
+      "id": "q-sos-int-2",
+      "topic_id": "top-sos-interaksi-norma",
+      "type": "matching",
+      "prompt": "Pasangkan bentuk interaksi sosial dengan contohnya:",
+      "options": [
+        {
+          "left": "Kerja sama",
+          "right": "Gotong royong membangun jembatan"
+        },
+        {
+          "left": "Akomodasi",
+          "right": "Mediasi untuk meredakan sengketa"
+        },
+        {
+          "left": "Konflik",
+          "right": "Pertentangan terbuka antarpihak"
+        }
+      ],
+      "correct_answer": {
+        "Kerja sama": "Gotong royong membangun jembatan",
+        "Akomodasi": "Mediasi untuk meredakan sengketa",
+        "Konflik": "Pertentangan terbuka antarpihak"
+      },
+      "fact_explanation": "Kerja sama dan akomodasi bersifat asosiatif, sedangkan konflik bersifat disosiatif."
+    },
+    {
+      "id": "q-sos-int-3",
+      "topic_id": "top-sos-interaksi-norma",
+      "type": "fill_blank",
+      "prompt": "Tingkatan norma sosial yang memiliki sanksi paling tegas dan tertulis berupa aturan negara adalah ____.",
+      "options": [
+        "Norma hukum",
+        "Cara (usage)",
+        "Kebiasaan (folkways)",
+        "Mode"
+      ],
+      "correct_answer": "Norma hukum",
+      "fact_explanation": "Norma hukum dikodifikasi resmi oleh negara dan ditegakkan oleh aparat penegak hukum."
+    },
+    {
+      "id": "q-sos-str-1",
+      "topic_id": "top-sos-stratifikasi-perubahan",
+      "type": "fill_blank",
+      "prompt": "Perpindahan posisi sosial seseorang ke jenjang yang lebih tinggi melalui pendidikan dan kerja keras disebut ____.",
+      "options": [
+        "Mobilitas vertikal naik (social climbing)",
+        "Mobilitas horizontal",
+        "Diferensiasi sosial",
+        "Stratifikasi tertutup"
+      ],
+      "correct_answer": "Mobilitas vertikal naik (social climbing)",
+      "fact_explanation": "Kenaikan status sosial dalam sistem stratifikasi terbuka merupakan contoh social climbing."
+    },
+    {
+      "id": "q-sos-str-2",
+      "topic_id": "top-sos-stratifikasi-perubahan",
+      "type": "matching",
+      "prompt": "Pasangkan sifat stratifikasi sosial dengan cirinya:",
+      "options": [
+        {
+          "left": "Stratifikasi Terbuka",
+          "right": "Status bisa berubah lewat usaha"
+        },
+        {
+          "left": "Stratifikasi Tertutup",
+          "right": "Status tetap ditentukan kelahiran"
+        },
+        {
+          "left": "Diferensiasi Sosial",
+          "right": "Pengelompokan setara (horizontal)"
+        }
+      ],
+      "correct_answer": {
+        "Stratifikasi Terbuka": "Status bisa berubah lewat usaha",
+        "Stratifikasi Tertutup": "Status tetap ditentukan kelahiran",
+        "Diferensiasi Sosial": "Pengelompokan setara (horizontal)"
+      },
+      "fact_explanation": "Diferensiasi bersifat horizontal setara, sementara stratifikasi bersifat vertikal bertingkat."
+    },
+    {
+      "id": "q-sos-str-3",
+      "topic_id": "top-sos-stratifikasi-perubahan",
+      "type": "fill_blank",
+      "prompt": "Seseorang berpindah mengajar dari SMA A ke SMA B dengan jabatan guru yang tetap sama. Peristiwa ini termasuk mobilitas ____.",
+      "options": [
+        "Horizontal",
+        "Vertikal naik",
+        "Vertikal turun",
+        "Antargenerasi"
+      ],
+      "correct_answer": "Horizontal",
+      "fact_explanation": "Mobilitas horizontal berpindah posisi pada tingkat derajat sosial yang sederajat."
+    },
+    {
+      "id": "q-inf-ars-1",
+      "topic_id": "top-inf-arsitektur-jaringan",
+      "type": "fill_blank",
+      "prompt": "Dalam sistem bilangan biner komputer, satu byte terdiri atas ____ bit.",
+      "options": [
+        "8",
+        "4",
+        "16",
+        "32"
+      ],
+      "correct_answer": "8",
+      "fact_explanation": "1 byte = 8 bit (2⁸ = 256 kombinasi nilai biner dari 00000000 sampai 11111111)."
+    },
+    {
+      "id": "q-inf-ars-2",
+      "topic_id": "top-inf-arsitektur-jaringan",
+      "type": "matching",
+      "prompt": "Pasangkan komponen arsitektur komputer & jaringan dengan perannya:",
+      "options": [
+        {
+          "left": "ALU",
+          "right": "Operasi aritmetika & logika CPU"
+        },
+        {
+          "left": "DNS",
+          "right": "Menerjemahkan domain ke alamat IP"
+        },
+        {
+          "left": "HTTPS",
+          "right": "Komunikasi web terenkripsi TLS"
+        }
+      ],
+      "correct_answer": {
+        "ALU": "Operasi aritmetika & logika CPU",
+        "DNS": "Menerjemahkan domain ke alamat IP",
+        "HTTPS": "Komunikasi web terenkripsi TLS"
+      },
+      "fact_explanation": "CPU mengolah instruksi biner melalui ALU dan Control Unit, sementara DNS dan HTTPS mengatur layanan web."
+    },
+    {
+      "id": "q-inf-ars-3",
+      "topic_id": "top-inf-arsitektur-jaringan",
+      "type": "fill_blank",
+      "prompt": "Ciri khas Arsitektur Von Neumann (1945) adalah menyimpan instruksi program dan data secara bersama di dalam ____.",
+      "options": [
+        "satu memori utama",
+        "register terpisah di luar komputer",
+        "kabel serat optik saja",
+        "layar monitor"
+      ],
+      "correct_answer": "satu memori utama",
+      "fact_explanation": "Konsep stored-program pada arsitektur Von Neumann memungkinkan komputer menjalankan beragam program dari memori utama."
+    },
+    {
+      "id": "q-inf-sec-1",
+      "topic_id": "top-inf-keamanan-siber",
+      "type": "word_bank",
+      "prompt": "Susun tiga pilar prinsip CIA Triad dalam keamanan informasi:",
+      "options": [
+        "Confidentiality",
+        "Integrity",
+        "Availability",
+        "Latency"
+      ],
+      "correct_answer": [
+        "Confidentiality",
+        "Integrity",
+        "Availability"
+      ],
+      "fact_explanation": "CIA Triad terdiri atas Kerahasiaan (Confidentiality), Keutuhan (Integrity), dan Ketersediaan (Availability)."
+    },
+    {
+      "id": "q-inf-sec-2",
+      "topic_id": "top-inf-keamanan-siber",
+      "type": "matching",
+      "prompt": "Pasangkan istilah keamanan siber dengan penjelasannya:",
+      "options": [
+        {
+          "left": "Enkripsi Simetris",
+          "right": "Satu kunci sama untuk enkripsi & dekripsi"
+        },
+        {
+          "left": "Enkripsi Asimetris",
+          "right": "Pasangan kunci publik dan kunci privat"
+        },
+        {
+          "left": "Fungsi Hash",
+          "right": "Sidik jari data satu arah"
+        }
+      ],
+      "correct_answer": {
+        "Enkripsi Simetris": "Satu kunci sama untuk enkripsi & dekripsi",
+        "Enkripsi Asimetris": "Pasangan kunci publik dan kunci privat",
+        "Fungsi Hash": "Sidik jari data satu arah"
+      },
+      "fact_explanation": "AES adalah contoh enkripsi simetris, RSA adalah enkripsi asimetris, dan SHA-256 adalah fungsi hash."
+    },
+    {
+      "id": "q-inf-sec-3",
+      "topic_id": "top-inf-keamanan-siber",
+      "type": "fill_blank",
+      "prompt": "Upaya penipuan digital menggunakan situs atau pesan palsu untuk mencuri kata sandi korban disebut ____.",
+      "options": [
+        "Phishing",
+        "Hashing",
+        "Compression",
+        "Caching"
+      ],
+      "correct_answer": "Phishing",
+      "fact_explanation": "Selalu verifikasi keaslian alamat domain dan aktifkan autentikasi multifaktor (MFA) untuk mencegah phishing."
+    },
+    {
+      "id": "q-sen-une-1",
+      "topic_id": "top-sen-warisan-unesco",
+      "type": "matching",
+      "prompt": "Pasangkan warisan budaya takbenda Indonesia dengan tahun penetapannya di Daftar Representatif UNESCO:",
+      "options": [
+        {
+          "left": "Wayang",
+          "right": "Tahun 2008"
+        },
+        {
+          "left": "Batik",
+          "right": "Tahun 2009"
+        },
+        {
+          "left": "Gamelan",
+          "right": "Tahun 2021"
+        }
+      ],
+      "correct_answer": {
+        "Wayang": "Tahun 2008",
+        "Batik": "Tahun 2009",
+        "Gamelan": "Tahun 2021"
+      },
+      "fact_explanation": "UNESCO menetapkan Wayang (2008), Batik (2009), Angklung (2010), dan Gamelan (2021) pada Daftar Representatif ICH."
+    },
+    {
+      "id": "q-sen-une-2",
+      "topic_id": "top-sen-warisan-unesco",
+      "type": "fill_blank",
+      "prompt": "Alat musik bambu asal Jawa Barat yang dimainkan secara kolektif dengan cara digoyangkan dan diakui UNESCO pada tahun 2010 adalah ____.",
+      "options": [
+        "Angklung",
+        "Bonang",
+        "Saron",
+        "Kendang"
+      ],
+      "correct_answer": "Angklung",
+      "fact_explanation": "Angklung resmi masuk Daftar Representatif Warisan Budaya Takbenda UNESCO pada tahun 2010."
+    },
+    {
+      "id": "q-sen-une-3",
+      "topic_id": "top-sen-warisan-unesco",
+      "type": "fill_blank",
+      "prompt": "Hari Batik Nasional diperingati setiap tanggal 2 Oktober merujuk pada pengakuan Batik oleh UNESCO pada tahun ____.",
+      "options": [
+        "2009",
+        "2008",
+        "2010",
+        "2021"
+      ],
+      "correct_answer": "2009",
+      "fact_explanation": "UNESCO mengukuhkan Batik Indonesia sebagai Warisan Budaya Takbenda pada 2 Oktober 2009."
+    }
+  ]
+}

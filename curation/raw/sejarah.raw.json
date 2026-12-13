@@ -1,0 +1,1849 @@
+{
+  "version": "2.0.0",
+  "updated_at": "2026-12-13T00:00:00Z",
+  "subjects": [
+    {
+      "id": "sub-sejarah-nusantara",
+      "pillar": "sejarah",
+      "title": "Sejarah Nusantara Kuno",
+      "subtitle": "Prasejarah Sangiran, kerajaan Hindu-Buddha & Kesultanan Islam",
+      "education_levels": [
+        "SD",
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "total_topics": 3
+    },
+    {
+      "id": "sub-sejarah-pergerakan",
+      "pillar": "sejarah",
+      "title": "Kolonialisme, Pergerakan & Kemerdekaan",
+      "subtitle": "VOC, Sumpah Pemuda, Rengasdengklok hingga Proklamasi 1945",
+      "education_levels": [
+        "SD",
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "total_topics": 4
+    },
+    {
+      "id": "sub-sejarah-modern-id",
+      "pillar": "sejarah",
+      "title": "Sejarah Indonesia Modern",
+      "subtitle": "KAA 1955 Bandung, Orde Baru & Era Reformasi 1998",
+      "education_levels": [
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "total_topics": 3
+    },
+    {
+      "id": "sub-sejarah-dunia",
+      "pillar": "sejarah",
+      "title": "Sejarah Dunia",
+      "subtitle": "Peradaban kuno, Renaisans, Revolusi Industri & Perang Dingin",
+      "education_levels": [
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "total_topics": 4
+    }
+  ],
+  "topics": [
+    {
+      "id": "top-sej-prasejarah-indonesia",
+      "subject_id": "sub-sejarah-nusantara",
+      "title": "Manusia Purba & Situs Prasejarah Indonesia",
+      "read_minutes": 5,
+      "education_levels": [
+        "SD",
+        "SMP",
+        "SMA/SMK"
+      ],
+      "summary": "Temuan fosil Homo erectus di Trinil dan Sangiran serta pembabakan zaman batu dan logam di Kepulauan Nusantara.",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Penemuan Fosil Manusia Purba di Jawa",
+          "body": "Kepulauan Indonesia menyimpan bukti penting evolusi manusia purba. Pada tahun 1891, Eugène Dubois menemukan fosil Pithecanthropus erectus (kini diklasifikasikan sebagai Homo erectus) di Trinil, Ngawi, Jawa Timur."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Situs Sangiran sebagai Warisan Dunia",
+          "body": "Situs Sangiran di Sragen dan Karanganyar, Jawa Tengah, diteliti secara intensif oleh G.H.R. von Koenigswald sejak 1934. Karena kekayaan fosil hominini purba dan artefak batu paleolitiknya, Sangiran ditetapkan sebagai Situs Warisan Dunia UNESCO pada tahun 1996."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Pembabakan Zaman Batu",
+          "body": "Kehidupan prasejarah berkembang dari Paleolitikum (berburu dan meramu dengan kapak genggam), Mesolitikum (semi-menetap di gua abris sous roche dan kjokkenmoddinger), hingga Neolitikum ketika manusia mulai bercocok tanam dan menetap memakai kapak persegi serta kapak lonjong."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Tradisi Megalitikum & Zaman Perundagian",
+          "body": "Pada akhir prasejarah muncul tradisi Megalitikum (menhir, dolmen, punden berundak) serta zaman logam atau perundagian dengan teknik cetak perunggu (nekara dan kapak corong) sebelum Nusantara memasuki masa sejarah melalui prasasti abad ke-4/5 Masehi."
+        }
+      ],
+      "timeline": [
+        {
+          "year": "1891",
+          "event": "Eugène Dubois menemukan fosil Homo erectus di Trinil, Ngawi."
+        },
+        {
+          "year": "1934",
+          "event": "G.H.R. von Koenigswald memulai penggalian sistematis di Sangiran."
+        },
+        {
+          "year": "1996",
+          "event": "Situs Manusia Purba Sangiran resmi masuk daftar Warisan Dunia UNESCO."
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Sangiran",
+          "https://whc.unesco.org/en/list/593/",
+          "https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite",
+          "https://history.stackexchange.com/questions/41249/when-did-people-decide-that-all-caps-means-the-writer-is-shouting"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Sangiran",
+        "wikipedia_revision": "29614696",
+        "forum_urls": [
+          "https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite",
+          "https://history.stackexchange.com/questions/41249/when-did-people-decide-that-all-caps-means-the-writer-is-shouting"
+        ],
+        "official_urls": [
+          "https://whc.unesco.org/en/list/593/"
+        ],
+        "reference_type": "historical_archive",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-sej-kerajaan-hindu-buddha",
+      "subject_id": "sub-sejarah-nusantara",
+      "title": "Kerajaan Hindu-Buddha: Kutai, Sriwijaya & Majapahit",
+      "read_minutes": 5,
+      "education_levels": [
+        "SD",
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Perkembangan kerajaan maritim dan agraris Hindu-Buddha di Nusantara, mulai dari Prasasti Yupa Kutai hingga kejayaan Majapahit.",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Kerajaan Kutai & Tarumanegara",
+          "body": "Kerajaan Hindu tertua di Indonesia adalah Kutai Martapura di Kalimantan Timur (sekitar abad ke-4 hingga ke-5 M) yang dibuktikan dengan tujuh prasasti Yupa berhuruf Pallawa dan bahasa Sanskerta pada masa Raja Mulawarman. Di Jawa Barat berdiri Kerajaan Tarumanegara pada abad ke-5 M di bawah Raja Purnawarman."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Sriwijaya sebagai Kemaharajaan Maritim",
+          "body": "Kerajaan Sriwijaya yang berpusat di Sumatra Selatan sejak abad ke-7 M (dibuktikan Prasasti Kedukan Bukit tahun 682 M) menguasai jalur perdagangan Selat Malaka sekaligus menjadi pusat pembelajaran agama Buddha Mahayana di Asia Tenggara."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Mataram Kuno, Singasari & Majapahit",
+          "body": "Di Jawa Tengah dan Jawa Timur berkembang Wangsa Sanjaya dan Syailendra yang membangun Candi Prambanan serta Borobudur. Setelah era Singasari, Raden Wijaya mendirikan Kerajaan Majapahit pada tahun 1293 di Jawa Timur."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Puncak Kejayaan Majapahit",
+          "body": "Majapahit mencapai puncak kejayaan pada masa pemerintahan Raja Hayam Wuruk (1350–1389) dengan dukungan Mahapatih Gajah Mada dan Sumpah Palapa, sebagaimana tercatat dalam kakawin Nagarakretagama karya Mpu Prapanca (1365)."
+        }
+      ],
+      "timeline": [
+        {
+          "year": "Abad ke-4/5 M",
+          "event": "Prasasti Yupa Kutai menandai berakhirnya masa prasejarah di Nusantara."
+        },
+        {
+          "year": "682 M",
+          "event": "Prasasti Kedukan Bukit mencatat perjalanan suci pendirian Sriwijaya."
+        },
+        {
+          "year": "1293 M",
+          "event": "Raden Wijaya mendirikan Kerajaan Majapahit."
+        },
+        {
+          "year": "1365 M",
+          "event": "Mpu Prapanca menyelesaikan kakawin Nagarakretagama pada masa Hayam Wuruk."
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Majapahit",
+          "https://kebudayaan.kemdikbud.go.id/",
+          "https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite",
+          "https://history.stackexchange.com/questions/41249/when-did-people-decide-that-all-caps-means-the-writer-is-shouting"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Majapahit",
+        "wikipedia_revision": "30308565",
+        "forum_urls": [
+          "https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite",
+          "https://history.stackexchange.com/questions/41249/when-did-people-decide-that-all-caps-means-the-writer-is-shouting"
+        ],
+        "official_urls": [
+          "https://kebudayaan.kemdikbud.go.id/"
+        ],
+        "reference_type": "historical_archive",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-sej-kerajaan-islam",
+      "subject_id": "sub-sejarah-nusantara",
+      "title": "Kesultanan Islam Nusantara: Pasai, Demak & Mataram",
+      "read_minutes": 5,
+      "education_levels": [
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Masuknya Islam melalui jalur perdagangan maritim serta peran Samudra Pasai, Demak, Mataram Islam, dan Ternate-Tidore.",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Kesultanan Samudra Pasai",
+          "body": "Kesultanan Samudra Pasai di pesisir utara Aceh (didirikan sekitar akhir abad ke-13 M oleh Sultan Malik al-Saleh, wafat 1297 M) dikenal sebagai kerajaan Islam pertama di Nusantara yang berperan penting dalam perdagangan lada dan penyebaran dakwah."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Kesultanan Demak & Peran Wali Songo",
+          "body": "Di Pulau Jawa, Kesultanan Demak berdiri pada akhir abad ke-15 M dengan Raden Patah sebagai sultan pertama. Masjid Agung Demak menjadi pusat syiar Islam yang dipadukan dengan tradisi seni budaya lokal oleh para Wali Songo."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Mataram Islam & Masa Sultan Agung",
+          "body": "Kesultanan Mataram Islam didirikan oleh Panembahan Senopati (Sutawijaya) pada akhir abad ke-16 dan mencapai masa keemasan di bawah Sultan Agung (1613–1645), yang menyatukan sebagian besar Jawa dan melancarkan serangan terhadap VOC di Batavia pada 1628–1629."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Kesultanan Ternate, Tidore & Gowa-Tallo",
+          "body": "Di Indonesia timur, Kesultanan Ternate dan Tidore menjadi pusat perdagangan cengkih dan pala dunia, sementara Gowa-Tallo di Sulawesi Selatan di bawah Sultan Hasanuddin gigih mempertahankan kebebasan pelayaran maritim Nusantara."
+        }
+      ],
+      "timeline": [
+        {
+          "year": "1297 M",
+          "event": "Wafatnya Sultan Malik al-Saleh, penguasa Samudra Pasai."
+        },
+        {
+          "year": "1478–1500 M",
+          "event": "Berdirinya Kesultanan Demak sebagai kesultanan Islam pertama di Jawa."
+        },
+        {
+          "year": "1613–1645 M",
+          "event": "Pemerintahan Sultan Agung di Kesultanan Mataram Islam."
+        },
+        {
+          "year": "1667 M",
+          "event": "Perjanjian Bongaya ditandatangani antara VOC dan Kesultanan Gowa."
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Kesultanan_Samudera_Pasai",
+          "https://kebudayaan.kemdikbud.go.id/",
+          "https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite",
+          "https://history.stackexchange.com/questions/41249/when-did-people-decide-that-all-caps-means-the-writer-is-shouting"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Kesultanan_Samudera_Pasai",
+        "wikipedia_revision": "30032835",
+        "forum_urls": [
+          "https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite",
+          "https://history.stackexchange.com/questions/41249/when-did-people-decide-that-all-caps-means-the-writer-is-shouting"
+        ],
+        "official_urls": [
+          "https://kebudayaan.kemdikbud.go.id/"
+        ],
+        "reference_type": "historical_archive",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-sej-kolonialisme-etis",
+      "subject_id": "sub-sejarah-pergerakan",
+      "title": "VOC, Sistem Tanam Paksa & Politik Etis",
+      "read_minutes": 5,
+      "education_levels": [
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Perjalanan kolonialisme Belanda sejak berdirinya VOC (1602), kebijakan Tanam Paksa (1830), hingga lahirnya Politik Etis (1901).",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Berdirinya VOC dan Hak Oktroi",
+          "body": "Vereenigde Oostindische Compagnie (VOC) didirikan Belanda pada 20 Maret 1602 untuk memonopoli perdagangan rempah-rempah di Asia dan menghindari persaingan antarkongsi dagang Belanda. VOC diberi hak oktroi (hak istimewa) untuk mencetak uang, memiliki tentara, dan membuat perjanjian. Akibat korupsi dan utang besar, VOC dibubarkan pada 31 Desember 1799."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Sistem Tanam Paksa (Cultuurstelsel)",
+          "body": "Pada tahun 1830, Gubernur Jenderal Johannes van den Bosch menerapkan Sistem Tanam Paksa yang mewajibkan petani menanam komoditas ekspor seperti kopi, tebu, dan nila. Praktiknya menimbulkan penderitaan dan kelaparan rakyat, yang kemudian dikritik oleh Multatuli (Eduard Douwes Dekker) lewat novel Max Havelaar (1860)."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Lahirnya Politik Etis (1901)",
+          "body": "Atas desakan kaum humanis termasuk Conrad Theodor van Deventer melalui artikel 'Een Eereschuld' (Utang Kehormatan, 1899), pemerintah Belanda secara resmi mencanangkan Politik Etis pada 1901 melalui tiga program (Trias van Deventer): Irigasi, Emigrasi, dan Edukasi."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Dampak Edukasi bagi Pergerakan Nasional",
+          "body": "Meskipun pelaksanaan Politik Etis tetap mengutamakan kepentingan kolonial untuk tenaga kerja terdidik murah, akses pendidikan Barat melahirkan golongan cendekiawan bumiputera yang kelak memelopori organisasi pergerakan nasional."
+        }
+      ],
+      "timeline": [
+        {
+          "year": "20 Mar 1602",
+          "event": "VOC resmi didirikan di Belanda dengan hak monopoli dagang."
+        },
+        {
+          "year": "31 Des 1799",
+          "event": "VOC dibubarkan dan kekuasaan beralih ke pemerintah Belanda."
+        },
+        {
+          "year": "1830",
+          "event": "Johannes van den Bosch memulai Sistem Tanam Paksa di Hindia Belanda."
+        },
+        {
+          "year": "1901",
+          "event": "Politik Etis (Irigasi, Emigrasi, Edukasi) resmi diberlakukan."
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Politik_Etis",
+          "https://www.britannica.com/place/Indonesia/History",
+          "https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite",
+          "https://history.stackexchange.com/questions/41249/when-did-people-decide-that-all-caps-means-the-writer-is-shouting"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Politik_Etis",
+        "wikipedia_revision": "28798835",
+        "forum_urls": [
+          "https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite",
+          "https://history.stackexchange.com/questions/41249/when-did-people-decide-that-all-caps-means-the-writer-is-shouting"
+        ],
+        "official_urls": [
+          "https://www.britannica.com/place/Indonesia/History"
+        ],
+        "reference_type": "historical_archive",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-sej-kebangkitan-sumpah-pemuda",
+      "subject_id": "sub-sejarah-pergerakan",
+      "title": "Kebangkitan Nasional 1908 & Sumpah Pemuda 1928",
+      "read_minutes": 5,
+      "education_levels": [
+        "SD",
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Lahirnya organisasi modern Budi Utomo pada 20 Mei 1908 hingga ikrar persatuan bangsa pada Kongres Pemuda II tanggal 28 Oktober 1928.",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Budi Utomo dan Awal Kebangkitan Nasional",
+          "body": "Pada 20 Mei 1908, mahasiswa sekolah kedokteran STOVIA di Batavia yang dipimpin dr. Soetomo (atas gagasan dr. Wahidin Sudirohusodo) mendirikan Budi Utomo. Tanggal berdirinya organisasi modern pertama ini diperingati sebagai Hari Kebangkitan Nasional."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Perkembangan Organisasi Pergerakan",
+          "body": "Setelah Budi Utomo, tumbuh organisasi bercorak ekonomi, agama, dan politik seperti Sarekat Islam (berawal dari Sarekat Dagang Islam), Indische Partij (1912) oleh Tiga Serangkai (Douwes Dekker, Tjipto Mangoenkoesoemo, Suwardi Suryaningrat), dan Perhimpunan Indonesia di Belanda."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Kongres Pemuda I dan II",
+          "body": "Setelah Kongres Pemuda I pada tahun 1926, organisasi pemuda kedaerahan seperti Jong Java, Jong Sumatranen Bond, Jong Celebes, dan Jong Ambon menyelenggarakan Kongres Pemuda II di Batavia pada 27–28 Oktober 1928 yang diketuai Sugondo Djojopuspito."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Ikrar Sumpah Pemuda & Indonesia Raya",
+          "body": "Pada penutupan kongres tanggal 28 Oktober 1928, dibacakan ikrar Sumpah Pemuda (bertanah air satu Indonesia, berbangsa satu Indonesia, menjunjung bahasa persatuan bahasa Indonesia), serta diperdengarkan pertama kali lagu Indonesia Raya gubahan Wage Rudolf Supratman."
+        }
+      ],
+      "timeline": [
+        {
+          "year": "20 Mei 1908",
+          "event": "Pendirian Budi Utomo di Jakarta oleh mahasiswa STOVIA."
+        },
+        {
+          "year": "25 Des 1912",
+          "event": "Tiga Serangkai mendirikan Indische Partij yang menuntut kemerdekaan."
+        },
+        {
+          "year": "30 Apr–2 Mei 1926",
+          "event": "Kongres Pemuda I berlangsung di Batavia."
+        },
+        {
+          "year": "28 Okt 1928",
+          "event": "Ikrar Sumpah Pemuda dibacakan pada penutupan Kongres Pemuda II."
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Sumpah_Pemuda",
+          "https://museumsumpahpemuda.kemdikbud.go.id/",
+          "https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite",
+          "https://history.stackexchange.com/questions/41249/when-did-people-decide-that-all-caps-means-the-writer-is-shouting"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Sumpah_Pemuda",
+        "wikipedia_revision": "30114857",
+        "forum_urls": [
+          "https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite",
+          "https://history.stackexchange.com/questions/41249/when-did-people-decide-that-all-caps-means-the-writer-is-shouting"
+        ],
+        "official_urls": [
+          "https://museumsumpahpemuda.kemdikbud.go.id/"
+        ],
+        "reference_type": "historical_archive",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-sej-rengasdengklok",
+      "subject_id": "sub-sejarah-pergerakan",
+      "title": "Peristiwa Rengasdengklok & Perumusan Teks",
+      "read_minutes": 5,
+      "education_levels": [
+        "SD",
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Latar belakang pengamanan Soekarno dan Mohammad Hatta pada 16 Agustus 1945 serta perumusan naskah Proklamasi di rumah Laksamana Maeda.",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Berita Kekalahan Jepang & Perbedaan Sikap",
+          "body": "Setelah kota Hiroshima dan Nagasaki dibom atom dan Jepang menyerah tanpa syarat kepada Sekutu pada 15 Agustus 1945, terjadi kekosongan kekuasaan. Golongan muda seperti Sutan Sjahrir, Chaerul Saleh, Wikana, dan Sukarni mendesak agar kemerdekaan diproklamasikan secepatnya tanpa melalui PPKI bentukan Jepang."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Pengamanan ke Rengasdengklok",
+          "body": "Pada dini hari 16 Agustus 1945 sekitar pukul 04.00 WIB, para pemuda bersama Shodanco Singgih membawa Soekarno dan Mohammad Hatta ke Rengasdengklok, Karawang, Jawa Barat, agar kedua pemimpin tersebut terhindar dari tekanan pemerintah pendudukan Jepang di Jakarta."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Penengahan Achmad Soebardjo",
+          "body": "Achmad Soebardjo dari golongan tua datang ke Rengasdengklok untuk berunding dengan golongan muda dan memberikan jaminan bahwa proklamasi kemerdekaan akan dilaksanakan di Jakarta selambat-lambatnya tanggal 17 Agustus 1945."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Perumusan Teks di Rumah Laksamana Maeda",
+          "body": "Malam harinya, rombongan kembali ke Jakarta dan berkumpul di rumah Laksamana Muda Tadashi Maeda di Jalan Imam Bonjol No. 1. Di ruang makan rumah tersebut, Soekarno, Mohammad Hatta, dan Achmad Soebardjo menyusun naskah Proklamasi yang kemudian diketik oleh Sayuti Melik."
+        }
+      ],
+      "timeline": [
+        {
+          "year": "15 Agu 1945",
+          "event": "Kaisar Hirohito mengumumkan Jepang menyerah kepada Sekutu."
+        },
+        {
+          "year": "16 Agu 1945 (04.00)",
+          "event": "Soekarno dan Mohammad Hatta dibawa golongan muda ke Rengasdengklok."
+        },
+        {
+          "year": "16 Agu 1945 (Malam)",
+          "event": "Achmad Soebardjo menjemput Soekarno-Hatta kembali ke Jakarta."
+        },
+        {
+          "year": "17 Agu 1945 (Dini hari)",
+          "event": "Naskah Proklamasi dirumuskan di rumah Laksamana Maeda dan diketik Sayuti Melik."
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Peristiwa_Rengasdengklok",
+          "https://kebudayaan.kemdikbud.go.id/",
+          "https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite",
+          "https://history.stackexchange.com/questions/41249/when-did-people-decide-that-all-caps-means-the-writer-is-shouting"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Peristiwa_Rengasdengklok",
+        "wikipedia_revision": "30193481",
+        "forum_urls": [
+          "https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite",
+          "https://history.stackexchange.com/questions/41249/when-did-people-decide-that-all-caps-means-the-writer-is-shouting"
+        ],
+        "official_urls": [
+          "https://kebudayaan.kemdikbud.go.id/"
+        ],
+        "reference_type": "historical_archive",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-sej-proklamasi-revolusi",
+      "subject_id": "sub-sejarah-pergerakan",
+      "title": "Proklamasi 17 Agustus 1945 & Mempertahankan Kemerdekaan",
+      "read_minutes": 5,
+      "education_levels": [
+        "SD",
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Detik-detik Proklamasi di Jalan Pegangsaan Timur No. 56, sidang PPKI, perjuangan bersenjata dan diplomasi hingga pengakuan kedaulatan 1949.",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Pembacaan Naskah Proklamasi",
+          "body": "Pada hari Jumat, 17 Agustus 1945 pukul 10.00 WIB, Ir. Soekarno didampingi Drs. Mohammad Hatta membacakan naskah Proklamasi Kemerdekaan Indonesia di halaman rumah Soekarno, Jalan Pegangsaan Timur No. 56, Jakarta. Bendera Merah Putih jahitan Ibu Fatmawati dikibarkan oleh Latief Hendraningrat dan Suhud."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Pembentukan Negara melalui Sidang PPKI",
+          "body": "Sehari kemudian, 18 Agustus 1945, Panitia Persiapan Kemerdekaan Indonesia (PPKI) mengesahkan UUD 1945 sebagai konstitusi negara serta memilih Soekarno sebagai Presiden dan Mohammad Hatta sebagai Wakil Presiden Republik Indonesia."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Perjuangan Bersenjata & Diplomasi",
+          "body": "Kedatangan pasukan Sekutu yang diboncengi NICA Belanda memicu perlawanan rakyat, termasuk pertempuran 10 November 1945 di Surabaya, Bandung Lautan Api (1946), dan Serangan Umum 1 Maret 1949 di Yogyakarta. Di jalur diplomasi ditempuh Perjanjian Linggarjati dan Renville."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Konferensi Meja Bundar (KMB) 1949",
+          "body": "Setelah Persetujuan Roem-Royen, diselenggarakan Konferensi Meja Bundar di Den Haag pada 23 Agustus–2 November 1949. Belanda secara resmi menyerahkan dan mengakui kedaulatan Indonesia pada tanggal 27 Desember 1949."
+        }
+      ],
+      "timeline": [
+        {
+          "year": "17 Agu 1945",
+          "event": "Pembacaan Proklamasi Kemerdekaan di Jl. Pegangsaan Timur No. 56."
+        },
+        {
+          "year": "18 Agu 1945",
+          "event": "PPKI mengesahkan UUD 1945 serta menetapkan Soekarno dan Hatta."
+        },
+        {
+          "year": "10 Nov 1945",
+          "event": "Pertempuran heroik Surabaya yang diperingati sebagai Hari Pahlawan."
+        },
+        {
+          "year": "27 Des 1949",
+          "event": "Pengakuan kedaulatan Indonesia sebagai hasil Konferensi Meja Bundar."
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Proklamasi_Kemerdekaan_Indonesia",
+          "https://www.setneg.go.id/",
+          "https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite",
+          "https://history.stackexchange.com/questions/41249/when-did-people-decide-that-all-caps-means-the-writer-is-shouting"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Proklamasi_Kemerdekaan_Indonesia",
+        "wikipedia_revision": "29869828",
+        "forum_urls": [
+          "https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite",
+          "https://history.stackexchange.com/questions/41249/when-did-people-decide-that-all-caps-means-the-writer-is-shouting"
+        ],
+        "official_urls": [
+          "https://www.setneg.go.id/"
+        ],
+        "reference_type": "historical_archive",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-sej-kaa-1955",
+      "subject_id": "sub-sejarah-modern-id",
+      "title": "Konferensi Asia-Afrika 1955 & Dasasila Bandung",
+      "read_minutes": 5,
+      "education_levels": [
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Latar belakang Perang Dingin, peran lima negara pelopor, jalannya KAA di Gedung Merdeka Bandung, serta lahirnya Dasasila Bandung.",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Latar Belakang & Lima Negara Pelopor",
+          "body": "Di tengah ketegangan Perang Dingin antara Blok Barat dan Blok Timur serta masih banyaknya bangsa terjajah, lima negara Asia Selatan dan Tenggara—Indonesia (Ali Sastroamidjojo), India (Jawaharlal Nehru), Pakistan (Mohammad Ali Bogra), Myanmar/Birma (U Nu), dan Sri Lanka (Sir John Kotelawala)—memprakarsai Konferensi Asia-Afrika."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Penyelenggaraan di Gedung Merdeka Bandung",
+          "body": "Konferensi Asia-Afrika berlangsung pada 18–24 April 1955 di Gedung Merdeka, Bandung, Jawa Barat. Pertemuan bersejarah ini dihadiri oleh delegasi dari 29 negara di benua Asia dan Afrika yang mewakili lebih dari separuh populasi dunia saat itu."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Dasasila Bandung",
+          "body": "Hasil utama KAA adalah Komunike Akhir yang memuat sepuluh prinsip perdamaian yang dikenal sebagai Dasasila Bandung. Prinsip tersebut menekankan penghormatan terhadap hak asasi manusia, kedaulatan semua bangsa, tidak mencampuri urusan dalam negeri negara lain, serta penyelesaian sengketa secara damai."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Pengaruh Global & Gerakan Non-Blok",
+          "body": "Semangat Bandung menginspirasi gelombang kemerdekaan bangsa-bangsa Afrika pada dekade 1950–1960-an sekaligus menjadi landasan lahirnya Gerakan Non-Blok (GNB) yang resmi dideklarasikan di Beograd pada tahun 1961."
+        }
+      ],
+      "timeline": [
+        {
+          "year": "Apr–Mei 1954",
+          "event": "Konferensi Kolombo menyepakati gagasan pertemuan negara Asia-Afrika."
+        },
+        {
+          "year": "18–24 Apr 1955",
+          "event": "KAA digelar di Gedung Merdeka Bandung dan dihadiri 29 negara."
+        },
+        {
+          "year": "24 Apr 1955",
+          "event": "Deklarasi Dasasila Bandung disepakati pada penutupan konferensi."
+        },
+        {
+          "year": "Sep 1961",
+          "event": "Gerakan Non-Blok resmi didirikan di Beograd melanjutkan semangat Bandung."
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Konferensi_Asia%E2%80%93Afrika",
+          "https://kemlu.go.id/",
+          "https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite",
+          "https://history.stackexchange.com/questions/41249/when-did-people-decide-that-all-caps-means-the-writer-is-shouting"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Konferensi_Asia%E2%80%93Afrika",
+        "wikipedia_revision": "30166971",
+        "forum_urls": [
+          "https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite",
+          "https://history.stackexchange.com/questions/41249/when-did-people-decide-that-all-caps-means-the-writer-is-shouting"
+        ],
+        "official_urls": [
+          "https://kemlu.go.id/"
+        ],
+        "reference_type": "historical_archive",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-sej-orde-lama-baru",
+      "subject_id": "sub-sejarah-modern-id",
+      "title": "Dinamika Politik & Ekonomi Indonesia 1959–1998",
+      "read_minutes": 5,
+      "education_levels": [
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Masa Demokrasi Terpimpin pasca-Dekrit 5 Juli 1959, transisi Supersemar 1966, pembangunan era Orde Baru hingga Krisis Moneter 1997–1998.",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Dekrit Presiden 5 Juli 1959 & Demokrasi Terpimpin",
+          "body": "Setelah Konstituante gagal menetapkan undang-undang dasar baru, Presiden Soekarno mengeluarkan Dekrit Presiden 5 Juli 1959 yang membubarkan Konstituante dan memberlakukan kembali UUD 1945. Periode 1959–1965 dikenal sebagai masa Demokrasi Terpimpin, ditandai pembebasan Irian Barat dan konfrontasi politik luar negeri."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Transisi 1965–1967 menuju Orde Baru",
+          "body": "Krisis politik dan ekonomi memuncak pasca-peristiwa G30S tahun 1965 dengan inflasi sangat tinggi. Melalui Surat Perintah Sebelas Maret (Supersemar) tanggal 11 Maret 1966, Letjen Soeharto memperoleh mandat pemulihan keamanan, lalu diangkat MPRS menjadi Presiden penuh pada tahun 1968."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Pembangunan Ekonomi & Swasembada Beras",
+          "body": "Pemerintahan Orde Baru menekankan stabilitas politik dan pembangunan bertahap melalui Rencana Pembangunan Lima Tahun (Pelita) sejak 1969. Fokus pada sektor pertanian (Revolusi Hijau), industri, dan infrastruktur berhasil mengantarkan Indonesia mencapai swasembada beras pada tahun 1984."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Sentralisasi & Krisis Moneter 1997–1998",
+          "body": "Di sisi lain, sentralisasi kekuasaan, pembatasan kebebasan pers, serta praktik korupsi, kolusi, dan nepotisme (KKN) melemahkan ketahanan ekonomi. Ketika Krisis Finansial Asia melanda pada pertengahan 1997, nilai tukar rupiah merosot tajam dan memicu tuntutan reformasi."
+        }
+      ],
+      "timeline": [
+        {
+          "year": "5 Jul 1959",
+          "event": "Dekrit Presiden memberlakukan kembali UUD 1945."
+        },
+        {
+          "year": "11 Mar 1966",
+          "event": "Terbitnya Supersemar menandai awal transisi ke Orde Baru."
+        },
+        {
+          "year": "1969",
+          "event": "Pelaksanaan Pelita I dimulai untuk rehabilitasi ekonomi."
+        },
+        {
+          "year": "1997–1998",
+          "event": "Krisis Moneter Asia mengguncang perekonomian Indonesia."
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Orde_Baru",
+          "https://www.britannica.com/place/Indonesia/The-New-Order",
+          "https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite",
+          "https://history.stackexchange.com/questions/41249/when-did-people-decide-that-all-caps-means-the-writer-is-shouting"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Orde_Baru",
+        "wikipedia_revision": "30165311",
+        "forum_urls": [
+          "https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite",
+          "https://history.stackexchange.com/questions/41249/when-did-people-decide-that-all-caps-means-the-writer-is-shouting"
+        ],
+        "official_urls": [
+          "https://www.britannica.com/place/Indonesia/The-New-Order"
+        ],
+        "reference_type": "historical_archive",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-sej-reformasi-1998",
+      "subject_id": "sub-sejarah-modern-id",
+      "title": "Era Reformasi 1998 & Amandemen UUD 1945",
+      "read_minutes": 5,
+      "education_levels": [
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Agenda Reformasi 1998, transisi kepemimpinan ke B.J. Habibie, empat kali amandemen UUD 1945, otonomi daerah, dan pemilu langsung.",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Gerakan Mahasiswa & Pengunduran Diri Soeharto",
+          "body": "Krisis ekonomi 1997–1998 mendorong aksi mahasiswa dan masyarakat sipil menuntut enam agenda reformasi, termasuk supremasi hukum, pemberantasan KKN, dan amandemen UUD 1945. Pada 21 Mei 1998, Presiden Soeharto menyatakan mengundurkan diri dan digantikan oleh Wakil Presiden B.J. Habibie."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Langkah Awal Demokratisasi (1998–1999)",
+          "body": "Di bawah Presiden B.J. Habibie, pemerintah membuka kebebasan pers, membebaskan tahanan politik, mencabut pembatasan jumlah partai politik, dan mempercepat Pemilu demokratis pada 7 Juni 1999 yang diikuti 48 partai politik."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Empat Kali Amandemen UUD 1945 (1999–2002)",
+          "body": "MPR melakukan perubahan konstitusi dalam empat tahap (1999, 2000, 2001, dan 2002). Perubahan krusial mencakup pembatasan masa jabatan presiden maksimal dua periode, penguatan jaminan hak asasi manusia, serta pembentukan Mahkamah Konstitusi (MK) dan Dewan Perwakilan Daerah (DPD)."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Otonomi Daerah & Pemilu Langsung",
+          "body": "Sejak diberlakukannya otonomi daerah, kewenangan pengelolaan pemerintahan didesentralisasikan ke daerah. Pada tahun 2004, rakyat Indonesia untuk pertama kalinya memilih Presiden dan Wakil Presiden secara langsung melalui pemilihan umum."
+        }
+      ],
+      "timeline": [
+        {
+          "year": "21 Mei 1998",
+          "event": "Presiden Soeharto mengundurkan diri; B.J. Habibie dilantik menjadi Presiden."
+        },
+        {
+          "year": "7 Jun 1999",
+          "event": "Pemilu multipartai pertama di Era Reformasi diselenggarakan."
+        },
+        {
+          "year": "1999–2002",
+          "event": "MPR mengesahkan empat tahap Amandemen UUD NRI Tahun 1945."
+        },
+        {
+          "year": "2004",
+          "event": "Pemilihan Presiden dan Wakil Presiden secara langsung pertama kali digelar."
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Kejatuhan_Soeharto",
+          "https://www.mkri.id/",
+          "https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite",
+          "https://history.stackexchange.com/questions/41249/when-did-people-decide-that-all-caps-means-the-writer-is-shouting"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Kejatuhan_Soeharto",
+        "wikipedia_revision": "30226462",
+        "forum_urls": [
+          "https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite",
+          "https://history.stackexchange.com/questions/41249/when-did-people-decide-that-all-caps-means-the-writer-is-shouting"
+        ],
+        "official_urls": [
+          "https://www.mkri.id/"
+        ],
+        "reference_type": "historical_archive",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-sej-peradaban-kuno",
+      "subject_id": "sub-sejarah-dunia",
+      "title": "Peradaban Kuno: Mesopotamia, Mesir, Yunani & Romawi",
+      "read_minutes": 5,
+      "education_levels": [
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Warisan peradaban lembah sungai kuno (aksara paku, hieroglif, hukum tertulis) serta fondasi demokrasi dan hukum klasik Yunani-Romawi.",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Mesopotamia di Lembah Sungai Eufrat & Tigris",
+          "body": "Mesopotamia (wilayah Irak modern) merupakan salah satu pusat peradaban tertua dunia. Bangsa Sumeria mengembangkan sistem tulisan paku (cuneiform) sekitar 3200 SM dan kota-kota terorganisasi, sementara Raja Hammurabi dari Babilonia menyusun kodifikasi hukum tertulis yang terkenal pada abad ke-18 SM."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Peradaban Mesir Kuno di Sungai Nil",
+          "body": "Kesuburan banjir tahunan Sungai Nil menopang peradaban Mesir Kuno yang bertahan ribuan tahun. Bangsa Mesir mengembangkan tulisan hieroglif, teknik arsitektur monumental seperti Piramida Giza, kalender matahari 365 hari, serta pengetahuan pengobatan dan geometri."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Yunani Kuno: Filsafat & Demokrasi Langsung",
+          "body": "Peradaban Yunani Kuno berkembang dalam bentuk negara-kota (polis) seperti Athena dan Sparta. Pada abad ke-5 SM, Athena mempraktikkan demokrasi langsung bagi warga negaranya dan melahirkan tradisi filsafat rasional melalui Socrates, Plato, dan Aristoteles."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Republik & Kekaisaran Romawi",
+          "body": "Romawi mewariskan sistem hukum tertulis (bermula dari Hukum Dua Belas Meja tahun 450 SM), konsep pemerintahan republik dengan senat, teknik rekayasa sipil (jalan raya dan akuaduk), serta bahasa Latin yang menjadi akar banyak kosakata ilmiah modern."
+        }
+      ],
+      "timeline": [
+        {
+          "year": "~3200 SM",
+          "event": "Bangsa Sumeria di Mesopotamia mengembangkan aksara paku (cuneiform)."
+        },
+        {
+          "year": "~2560 SM",
+          "event": "Pembangunan Piramida Agung Giza di Mesir Kuno."
+        },
+        {
+          "year": "Abad ke-5 SM",
+          "event": "Athena mempraktikkan demokrasi dan masa kejayaan filsafat Yunani."
+        },
+        {
+          "year": "450 SM",
+          "event": "Hukum Dua Belas Meja (Lex Duodecim Tabularum) disusun di Roma."
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Mesopotamia",
+          "https://www.britannica.com/place/Mesopotamia-historical-region-Asia",
+          "https://history.stackexchange.com/questions/41694/did-the-ancients-or-other-pre-industrial-civilisations-engage-in-unsustainable-p",
+          "https://history.stackexchange.com/questions/39723/why-in-ancient-battles-did-being-encircled-mean-defeat"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Mesopotamia",
+        "wikipedia_revision": "30226324",
+        "forum_urls": [
+          "https://history.stackexchange.com/questions/41694/did-the-ancients-or-other-pre-industrial-civilisations-engage-in-unsustainable-p",
+          "https://history.stackexchange.com/questions/39723/why-in-ancient-battles-did-being-encircled-mean-defeat"
+        ],
+        "official_urls": [
+          "https://www.britannica.com/place/Mesopotamia-historical-region-Asia"
+        ],
+        "reference_type": "encyclopedia",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-sej-renaisans-ilmiah",
+      "subject_id": "sub-sejarah-dunia",
+      "title": "Renaisans, Penjelajahan Samudra & Revolusi Ilmiah",
+      "read_minutes": 5,
+      "education_levels": [
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Kelahiran kembali ilmu pengetahuan dan seni di Eropa abad ke-14–17, penemuan mesin cetak Gutenberg, serta metode ilmiah modern.",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Makna Abad Pembaharuan (Renaisans)",
+          "body": "Renaisans berarti 'kelahiran kembali', merujuk pada periode abad ke-14 hingga ke-17 Masehi di Eropa yang bermula dari kota-kota dagang Italia seperti Florence. Gerakan ini menumbuhkan humanisme yang menghargai potensi nalar manusia, seni, serta kajian teks klasik Yunani dan Romawi."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Mesin Cetak Gutenberg & Penyebaran Ilmu",
+          "body": "Penemuan mesin cetak bergerak oleh Johannes Gutenberg sekitar tahun 1440 di Jerman menurunkan biaya produksi buku secara drastis sehingga pengetahuan ilmiah, peta pelayaran, dan gagasan baru menyebar cepat ke seluruh Eropa."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Revolusi Ilmiah & Metode Eksperimen",
+          "body": "Revolusi Ilmiah menggeser penjelasan alam dari dogma semata ke observasi dan matematika. Nicolaus Copernicus mengajukan model heliosentris (1543), Galileo Galilei melakukan pengamatan teleskopik, dan Isaac Newton merumuskan hukum gerak serta gravitasi dalam Principia (1687)."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Dampak pada Penjelajahan Samudra",
+          "body": "Kemajuan kartografi, kompas magnetik, dan kapal karavel mendorong bangsa Portugis dan Spanyol berlayar mengarungi samudra pada akhir abad ke-15 hingga awal abad ke-16, menghubungkan benua-benua sekaligus memicu era kolonialisme global."
+        }
+      ],
+      "timeline": [
+        {
+          "year": "~1440",
+          "event": "Johannes Gutenberg memperkenalkan mesin cetak huruf bergerak di Eropa."
+        },
+        {
+          "year": "1492–1522",
+          "event": "Era pelayaran lintas samudra dari Columbus hingga ekspedisi Magellan-Elcano."
+        },
+        {
+          "year": "1543",
+          "event": "Nicolaus Copernicus menerbitkan teori heliosentris Tata Surya."
+        },
+        {
+          "year": "1687",
+          "event": "Isaac Newton menerbitkan Principia Mathematica."
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Renaisans",
+          "https://www.britannica.com/event/Renaissance",
+          "https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite",
+          "https://history.stackexchange.com/questions/41249/when-did-people-decide-that-all-caps-means-the-writer-is-shouting"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Renaisans",
+        "wikipedia_revision": "29759429",
+        "forum_urls": [
+          "https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite",
+          "https://history.stackexchange.com/questions/41249/when-did-people-decide-that-all-caps-means-the-writer-is-shouting"
+        ],
+        "official_urls": [
+          "https://www.britannica.com/event/Renaissance"
+        ],
+        "reference_type": "encyclopedia",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-sej-revolusi-industri",
+      "subject_id": "sub-sejarah-dunia",
+      "title": "Revolusi Industri Pertama hingga Era Digital",
+      "read_minutes": 5,
+      "education_levels": [
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Transformasi produksi dari tenaga manusia menjadi mesin uap di Inggris abad ke-18 hingga perkembangan Revolusi Industri 4.0.",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Awal Revolusi Industri di Inggris",
+          "body": "Revolusi Industri pertama berlangsung pada periode sekitar 1760–1850 yang bermula di Britania Raya. Perubahan utamanya adalah peralihan sistem produksi rumah tangga berbasis tenaga manusia dan hewan ke sistem pabrik bermesin."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Inovasi Tekstil & Mesin Uap James Watt",
+          "body": "Penemuan mesin pemintal Spinning Jenny oleh James Hargreaves (1764) melipatgandakan produksi benang tekstil. Kemudian pada tahun 1769, James Watt mematenkan penyempurnaan mesin uap berkondensor terpisah yang jauh lebih hemat batu bara untuk menggerakkan pabrik dan transportasi."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Dampak Sosial, Urbanisasi & Transportasi",
+          "body": "Pembukaan jalur kereta api umum Stockton–Darlington pada 1825 mempercepat mobilitas barang dan manusia. Kota-kota industri tumbuh pesat akibat urbanisasi, sekaligus memicu lahirnya aturan perlindungan buruh akibat jam kerja panjang di awal industrialisasi."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Gelombang Industri 2.0 hingga 4.0",
+          "body": "Gelombang berikutnya mencakup Revolusi Industri 2.0 (tenaga listrik, produksi massal baja dan mobil di akhir abad ke-19), Industri 3.0 (komputer dan otomatisasi elektronik abad ke-20), serta Industri 4.0 (konektivitas internet dan kecerdasan artifisial)."
+        }
+      ],
+      "timeline": [
+        {
+          "year": "1764",
+          "event": "James Hargreaves menciptakan mesin pemintal Spinning Jenny."
+        },
+        {
+          "year": "1769",
+          "event": "James Watt mematenkan penyempurnaan mesin uap berkondensor terpisah."
+        },
+        {
+          "year": "1825",
+          "event": "Jalur kereta api umum Stockton–Darlington dibuka di Inggris."
+        },
+        {
+          "year": "Abad ke-20–21",
+          "event": "Perkembangan otomatisasi digital dan kecerdasan artifisial (Industri 3.0–4.0)."
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Revolusi_Industri",
+          "https://www.britannica.com/event/Industrial-Revolution",
+          "https://history.stackexchange.com/questions/41694/did-the-ancients-or-other-pre-industrial-civilisations-engage-in-unsustainable-p"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Revolusi_Industri",
+        "wikipedia_revision": "29759437",
+        "forum_urls": [
+          "https://history.stackexchange.com/questions/41694/did-the-ancients-or-other-pre-industrial-civilisations-engage-in-unsustainable-p"
+        ],
+        "official_urls": [
+          "https://www.britannica.com/event/Industrial-Revolution"
+        ],
+        "reference_type": "encyclopedia",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-sej-pd-pbb-perang-dingin",
+      "subject_id": "sub-sejarah-dunia",
+      "title": "Perang Dunia, Berdirinya PBB & Perang Dingin",
+      "read_minutes": 5,
+      "education_levels": [
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Ringkasan Perang Dunia I dan II, lahirnya Perserikatan Bangsa-Bangsa pada 1945, serta rivalitas geopolitik Perang Dingin (1947–1991).",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Perang Dunia I & II (1914–1945)",
+          "body": "Perang Dunia I (1914–1918) melibatkan Blok Sekutu melawan Blok Sentral dan meruntuhkan empat kekaisaran besar Eropa. Ketidakstabilan pascaperang dan ekspansi fasisme memicu Perang Dunia II (1939–1945) yang menelan puluhan juta korban jiwa dan berakhir setelah kekalahan Jerman serta Jepang pada 1945."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Berdirinya Perserikatan Bangsa-Bangsa (1945)",
+          "body": "Untuk mencegah terulangnya perang dunia dan menjaga perdamaian internasional, 51 negara pendiri meresmikan berdirinya Perserikatan Bangsa-Bangsa (PBB) pada 24 Oktober 1945 melalui Piagam PBB, menggantikan Liga Bangsa-Bangsa."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Polarisasi Perang Dingin (1947–1991)",
+          "body": "Perang Dingin adalah persaingan ideologi, militer, dan teknologi antara Blok Barat dipimpin Amerika Serikat (aliansi NATO, 1949) dan Blok Timur dipimpin Uni Soviet (Pakta Warsawa, 1955) tanpa konfrontasi militer langsung antarkedua negara adidaya, melainkan melalui perang proksi dan perlombaan antariksa."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Berakhirnya Perang Dingin",
+          "body": "Kebijakan reformasi keterbukaan (Glasnost) dan restrukturisasi ekonomi (Perestroika) oleh Mikhail Gorbachev, runtuhnya Tembok Berlin pada November 1989, serta bubarnya Uni Soviet pada Desember 1991 menandai berakhirnya era Perang Dingin."
+        }
+      ],
+      "timeline": [
+        {
+          "year": "1914–1918",
+          "event": "Perang Dunia I berlangsung terutama di Eropa dan Timur Tengah."
+        },
+        {
+          "year": "1939–1945",
+          "event": "Perang Dunia II menjadi konflik global paling mematikan dalam sejarah."
+        },
+        {
+          "year": "24 Okt 1945",
+          "event": "Piagam PBB berlaku resmi dan menandai lahirnya PBB."
+        },
+        {
+          "year": "Nov 1989 & Des 1991",
+          "event": "Tembok Berlin runtuh dan Uni Soviet bubar, mengakhiri Perang Dingin."
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Perang_Dingin",
+          "https://www.un.org/en/about-us/history-of-the-un",
+          "https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite",
+          "https://history.stackexchange.com/questions/41249/when-did-people-decide-that-all-caps-means-the-writer-is-shouting"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Perang_Dingin",
+        "wikipedia_revision": "30008126",
+        "forum_urls": [
+          "https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite",
+          "https://history.stackexchange.com/questions/41249/when-did-people-decide-that-all-caps-means-the-writer-is-shouting"
+        ],
+        "official_urls": [
+          "https://www.un.org/en/about-us/history-of-the-un"
+        ],
+        "reference_type": "encyclopedia",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    }
+  ],
+  "quiz_items": [
+    {
+      "id": "q-sej-pra-1",
+      "topic_id": "top-sej-prasejarah-indonesia",
+      "type": "fill_blank",
+      "prompt": "Situs manusia purba Sangiran di Jawa Tengah resmi ditetapkan sebagai Warisan Dunia UNESCO pada tahun ____.",
+      "options": [
+        "1934",
+        "1945",
+        "1996",
+        "2008"
+      ],
+      "correct_answer": "1996",
+      "fact_explanation": "Situs Sangiran mulai diteliti von Koenigswald pada 1934 dan diakui sebagai Situs Warisan Dunia UNESCO pada tahun 1996."
+    },
+    {
+      "id": "q-sej-pra-2",
+      "topic_id": "top-sej-prasejarah-indonesia",
+      "type": "matching",
+      "prompt": "Pasangkan pembabakan zaman batu dengan ciri utamanya:",
+      "options": [
+        {
+          "left": "Paleolitikum",
+          "right": "Berburu dengan kapak genggam"
+        },
+        {
+          "left": "Mesolitikum",
+          "right": "Tinggal di gua abris sous roche"
+        },
+        {
+          "left": "Neolitikum",
+          "right": "Bercocok tanam dan menetap"
+        }
+      ],
+      "correct_answer": {
+        "Paleolitikum": "Berburu dengan kapak genggam",
+        "Mesolitikum": "Tinggal di gua abris sous roche",
+        "Neolitikum": "Bercocok tanam dan menetap"
+      },
+      "fact_explanation": "Revolusi pola hidup dari berburu-meramu menjadi bercocok tanam terjadi pada masa Neolitikum."
+    },
+    {
+      "id": "q-sej-pra-3",
+      "topic_id": "top-sej-prasejarah-indonesia",
+      "type": "word_bank",
+      "prompt": "Urutkan pembabakan zaman batu dari yang tertua hingga termuda:",
+      "options": [
+        "Paleolitikum",
+        "Mesolitikum",
+        "Neolitikum",
+        "Perundagian"
+      ],
+      "correct_answer": [
+        "Paleolitikum",
+        "Mesolitikum",
+        "Neolitikum"
+      ],
+      "fact_explanation": "Urutan zaman batu adalah Paleolitikum (batu tua), Mesolitikum (batu tengah), dan Neolitikum (batu muda)."
+    },
+    {
+      "id": "q-sej-hb-1",
+      "topic_id": "top-sej-kerajaan-hindu-buddha",
+      "type": "fill_blank",
+      "prompt": "Prasasti tertua yang menjadi bukti berdirinya Kerajaan Kutai Martapura di Kalimantan Timur adalah prasasti ____.",
+      "options": [
+        "Yupa",
+        "Kedukan Bukit",
+        "Ciaruteun",
+        "Tugu"
+      ],
+      "correct_answer": "Yupa",
+      "fact_explanation": "Tujuh buah Yupa (tugu batu) berhuruf Pallawa mencatat silsilah dan kedermawanan Raja Mulawarman di Kutai."
+    },
+    {
+      "id": "q-sej-hb-2",
+      "topic_id": "top-sej-kerajaan-hindu-buddha",
+      "type": "matching",
+      "prompt": "Pasangkan kerajaan Hindu-Buddha dengan tokoh atau peninggalannya:",
+      "options": [
+        {
+          "left": "Kutai",
+          "right": "Raja Mulawarman & Prasasti Yupa"
+        },
+        {
+          "left": "Sriwijaya",
+          "right": "Prasasti Kedukan Bukit (682 M)"
+        },
+        {
+          "left": "Majapahit",
+          "right": "Hayam Wuruk & Mahapatih Gajah Mada"
+        }
+      ],
+      "correct_answer": {
+        "Kutai": "Raja Mulawarman & Prasasti Yupa",
+        "Sriwijaya": "Prasasti Kedukan Bukit (682 M)",
+        "Majapahit": "Hayam Wuruk & Mahapatih Gajah Mada"
+      },
+      "fact_explanation": "Ketiga kerajaan tersebut menandai fase penting peradaban Hindu-Buddha di Nusantara."
+    },
+    {
+      "id": "q-sej-hb-3",
+      "topic_id": "top-sej-kerajaan-hindu-buddha",
+      "type": "fill_blank",
+      "prompt": "Kakawin yang mencatat sejarah kejayaan Majapahit dan selesai ditulis Mpu Prapanca pada 1365 M adalah ____.",
+      "options": [
+        "Nagarakretagama",
+        "Sutasoma",
+        "Arjunawiwaha",
+        "Pararaton"
+      ],
+      "correct_answer": "Nagarakretagama",
+      "fact_explanation": "Nagarakretagama (Desawarnana) disusun oleh Mpu Prapanca pada tahun 1365 pada masa pemerintahan Hayam Wuruk."
+    },
+    {
+      "id": "q-sej-isl-1",
+      "topic_id": "top-sej-kerajaan-islam",
+      "type": "fill_blank",
+      "prompt": "Kesultanan Islam pertama di Nusantara yang berdiri di pesisir utara Aceh dipimpin oleh Sultan ____.",
+      "options": [
+        "Malik al-Saleh",
+        "Raden Patah",
+        "Sultan Agung",
+        "Sultan Hasanuddin"
+      ],
+      "correct_answer": "Malik al-Saleh",
+      "fact_explanation": "Sultan Malik al-Saleh (wafat 1297 M) adalah pendiri Kesultanan Samudra Pasai."
+    },
+    {
+      "id": "q-sej-isl-2",
+      "topic_id": "top-sej-kerajaan-islam",
+      "type": "matching",
+      "prompt": "Pasangkan kesultanan Islam dengan tokoh utamanya:",
+      "options": [
+        {
+          "left": "Samudra Pasai",
+          "right": "Sultan Malik al-Saleh"
+        },
+        {
+          "left": "Demak",
+          "right": "Raden Patah"
+        },
+        {
+          "left": "Mataram Islam",
+          "right": "Sultan Agung"
+        }
+      ],
+      "correct_answer": {
+        "Samudra Pasai": "Sultan Malik al-Saleh",
+        "Demak": "Raden Patah",
+        "Mataram Islam": "Sultan Agung"
+      },
+      "fact_explanation": "Masing-masing sultan memimpin masa penting perkembangan kesultanan Islam di Sumatra dan Jawa."
+    },
+    {
+      "id": "q-sej-isl-3",
+      "topic_id": "top-sej-kerajaan-islam",
+      "type": "fill_blank",
+      "prompt": "Sultan yang gigih mempertahankan kemerdekaan maritim Kesultanan Gowa-Tallo di Sulawesi Selatan adalah ____.",
+      "options": [
+        "Sultan Hasanuddin",
+        "Sultan Baabullah",
+        "Panembahan Senopati",
+        "Sultan Iskandar Muda"
+      ],
+      "correct_answer": "Sultan Hasanuddin",
+      "fact_explanation": "Sultan Hasanuddin dijuluki Ayam Jantan dari Timur karena perlawanannya terhadap monopoli VOC."
+    },
+    {
+      "id": "q-sej-kol-1",
+      "topic_id": "top-sej-kolonialisme-etis",
+      "type": "fill_blank",
+      "prompt": "Kongsi dagang Belanda VOC resmi didirikan pada tanggal ____.",
+      "options": [
+        "20 Maret 1602",
+        "31 Desember 1799",
+        "20 Mei 1908",
+        "17 Agustus 1945"
+      ],
+      "correct_answer": "20 Maret 1602",
+      "fact_explanation": "VOC berdiri pada 20 Maret 1602 dan dibubarkan pada 31 Desember 1799 akibat korupsi dan krisis keuangan."
+    },
+    {
+      "id": "q-sej-kol-2",
+      "topic_id": "top-sej-kolonialisme-etis",
+      "type": "word_bank",
+      "prompt": "Susun tiga program Trias van Deventer dalam Politik Etis 1901:",
+      "options": [
+        "Irigasi",
+        "Emigrasi",
+        "Edukasi",
+        "Monopoli"
+      ],
+      "correct_answer": [
+        "Irigasi",
+        "Emigrasi",
+        "Edukasi"
+      ],
+      "fact_explanation": "Trias van Deventer meliputi Irigasi (pengairan), Emigrasi (perpindahan penduduk), dan Edukasi (pendidikan)."
+    },
+    {
+      "id": "q-sej-kol-3",
+      "topic_id": "top-sej-kolonialisme-etis",
+      "type": "fill_blank",
+      "prompt": "Novel 'Max Havelaar' (1860) yang mengkritik kekejaman Sistem Tanam Paksa ditulis oleh Eduard Douwes Dekker dengan nama pena ____.",
+      "options": [
+        "Multatuli",
+        "Van Deventer",
+        "Van den Bosch",
+        "Suwardi Suryaningrat"
+      ],
+      "correct_answer": "Multatuli",
+      "fact_explanation": "Eduard Douwes Dekker memakai nama pena Multatuli ('aku telah banyak menderita') untuk menulis Max Havelaar."
+    },
+    {
+      "id": "q-sej-sum-1",
+      "topic_id": "top-sej-kebangkitan-sumpah-pemuda",
+      "type": "fill_blank",
+      "prompt": "Berdirinya organisasi Budi Utomo yang diperingati sebagai Hari Kebangkitan Nasional terjadi pada tanggal ____.",
+      "options": [
+        "20 Mei 1908",
+        "28 Oktober 1928",
+        "1 Juni 1945",
+        "10 November 1945"
+      ],
+      "correct_answer": "20 Mei 1908",
+      "fact_explanation": "Budi Utomo didirikan di Jakarta oleh mahasiswa STOVIA pada 20 Mei 1908."
+    },
+    {
+      "id": "q-sej-sum-2",
+      "topic_id": "top-sej-kebangkitan-sumpah-pemuda",
+      "type": "matching",
+      "prompt": "Pasangkan tokoh pergerakan nasional dengan perannya:",
+      "options": [
+        {
+          "left": "dr. Soetomo",
+          "right": "Pendiri dan ketua Budi Utomo"
+        },
+        {
+          "left": "Sugondo Djojopuspito",
+          "right": "Ketua Kongres Pemuda II 1928"
+        },
+        {
+          "left": "W.R. Supratman",
+          "right": "Pencipta lagu Indonesia Raya"
+        }
+      ],
+      "correct_answer": {
+        "dr. Soetomo": "Pendiri dan ketua Budi Utomo",
+        "Sugondo Djojopuspito": "Ketua Kongres Pemuda II 1928",
+        "W.R. Supratman": "Pencipta lagu Indonesia Raya"
+      },
+      "fact_explanation": "Ketiga tokoh tersebut berperan besar dalam membangun kesadaran persatuan nasional."
+    },
+    {
+      "id": "q-sej-sum-3",
+      "topic_id": "top-sej-kebangkitan-sumpah-pemuda",
+      "type": "word_bank",
+      "prompt": "Susun tiga pokok ikrar Sumpah Pemuda 28 Oktober 1928:",
+      "options": [
+        "Satu tanah air",
+        "satu bangsa",
+        "satu bahasa persatuan",
+        "satu mata uang"
+      ],
+      "correct_answer": [
+        "Satu tanah air",
+        "satu bangsa",
+        "satu bahasa persatuan"
+      ],
+      "fact_explanation": "Sumpah Pemuda menegaskan satu tanah air Indonesia, satu bangsa Indonesia, dan menjunjung bahasa persatuan bahasa Indonesia."
+    },
+    {
+      "id": "q-sej-ren-1",
+      "topic_id": "top-sej-rengasdengklok",
+      "type": "fill_blank",
+      "prompt": "Peristiwa Rengasdengklok terjadi pada dini hari tanggal ____.",
+      "options": [
+        "14 Agustus 1945",
+        "15 Agustus 1945",
+        "16 Agustus 1945",
+        "17 Agustus 1945"
+      ],
+      "correct_answer": "16 Agustus 1945",
+      "fact_explanation": "Golongan muda membawa Soekarno dan Mohammad Hatta ke Rengasdengklok pada 16 Agustus 1945 pukul 04.00 WIB."
+    },
+    {
+      "id": "q-sej-ren-2",
+      "topic_id": "top-sej-rengasdengklok",
+      "type": "matching",
+      "prompt": "Pasangkan tokoh dengan perannya menjelang Proklamasi:",
+      "options": [
+        {
+          "left": "Achmad Soebardjo",
+          "right": "Penengah & penjamin di Rengasdengklok"
+        },
+        {
+          "left": "Sayuti Melik",
+          "right": "Pengetik naskah Proklamasi"
+        },
+        {
+          "left": "Laksamana Maeda",
+          "right": "Pemilik rumah perumusan teks"
+        }
+      ],
+      "correct_answer": {
+        "Achmad Soebardjo": "Penengah & penjamin di Rengasdengklok",
+        "Sayuti Melik": "Pengetik naskah Proklamasi",
+        "Laksamana Maeda": "Pemilik rumah perumusan teks"
+      },
+      "fact_explanation": "Naskah dirumuskan oleh Soekarno, Hatta, dan Soebardjo di rumah Laksamana Maeda lalu diketik Sayuti Melik."
+    },
+    {
+      "id": "q-sej-ren-3",
+      "topic_id": "top-sej-rengasdengklok",
+      "type": "audio_guess",
+      "prompt": "Dengarkan fakta sejarah berikut, lalu pilih alasan utama golongan muda membawa Soekarno-Hatta ke Rengasdengklok:",
+      "audio_clip_text": "Menjauhkan Soekarno dan Hatta dari pengaruh Jepang agar segera memproklamasikan kemerdekaan.",
+      "audio_lang": "id-ID",
+      "options": [
+        "Menjauhkan mereka dari pengaruh Jepang dan mendesak proklamasi segera",
+        "Melaksanakan sidang tahunan PPKI bersama pemerintah Jepang",
+        "Menunggu pengesahan parlemen Sekutu di London",
+        "Memindahkan ibu kota sementara ke Karawang"
+      ],
+      "correct_answer": "Menjauhkan mereka dari pengaruh Jepang dan mendesak proklamasi segera",
+      "fact_explanation": "Golongan muda ingin kemerdekaan dinyatakan atas kekuatan bangsa sendiri tanpa campur tangan Jepang."
+    },
+    {
+      "id": "q-sej-pro-1",
+      "topic_id": "top-sej-proklamasi-revolusi",
+      "type": "fill_blank",
+      "prompt": "Naskah Proklamasi Kemerdekaan Indonesia pada 17 Agustus 1945 pukul 10.00 WIB dibacakan di ____.",
+      "options": [
+        "Jalan Pegangsaan Timur No. 56, Jakarta",
+        "Jalan Imam Bonjol No. 1, Jakarta",
+        "Gedung Merdeka, Bandung",
+        "Rengasdengklok, Karawang"
+      ],
+      "correct_answer": "Jalan Pegangsaan Timur No. 56, Jakarta",
+      "fact_explanation": "Ir. Soekarno membacakan teks Proklamasi di halaman rumahnya di Jalan Pegangsaan Timur No. 56, Jakarta."
+    },
+    {
+      "id": "q-sej-pro-2",
+      "topic_id": "top-sej-proklamasi-revolusi",
+      "type": "word_bank",
+      "prompt": "Urutkan peristiwa kenegaraan Indonesia dari Agustus 1945 hingga Desember 1949:",
+      "options": [
+        "Proklamasi 17 Agu 1945",
+        "Sidang PPKI 18 Agu 1945",
+        "Pengakuan Kedaulatan KMB 1949",
+        "Dekrit 1959"
+      ],
+      "correct_answer": [
+        "Proklamasi 17 Agu 1945",
+        "Sidang PPKI 18 Agu 1945",
+        "Pengakuan Kedaulatan KMB 1949"
+      ],
+      "fact_explanation": "Proklamasi terjadi 17 Agustus 1945, disusul pengesahan UUD 1945 pada 18 Agustus 1945, dan pengakuan kedaulatan KMB pada 27 Desember 1949."
+    },
+    {
+      "id": "q-sej-pro-3",
+      "topic_id": "top-sej-proklamasi-revolusi",
+      "type": "matching",
+      "prompt": "Pasangkan tokoh pada hari Proklamasi 17 Agustus 1945 dengan perannya:",
+      "options": [
+        {
+          "left": "Ibu Fatmawati",
+          "right": "Penjahit Bendera Merah Putih"
+        },
+        {
+          "left": "Latief Hendraningrat & Suhud",
+          "right": "Pengibar Bendera Pusaka"
+        },
+        {
+          "left": "Ir. Soekarno",
+          "right": "Pembaca teks Proklamasi"
+        }
+      ],
+      "correct_answer": {
+        "Ibu Fatmawati": "Penjahit Bendera Merah Putih",
+        "Latief Hendraningrat & Suhud": "Pengibar Bendera Pusaka",
+        "Ir. Soekarno": "Pembaca teks Proklamasi"
+      },
+      "fact_explanation": "Upacara sederhana namun khidmat pada 17 Agustus 1945 menandai lahirnya Republik Indonesia."
+    },
+    {
+      "id": "q-sej-kaa-1",
+      "topic_id": "top-sej-kaa-1955",
+      "type": "fill_blank",
+      "prompt": "Konferensi Asia-Afrika tahun 1955 diselenggarakan pada tanggal 18–24 April 1955 di Gedung Merdeka, kota ____.",
+      "options": [
+        "Bandung",
+        "Jakarta",
+        "Yogyakarta",
+        "Surabaya"
+      ],
+      "correct_answer": "Bandung",
+      "fact_explanation": "KAA 1955 berlangsung di Gedung Merdeka, Bandung, dan dihadiri 29 negara Asia serta Afrika."
+    },
+    {
+      "id": "q-sej-kaa-2",
+      "topic_id": "top-sej-kaa-1955",
+      "type": "word_bank",
+      "prompt": "Susun lima negara pelopor Konferensi Asia-Afrika 1955:",
+      "options": [
+        "Indonesia",
+        "India",
+        "Pakistan",
+        "Myanmar",
+        "Sri Lanka",
+        "Jepang"
+      ],
+      "correct_answer": [
+        "Indonesia",
+        "India",
+        "Pakistan",
+        "Myanmar",
+        "Sri Lanka"
+      ],
+      "fact_explanation": "Lima negara pemrakarsa KAA 1955 adalah Indonesia, India, Pakistan, Myanmar (Birma), dan Sri Lanka (Ceylon)."
+    },
+    {
+      "id": "q-sej-kaa-3",
+      "topic_id": "top-sej-kaa-1955",
+      "type": "fill_blank",
+      "prompt": "Dokumen hasil utama Konferensi Asia-Afrika 1955 yang memuat sepuluh prinsip perdamaian dunia disebut ____.",
+      "options": [
+        "Dasasila Bandung",
+        "Piagam Jakarta",
+        "Perjanjian Linggarjati",
+        "Deklarasi Djuanda"
+      ],
+      "correct_answer": "Dasasila Bandung",
+      "fact_explanation": "Dasasila Bandung menjadi prinsip dasar kerja sama internasional dan cikal bakal Gerakan Non-Blok (1961)."
+    },
+    {
+      "id": "q-sej-ord-1",
+      "topic_id": "top-sej-orde-lama-baru",
+      "type": "fill_blank",
+      "prompt": "Dekrit Presiden yang membubarkan Konstituante dan memberlakukan kembali UUD 1945 diterbitkan pada ____.",
+      "options": [
+        "5 Juli 1959",
+        "11 Maret 1966",
+        "21 Mei 1998",
+        "18 Agustus 1945"
+      ],
+      "correct_answer": "5 Juli 1959",
+      "fact_explanation": "Dekrit Presiden 5 Juli 1959 mengakhiri masa Demokrasi Liberal dan memulai era Demokrasi Terpimpin."
+    },
+    {
+      "id": "q-sej-ord-2",
+      "topic_id": "top-sej-orde-lama-baru",
+      "type": "matching",
+      "prompt": "Pasangkan istilah sejarah Indonesia 1959–1998 dengan maknanya:",
+      "options": [
+        {
+          "left": "Supersemar (1966)",
+          "right": "Mandat pemulihan keamanan"
+        },
+        {
+          "left": "Pelita (1969)",
+          "right": "Rencana Pembangunan Lima Tahun"
+        },
+        {
+          "left": "Krisis Moneter (1997)",
+          "right": "Anjloknya nilai tukar rupiah"
+        }
+      ],
+      "correct_answer": {
+        "Supersemar (1966)": "Mandat pemulihan keamanan",
+        "Pelita (1969)": "Rencana Pembangunan Lima Tahun",
+        "Krisis Moneter (1997)": "Anjloknya nilai tukar rupiah"
+      },
+      "fact_explanation": "Ketiga peristiwa tersebut merupakan tonggak utama dinamika politik-ekonomi Indonesia modern."
+    },
+    {
+      "id": "q-sej-ord-3",
+      "topic_id": "top-sej-orde-lama-baru",
+      "type": "fill_blank",
+      "prompt": "Pada tahun 1984, program pembangunan pertanian Indonesia berhasil mencapai ____.",
+      "options": [
+        "swasembada beras",
+        "deklarasi kemerdekaan",
+        "pemilu langsung pertama",
+        "pembentukan Konstituante"
+      ],
+      "correct_answer": "swasembada beras",
+      "fact_explanation": "Modernisasi pertanian melalui Revolusi Hijau membawa Indonesia mencapai swasembada beras pada tahun 1984."
+    },
+    {
+      "id": "q-sej-ref-1",
+      "topic_id": "top-sej-reformasi-1998",
+      "type": "fill_blank",
+      "prompt": "Pengunduran diri Presiden Soeharto yang menandai awal Era Reformasi terjadi pada tanggal ____.",
+      "options": [
+        "21 Mei 1998",
+        "7 Juni 1999",
+        "5 Juli 1959",
+        "17 Agustus 1998"
+      ],
+      "correct_answer": "21 Mei 1998",
+      "fact_explanation": "Pada 21 Mei 1998, Soeharto mengundurkan diri dan Wakil Presiden B.J. Habibie dilantik menjadi Presiden RI."
+    },
+    {
+      "id": "q-sej-ref-2",
+      "topic_id": "top-sej-reformasi-1998",
+      "type": "matching",
+      "prompt": "Pasangkan capaian Era Reformasi dengan waktunya:",
+      "options": [
+        {
+          "left": "Amandemen UUD 1945",
+          "right": "Empat tahap (1999–2002)"
+        },
+        {
+          "left": "Pemilu Multipartai Reformasi",
+          "right": "7 Juni 1999"
+        },
+        {
+          "left": "Pilpres Langsung Pertama",
+          "right": "Tahun 2004"
+        }
+      ],
+      "correct_answer": {
+        "Amandemen UUD 1945": "Empat tahap (1999–2002)",
+        "Pemilu Multipartai Reformasi": "7 Juni 1999",
+        "Pilpres Langsung Pertama": "Tahun 2004"
+      },
+      "fact_explanation": "Amandemen UUD 1945 melahirkan sistem pemilihan presiden langsung mulai tahun 2004 serta pembatasan masa jabatan."
+    },
+    {
+      "id": "q-sej-ref-3",
+      "topic_id": "top-sej-reformasi-1998",
+      "type": "word_bank",
+      "prompt": "Susun lembaga baru hasil Amandemen UUD 1945 di Era Reformasi:",
+      "options": [
+        "Mahkamah Konstitusi",
+        "dan",
+        "Dewan Perwakilan Daerah",
+        "Konstituante"
+      ],
+      "correct_answer": [
+        "Mahkamah Konstitusi",
+        "dan",
+        "Dewan Perwakilan Daerah"
+      ],
+      "fact_explanation": "Amandemen UUD 1945 membentuk Mahkamah Konstitusi (MK) dan Dewan Perwakilan Daerah (DPD)."
+    },
+    {
+      "id": "q-sej-kun-1",
+      "topic_id": "top-sej-peradaban-kuno",
+      "type": "matching",
+      "prompt": "Pasangkan peradaban kuno dengan sistem tulisan atau warisannya:",
+      "options": [
+        {
+          "left": "Mesopotamia",
+          "right": "Aksara paku (cuneiform)"
+        },
+        {
+          "left": "Mesir Kuno",
+          "right": "Tulisan hieroglif & Piramida"
+        },
+        {
+          "left": "Yunani Kuno",
+          "right": "Demokrasi Athena & filsafat"
+        }
+      ],
+      "correct_answer": {
+        "Mesopotamia": "Aksara paku (cuneiform)",
+        "Mesir Kuno": "Tulisan hieroglif & Piramida",
+        "Yunani Kuno": "Demokrasi Athena & filsafat"
+      },
+      "fact_explanation": "Peradaban kuno mewariskan tulisan, hukum tertulis, astronomi kalender, dan konsep demokrasi."
+    },
+    {
+      "id": "q-sej-kun-2",
+      "topic_id": "top-sej-peradaban-kuno",
+      "type": "fill_blank",
+      "prompt": "Peradaban Mesopotamia tumbuh subur di antara dua sungai besar di Asia Barat, yaitu ____.",
+      "options": [
+        "Eufrat dan Tigris",
+        "Nil dan Kongo",
+        "Indus dan Gangga",
+        "Kuning dan Yangtze"
+      ],
+      "correct_answer": "Eufrat dan Tigris",
+      "fact_explanation": "Kata Mesopotamia berasal dari bahasa Yunani yang berarti 'tanah di antara dua sungai', yakni Eufrat dan Tigris."
+    },
+    {
+      "id": "q-sej-kun-3",
+      "topic_id": "top-sej-peradaban-kuno",
+      "type": "fill_blank",
+      "prompt": "Kodifikasi hukum tertulis awal di Romawi yang disusun pada tahun 450 SM disebut ____.",
+      "options": [
+        "Hukum Dua Belas Meja",
+        "Dasasila Bandung",
+        "Magna Carta",
+        "Piagam PBB"
+      ],
+      "correct_answer": "Hukum Dua Belas Meja",
+      "fact_explanation": "Lex Duodecim Tabularum (Hukum Dua Belas Meja) menjadi dasar sistem hukum sipil Romawi."
+    },
+    {
+      "id": "q-sej-renais-1",
+      "topic_id": "top-sej-renaisans-ilmiah",
+      "type": "fill_blank",
+      "prompt": "Penemu mesin cetak huruf bergerak sekitar tahun 1440 di Jerman yang mempercepat penyebaran ilmu di Eropa adalah ____.",
+      "options": [
+        "Johannes Gutenberg",
+        "James Watt",
+        "Isaac Newton",
+        "Galileo Galilei"
+      ],
+      "correct_answer": "Johannes Gutenberg",
+      "fact_explanation": "Mesin cetak Gutenberg merevolusi penyebaran buku, peta, dan literatur ilmiah selama masa Renaisans."
+    },
+    {
+      "id": "q-sej-renais-2",
+      "topic_id": "top-sej-renaisans-ilmiah",
+      "type": "matching",
+      "prompt": "Pasangkan tokoh Revolusi Ilmiah dengan karyanya:",
+      "options": [
+        {
+          "left": "Nicolaus Copernicus",
+          "right": "Teori heliosentris (1543)"
+        },
+        {
+          "left": "Isaac Newton",
+          "right": "Principia Mathematica (1687)"
+        },
+        {
+          "left": "Johannes Gutenberg",
+          "right": "Mesin cetak bergerak (~1440)"
+        }
+      ],
+      "correct_answer": {
+        "Nicolaus Copernicus": "Teori heliosentris (1543)",
+        "Isaac Newton": "Principia Mathematica (1687)",
+        "Johannes Gutenberg": "Mesin cetak bergerak (~1440)"
+      },
+      "fact_explanation": "Penemuan dan riset tokoh-tokoh ini menjadi fondasi sains modern."
+    },
+    {
+      "id": "q-sej-renais-3",
+      "topic_id": "top-sej-renaisans-ilmiah",
+      "type": "fill_blank",
+      "prompt": "Secara harfiah, istilah 'Renaisans' yang berkembang dari Italia pada abad ke-14 hingga ke-17 berarti ____.",
+      "options": [
+        "kelahiran kembali",
+        "zaman kegelapan",
+        "revolusi uap",
+        "perang dingin"
+      ],
+      "correct_answer": "kelahiran kembali",
+      "fact_explanation": "Renaisans berarti kelahiran kembali minat terhadap ilmu pengetahuan, filsafat, dan seni klasik."
+    },
+    {
+      "id": "q-sej-ind-1",
+      "topic_id": "top-sej-revolusi-industri",
+      "type": "fill_blank",
+      "prompt": "Tokoh yang mematenkan penyempurnaan mesin uap berkondensor terpisah pada tahun 1769 adalah ____.",
+      "options": [
+        "James Watt",
+        "James Hargreaves",
+        "Thomas Edison",
+        "Nikola Tesla"
+      ],
+      "correct_answer": "James Watt",
+      "fact_explanation": "Penyempurnaan mesin uap oleh James Watt pada 1769 mempercepat mekanisasi pabrik dan transportasi kereta api."
+    },
+    {
+      "id": "q-sej-ind-2",
+      "topic_id": "top-sej-revolusi-industri",
+      "type": "word_bank",
+      "prompt": "Urutkan tonggak inovasi Revolusi Industri Pertama di Inggris:",
+      "options": [
+        "Spinning Jenny (1764)",
+        "Mesin Uap Watt (1769)",
+        "Kereta Stockton–Darlington (1825)",
+        "Komputer Digital"
+      ],
+      "correct_answer": [
+        "Spinning Jenny (1764)",
+        "Mesin Uap Watt (1769)",
+        "Kereta Stockton–Darlington (1825)"
+      ],
+      "fact_explanation": "Revolusi Industri Pertama dimulai dari tekstil (1764), berlanjut ke tenaga uap (1769), lalu kereta api umum (1825)."
+    },
+    {
+      "id": "q-sej-ind-3",
+      "topic_id": "top-sej-revolusi-industri",
+      "type": "fill_blank",
+      "prompt": "Revolusi Industri Pertama pada abad ke-18 bermula di negara ____.",
+      "options": [
+        "Inggris (Britania Raya)",
+        "Prancis",
+        "Jepang",
+        "Amerika Serikat"
+      ],
+      "correct_answer": "Inggris (Britania Raya)",
+      "fact_explanation": "Inggris menjadi pelopor Revolusi Industri karena ketersediaan batu bara, modal dagang, dan inovasi teknologi."
+    },
+    {
+      "id": "q-sej-pd-1",
+      "topic_id": "top-sej-pd-pbb-perang-dingin",
+      "type": "fill_blank",
+      "prompt": "Perserikatan Bangsa-Bangsa (PBB) resmi berdiri setelah Piagam PBB berlaku pada tanggal ____.",
+      "options": [
+        "24 Oktober 1945",
+        "17 Agustus 1945",
+        "18 April 1955",
+        "9 November 1989"
+      ],
+      "correct_answer": "24 Oktober 1945",
+      "fact_explanation": "Setiap tanggal 24 Oktober diperingati sebagai Hari PBB sesuai berlakunya Piagam PBB pada 24 Oktober 1945."
+    },
+    {
+      "id": "q-sej-pd-2",
+      "topic_id": "top-sej-pd-pbb-perang-dingin",
+      "type": "matching",
+      "prompt": "Pasangkan blok atau peristiwa Perang Dingin dengan keterangannya:",
+      "options": [
+        {
+          "left": "NATO (1949)",
+          "right": "Aliansi pertahanan Blok Barat"
+        },
+        {
+          "left": "Pakta Warsawa (1955)",
+          "right": "Aliansi militer Blok Timur"
+        },
+        {
+          "left": "Tembok Berlin (1989)",
+          "right": "Runtuhnya simbol pemisah Eropa"
+        }
+      ],
+      "correct_answer": {
+        "NATO (1949)": "Aliansi pertahanan Blok Barat",
+        "Pakta Warsawa (1955)": "Aliansi militer Blok Timur",
+        "Tembok Berlin (1989)": "Runtuhnya simbol pemisah Eropa"
+      },
+      "fact_explanation": "Rivalitas Blok Barat dan Blok Timur berakhir seiring runtuhnya Tembok Berlin (1989) dan bubarnya Uni Soviet (1991)."
+    },
+    {
+      "id": "q-sej-pd-3",
+      "topic_id": "top-sej-pd-pbb-perang-dingin",
+      "type": "word_bank",
+      "prompt": "Susun dua negara adidaya utama yang bersaing selama Perang Dingin (1947–1991):",
+      "options": [
+        "Amerika Serikat",
+        "dan",
+        "Uni Soviet",
+        "Kerajaan Majapahit"
+      ],
+      "correct_answer": [
+        "Amerika Serikat",
+        "dan",
+        "Uni Soviet"
+      ],
+      "fact_explanation": "Perang Dingin merupakan persaingan geopolitik antara Amerika Serikat (Blok Barat) dan Uni Soviet (Blok Timur)."
+    }
+  ]
+}

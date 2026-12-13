@@ -1,0 +1,2583 @@
+{
+  "version": "2.0.0",
+  "updated_at": "2026-12-13T00:00:00Z",
+  "subjects": [
+    {
+      "id": "sub-bahasa-indonesia",
+      "pillar": "bahasa",
+      "title": "Bahasa Indonesia",
+      "subtitle": "EYD Edisi V, kalimat efektif, teks & karya ilmiah",
+      "education_levels": [
+        "SD",
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "total_topics": 4
+    },
+    {
+      "id": "sub-bahasa-inggris",
+      "pillar": "bahasa",
+      "title": "Bahasa Inggris",
+      "subtitle": "Tenses, kalimat pasif, kondisional & reading akademik",
+      "education_levels": [
+        "SD",
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "total_topics": 4
+    },
+    {
+      "id": "sub-bahasa-jepang",
+      "pillar": "bahasa",
+      "title": "Bahasa Jepang",
+      "subtitle": "Hiragana, Katakana, partikel SOV & bilangan",
+      "education_levels": [
+        "SD",
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "total_topics": 3
+    },
+    {
+      "id": "sub-bahasa-arab",
+      "pillar": "bahasa",
+      "title": "Bahasa Arab",
+      "subtitle": "Huruf Hijaiyah, isim-fi'il-harf & percakapan dasar",
+      "education_levels": [
+        "SD",
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "total_topics": 3
+    },
+    {
+      "id": "sub-bahasa-mandarin",
+      "pillar": "bahasa",
+      "title": "Bahasa Mandarin",
+      "subtitle": "Hanyu Pinyin, empat nada & tata kalimat SVO",
+      "education_levels": [
+        "SD",
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "total_topics": 2
+    },
+    {
+      "id": "sub-bahasa-daerah",
+      "pillar": "bahasa",
+      "title": "Bahasa Daerah Nusantara",
+      "subtitle": "Unggah-ungguh Bahasa Jawa & Undak-Usuk Basa Sunda",
+      "education_levels": [
+        "SD",
+        "SMP",
+        "SMA/SMK"
+      ],
+      "total_topics": 2
+    }
+  ],
+  "topics": [
+    {
+      "id": "top-ind-eyd-kalimat-efektif",
+      "subject_id": "sub-bahasa-indonesia",
+      "title": "Kaidah EYD Edisi V & Kalimat Efektif",
+      "read_minutes": 5,
+      "education_levels": [
+        "SD",
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Memahami pembaruan Ejaan yang Disempurnakan Edisi V (2022) dan syarat penyusunan kalimat bahasa Indonesia yang lugas serta tidak ambigu.",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Konsep Inti EYD Edisi V",
+          "body": "Ejaan yang Disempurnakan (EYD) Edisi V ditetapkan oleh Badan Pengembangan dan Pembinaan Bahasa Kemendikbudristek pada 16 Agustus 2022 menggantikan PUEBI. Pedoman ini mengatur pemakaian huruf, penulisan kata, penggunaan tanda baca, dan penulisan unsur serapan."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Pembaruan Penting dalam EYD V",
+          "body": "Beberapa kaidah penting di EYD V antara lain penambahan gabungan huruf vokal monoftong 'eu' (seperti pada kata eurih dan seudati) serta aturan bentuk terikat 'maha-' yang merujuk pada sifat atau nama Tuhan ditulis terpisah dengan awal kapital, misalnya Tuhan Yang Maha Kuasa dan Yang Maha Esa."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Syarat Kalimat Efektif",
+          "body": "Kalimat efektif harus memenuhi kesepadanan struktur (subjek dan predikat jelas tanpa didahului preposisi di awal subjek), kehematan kata (menghindari pleonasme seperti 'para siswa-siswa'), keparalelan imbuhan, dan kelogisan makna."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Contoh Perbaikan & Rangkuman",
+          "body": "Kalimat 'Kepada para hadirin dimohon berdiri' tidak efektif karena subjek didahului kata depan 'kepada'. Bentuk bakunya adalah 'Para hadirin dimohon berdiri'. Menggabungkan ketepatan ejaan EYD V dan struktur SPOK menghasilkan komunikasi tertulis yang jelas."
+        }
+      ],
+      "vocabulary": [
+        {
+          "term": "Monoftong",
+          "pronunciation": "/mo-nof-tong/",
+          "meaning": "Gabungan dua huruf vokal yang dilafalkan satu bunyi (eu)",
+          "lang": "id-ID"
+        },
+        {
+          "term": "Kesepadanan",
+          "pronunciation": "/ke-se-pa-dan-an/",
+          "meaning": "Keseimbangan antara gagasan dan struktur subjek-predikat",
+          "lang": "id-ID"
+        },
+        {
+          "term": "Pleonasme",
+          "pronunciation": "/ple-o-nas-me/",
+          "meaning": "Pemakaian kata berlebih yang maknanya sudah terkandung",
+          "lang": "id-ID"
+        },
+        {
+          "term": "Unsur Serapan",
+          "pronunciation": "/un-sur se-ra-pan/",
+          "meaning": "Kata dari bahasa daerah atau asing yang diserap ke bahasa Indonesia",
+          "lang": "id-ID"
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Ejaan_yang_Disempurnakan",
+          "https://ejaan.kemdikbud.go.id/",
+          "https://badanbahasa.kemdikbud.go.id/produk-detail/723/eyd-edisi-v",
+          "https://linguistics.stackexchange.com/questions/31870/why-did-old-english-lose-both-thorn-and-eth",
+          "https://linguistics.stackexchange.com/questions/1069/is-there-really-a-difference-between-agglutinative-and-non-agglutinative-languag"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Ejaan_yang_Disempurnakan",
+        "wikipedia_revision": "29512418",
+        "forum_urls": [
+          "https://linguistics.stackexchange.com/questions/31870/why-did-old-english-lose-both-thorn-and-eth",
+          "https://linguistics.stackexchange.com/questions/1069/is-there-really-a-difference-between-agglutinative-and-non-agglutinative-languag"
+        ],
+        "official_urls": [
+          "https://ejaan.kemdikbud.go.id/",
+          "https://badanbahasa.kemdikbud.go.id/produk-detail/723/eyd-edisi-v"
+        ],
+        "reference_type": "official_standard",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-ind-teks-eksposisi-argumentasi",
+      "subject_id": "sub-bahasa-indonesia",
+      "title": "Teks Eksposisi, Argumentasi & Deskripsi",
+      "read_minutes": 5,
+      "education_levels": [
+        "SMP",
+        "SMA/SMK"
+      ],
+      "summary": "Membedakan tujuan komunikatif, struktur bagian, serta ciri kebahasaan teks eksposisi, argumentasi, dan deskripsi secara akurat.",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Pengertian dan Tujuan Teks Eksposisi",
+          "body": "Secara etimologis, eksposisi berasal dari kata Latin 'exposition' yang berarti membuka atau memaparkan. Teks eksposisi bertujuan menjelaskan informasi atau pengetahuan secara objektif agar pembaca memperoleh wawasan baru."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Struktur Teks Eksposisi",
+          "body": "Teks eksposisi disusun oleh tiga bagian utama: (1) Tesis atau pernyataan pendapat penulis terhadap suatu isu; (2) Rangkaian argumen berupa fakta, data statistik, dan alasan logis; serta (3) Penegasan ulang yang merangkum inti gagasan."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Perbedaan dengan Argumentasi & Deskripsi",
+          "body": "Berbeda dari eksposisi yang bersifat informatif, teks argumentasi berfokus meyakinkan pembaca agar menyetujui sikap penulis melalui pembuktian bukti empiris. Sementara itu, teks deskripsi melukiskan objek, tempat, atau suasana berdasarkan pengamatan pancaindra."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Kaidah Kebahasaan Utama",
+          "body": "Teks eksposisi dan argumentasi umumnya menggunakan kata teknis sesuai topik, konjungsi kausalitas (sebab, akibatnya, oleh karena itu), kata kerja mental (menyimpulkan, memperkirakan), serta kalimat fakta untuk menjaga kredibilitas."
+        }
+      ],
+      "vocabulary": [
+        {
+          "term": "Tesis",
+          "pronunciation": "/te-sis/",
+          "meaning": "Pernyataan pendapat utama di awal teks eksposisi",
+          "lang": "id-ID"
+        },
+        {
+          "term": "Kausalitas",
+          "pronunciation": "/kau-sa-li-tas/",
+          "meaning": "Hubungan sebab dan akibat antargagasan",
+          "lang": "id-ID"
+        },
+        {
+          "term": "Objektif",
+          "pronunciation": "/ob-jek-tif/",
+          "meaning": "Berdasarkan keadaan nyata tanpa dipengaruhi opini pribadi",
+          "lang": "id-ID"
+        },
+        {
+          "term": "Konjungsi",
+          "pronunciation": "/kon-jung-si/",
+          "meaning": "Kata penghubung antarfrasa, antarklausa, atau antarkalimat",
+          "lang": "id-ID"
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Eksposisi",
+          "https://kbbi.kemdikbud.go.id/",
+          "https://buku.kemdikbud.go.id/",
+          "https://linguistics.stackexchange.com/questions/2427/what-characteristics-are-unique-to-english-or-at-least-rare-among-language-as-a",
+          "https://linguistics.stackexchange.com/questions/3484/whats-the-difference-between-syntax-and-grammar"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Eksposisi",
+        "wikipedia_revision": "25680967",
+        "forum_urls": [
+          "https://linguistics.stackexchange.com/questions/2427/what-characteristics-are-unique-to-english-or-at-least-rare-among-language-as-a",
+          "https://linguistics.stackexchange.com/questions/3484/whats-the-difference-between-syntax-and-grammar"
+        ],
+        "official_urls": [
+          "https://kbbi.kemdikbud.go.id/",
+          "https://buku.kemdikbud.go.id/"
+        ],
+        "reference_type": "curriculum_guideline",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-ind-majas-sastra",
+      "subject_id": "sub-bahasa-indonesia",
+      "title": "Majas, Idiom & Apresiasi Sastra Indonesia",
+      "read_minutes": 4,
+      "education_levels": [
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Mengenal klasifikasi gaya bahasa (majas perbandingan, pertentangan, sindiran, penegasan) serta perbedaan idiom dalam karya sastra.",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Pengertian Majas",
+          "body": "Majas atau gaya bahasa adalah pemanfaatan kekayaan bahasa dan ragam kiasan tertentu untuk memperoleh efek imajinatif, estetis, dan emosional pada pembaca maupun pendengar."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Majas Perbandingan & Pertentangan",
+          "body": "Majas perbandingan meliputi simile (memakai kata pembanding seperti 'bagai' atau 'laksana'), metafora (perbandingan langsung tanpa kata hubung, misalnya 'raja siang'), dan personifikasi (memberi sifat manusia pada benda mati). Majas pertentangan mencakup hiperbola (melebih-lebihkan) dan litotes (merendahkan diri)."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Majas Sindiran & Penegasan",
+          "body": "Majas sindiran terdiri atas ironi (sindiran halus berlawanan makna), sinisme (sindiran agak kasar), dan sarkasme (sindiran tajam). Majas penegasan seperti repetisi dan klimaks dipakai untuk memperkuat tekanan gagasan."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Perbedaan Majas dan Idiom",
+          "body": "Idiom adalah gabungan kata yang membentuk makna baru yang tidak dapat ditelusuri dari makna unsur kata pembentuknya, contohnya 'buah tangan' (oleh-oleh) dan 'kambing hitam' (pihak yang dipersalahkan)."
+        }
+      ],
+      "vocabulary": [
+        {
+          "term": "Personifikasi",
+          "pronunciation": "/per-so-ni-fi-ka-si/",
+          "meaning": "Penginsanan benda mati seolah bernyawa seperti manusia",
+          "lang": "id-ID"
+        },
+        {
+          "term": "Litotes",
+          "pronunciation": "/li-to-tes/",
+          "meaning": "Ungkapan mengecilkan kenyataan untuk merendahkan diri",
+          "lang": "id-ID"
+        },
+        {
+          "term": "Metafora",
+          "pronunciation": "/me-ta-fo-ra/",
+          "meaning": "Kiasan langsung berdasarkan persamaan sifat",
+          "lang": "id-ID"
+        },
+        {
+          "term": "Idiom",
+          "pronunciation": "/i-di-om/",
+          "meaning": "Konstruksi kata dengan makna khusus yang tidak harfiah",
+          "lang": "id-ID"
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Majas",
+          "https://badanbahasa.kemdikbud.go.id/",
+          "https://kbbi.kemdikbud.go.id/",
+          "https://linguistics.stackexchange.com/questions/31870/why-did-old-english-lose-both-thorn-and-eth",
+          "https://linguistics.stackexchange.com/questions/2427/what-characteristics-are-unique-to-english-or-at-least-rare-among-language-as-a"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Majas",
+        "wikipedia_revision": "30213194",
+        "forum_urls": [
+          "https://linguistics.stackexchange.com/questions/31870/why-did-old-english-lose-both-thorn-and-eth",
+          "https://linguistics.stackexchange.com/questions/2427/what-characteristics-are-unique-to-english-or-at-least-rare-among-language-as-a"
+        ],
+        "official_urls": [
+          "https://badanbahasa.kemdikbud.go.id/",
+          "https://kbbi.kemdikbud.go.id/"
+        ],
+        "reference_type": "linguistic_reference",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-ind-karya-ilmiah",
+      "subject_id": "sub-bahasa-indonesia",
+      "title": "Penulisan Karya Ilmiah, Sitasi & Paragraf Akademik",
+      "read_minutes": 5,
+      "education_levels": [
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Sistematika penulisan karya tulis ilmiah, kohesi-koherensi paragraf akademik, serta prinsip sitasi untuk menghindari plagiarisme.",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Hakikat Karya Ilmiah",
+          "body": "Karya ilmiah adalah tulisan yang disusun berdasarkan hasil pengamatan, penelitian, atau kajian pustaka yang mengikuti metode ilmiah dan konvensi akademik. Setiap klaim harus didukung data objektif dan dapat diuji ulang."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Sistematika Umum Karya Ilmiah",
+          "body": "Struktur inti karya ilmiah mencakup judul, abstrak (ringkasan tujuan, metode, dan hasil), pendahuluan (latar belakang dan rumusan masalah), tinjauan pustaka, metodologi, hasil dan pembahasan, simpulan, serta daftar pustaka."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Kohesi dan Koherensi Paragraf",
+          "body": "Paragraf akademik yang baik memiliki satu kalimat topik dan beberapa kalimat penjelas. Kohesi tercapai lewat kepaduan bentuk (kata rujukan dan konjungsi), sedangkan koherensi tercapai lewat keterkaitan logis antaride."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Etika Sitasi & Pencegahan Plagiarisme",
+          "body": "Dalam EYD Edisi V, format daftar pustaka diserahkan kepada gaya selingkung akademik seperti APA, IEEE, atau Chicago. Pengutipan langsung maupun parafrase wajib mencantumkan sumber rujukan asli agar bebas dari plagiarisme."
+        }
+      ],
+      "vocabulary": [
+        {
+          "term": "Abstrak",
+          "pronunciation": "/ab-strak/",
+          "meaning": "Ikhtisar singkat seluruh isi karya ilmiah",
+          "lang": "id-ID"
+        },
+        {
+          "term": "Koherensi",
+          "pronunciation": "/ko-he-ren-si/",
+          "meaning": "Keterpaduan makna dan logika antarkalimat dalam paragraf",
+          "lang": "id-ID"
+        },
+        {
+          "term": "Parafrase",
+          "pronunciation": "/pa-ra-fra-se/",
+          "meaning": "Pengungkapan ulang gagasan sumber dengan kalimat sendiri",
+          "lang": "id-ID"
+        },
+        {
+          "term": "Sitasi",
+          "pronunciation": "/si-ta-si/",
+          "meaning": "Penyebutan rujukan sumber informasi dalam teks akademik",
+          "lang": "id-ID"
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Karya_ilmiah",
+          "https://ejaan.kemdikbud.go.id/",
+          "https://rama.kemdikbud.go.id/",
+          "https://academia.stackexchange.com/questions/2219/how-should-i-deal-with-becoming-discouraged-as-a-graduate-student",
+          "https://academia.stackexchange.com/questions/51631/how-to-ask-dumb-questions"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Karya_ilmiah",
+        "wikipedia_revision": "29840763",
+        "forum_urls": [
+          "https://academia.stackexchange.com/questions/2219/how-should-i-deal-with-becoming-discouraged-as-a-graduate-student",
+          "https://academia.stackexchange.com/questions/51631/how-to-ask-dumb-questions"
+        ],
+        "official_urls": [
+          "https://ejaan.kemdikbud.go.id/",
+          "https://rama.kemdikbud.go.id/"
+        ],
+        "reference_type": "academic_guideline",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-eng-present-tenses",
+      "subject_id": "sub-bahasa-inggris",
+      "title": "Simple Present & Present Continuous Tense",
+      "read_minutes": 5,
+      "education_levels": [
+        "SD",
+        "SMP",
+        "SMA/SMK"
+      ],
+      "summary": "Membedakan penggunaan Simple Present Tense untuk kebiasaan dan fakta umum dengan Present Continuous Tense untuk aktivitas yang sedang berlangsung.",
+      "audio_lang": "en-US",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Simple Present Tense",
+          "body": "Simple Present Tense dipakai untuk kebiasaan berulang, jadwal tetap, dan fakta ilmiah. Polanya menggunakan Verb 1 (kata kerja dasar). Untuk subjek tunggal orang ketiga (he, she, it), tambahkan akhiran -s atau -es, seperti 'Water boils at 100 degrees Celsius'."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Kalimat Negatif & Tanya Simple Present",
+          "body": "Kalimat negatif dan tanya memakai kata bantu 'do' (I, you, we, they) atau 'does' (he, she, it), lalu kata kerja utama kembali ke bentuk dasar tanpa -s. Contohnya: 'Does she study science every morning?'"
+        },
+        {
+          "id": "sec-3",
+          "heading": "Present Continuous Tense",
+          "body": "Present Continuous Tense menyatakan kegiatan yang sedang berlangsung tepat saat berbicara atau tren sementara. Strukturnya adalah Subject + am/is/are + Verb-ing, misalnya 'They are reading a textbook right now'."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Stative Verbs yang Perlu Diperhatikan",
+          "body": "Kata kerja keadaan (stative verbs) seperti know, believe, belong, dan understand umumnya tidak digunakan dalam bentuk -ing, melainkan tetap memakai Simple Present meskipun terjadi saat ini."
+        }
+      ],
+      "vocabulary": [
+        {
+          "term": "Boils",
+          "pronunciation": "/bɔɪlz/",
+          "meaning": "Mendidih (orang ketiga tunggal)",
+          "lang": "en-US"
+        },
+        {
+          "term": "Routine",
+          "pronunciation": "/ruːˈtiːn/",
+          "meaning": "Rutinitas / kebiasaan tetap",
+          "lang": "en-US"
+        },
+        {
+          "term": "Right now",
+          "pronunciation": "/raɪt naʊ/",
+          "meaning": "Sekarang juga (penanda Continuous)",
+          "lang": "en-US"
+        },
+        {
+          "term": "Understand",
+          "pronunciation": "/ˌʌn.dərˈstænd/",
+          "meaning": "Memahami (stative verb)",
+          "lang": "en-US"
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://en.wikipedia.org/wiki/Simple_present",
+          "https://dictionary.cambridge.org/grammar/british-grammar/present-simple-i-work",
+          "https://english.stackexchange.com/questions/24750/how-do-you-quote-a-passage-that-has-used-sic-mistakenly",
+          "https://english.stackexchange.com/questions/9780/did-english-ever-have-a-formal-version-of-you"
+        ],
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Simple_present",
+        "wikipedia_revision": "1336461618",
+        "forum_urls": [
+          "https://english.stackexchange.com/questions/24750/how-do-you-quote-a-passage-that-has-used-sic-mistakenly",
+          "https://english.stackexchange.com/questions/9780/did-english-ever-have-a-formal-version-of-you"
+        ],
+        "official_urls": [
+          "https://dictionary.cambridge.org/grammar/british-grammar/present-simple-i-work"
+        ],
+        "reference_type": "grammar_reference",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-eng-past-perfect",
+      "subject_id": "sub-bahasa-inggris",
+      "title": "Simple Past, Present Perfect & Irregular Verbs",
+      "read_minutes": 5,
+      "education_levels": [
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Cara tepat memilih Simple Past untuk waktu lampau spesifik dan Present Perfect untuk pengalaman atau peristiwa yang berdampak hingga kini.",
+      "audio_lang": "en-US",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Simple Past Tense",
+          "body": "Simple Past menyatakan peristiwa yang dimulai dan selesai pada waktu lampau yang jelas, seperti yesterday, two days ago, atau in 1945. Kata kerja beraturan memakai akhiran -ed (visited), sedangkan kata kerja tak beraturan berubah bentuk (go -> went, write -> wrote)."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Present Perfect Tense",
+          "body": "Present Perfect dibentuk dengan has/have + Verb 3 (past participle). Bentuk ini dipakai untuk pengalaman hidup tanpa waktu spesifik (ever/never), tindakan yang baru selesai (just/already), atau keadaan yang dimulai di masa lalu dan masih berlanjut (since/for)."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Perbedaan Kapan Memilih Keduanya",
+          "body": "Gunakan Simple Past jika waktu kejadian disebutkan secara spesifik: 'I visited Yogyakarta in 2023'. Gunakan Present Perfect jika fokusnya pada pengalaman atau hasil hingga kini: 'I have visited Yogyakarta twice'."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Kalimat Negatif & Tanya",
+          "body": "Simple Past memakai kata bantu 'did' + Verb 1 ('Did they finish the project?'). Sebaliknya, Present Perfect memindahkan 'has/have' ke depan subjek dan tetap memakai Verb 3 ('Have they finished the project?')."
+        }
+      ],
+      "vocabulary": [
+        {
+          "term": "Visited",
+          "pronunciation": "/ˈvɪz.ɪ.tɪd/",
+          "meaning": "Mengunjungi (V2/V3 regular)",
+          "lang": "en-US"
+        },
+        {
+          "term": "Written",
+          "pronunciation": "/ˈrɪt.ən/",
+          "meaning": "Ditulis / telah menulis (V3 dari write)",
+          "lang": "en-US"
+        },
+        {
+          "term": "Since",
+          "pronunciation": "/sɪns/",
+          "meaning": "Sejak (titik awal waktu)",
+          "lang": "en-US"
+        },
+        {
+          "term": "Already",
+          "pronunciation": "/ɔːlˈred.i/",
+          "meaning": "Sudah / telah selesai",
+          "lang": "en-US"
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://en.wikipedia.org/wiki/Present_perfect",
+          "https://dictionary.cambridge.org/grammar/british-grammar/past-simple-i-worked",
+          "https://english.stackexchange.com/questions/24750/how-do-you-quote-a-passage-that-has-used-sic-mistakenly",
+          "https://english.stackexchange.com/questions/9780/did-english-ever-have-a-formal-version-of-you"
+        ],
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Present_perfect",
+        "wikipedia_revision": "1379339040",
+        "forum_urls": [
+          "https://english.stackexchange.com/questions/24750/how-do-you-quote-a-passage-that-has-used-sic-mistakenly",
+          "https://english.stackexchange.com/questions/9780/did-english-ever-have-a-formal-version-of-you"
+        ],
+        "official_urls": [
+          "https://dictionary.cambridge.org/grammar/british-grammar/past-simple-i-worked"
+        ],
+        "reference_type": "grammar_reference",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-eng-passive-conditional",
+      "subject_id": "sub-bahasa-inggris",
+      "title": "Passive Voice & Conditional Sentences",
+      "read_minutes": 5,
+      "education_levels": [
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Mengubah kalimat aktif menjadi pasif (be + V3) serta menyusun kalimat pengandaian Tipe 0, 1, 2, dan 3 secara gramatikal.",
+      "audio_lang": "en-US",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Konsep Kalimat Pasif (Passive Voice)",
+          "body": "Passive Voice menekankan objek atau hasil tindakan daripada pelaku. Rumus utamanya adalah Subject + auxiliary 'be' (sesuai tenses) + Past Participle (V3). Contoh: 'The museum was built in 1920' atau 'English is spoken worldwide'."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Conditional Type 0 & Type 1",
+          "body": "Type 0 menyatakan fakta ilmiah umum (If + Simple Present, Simple Present): 'If you heat ice, it melts'. Type 1 menyatakan kemungkinan nyata di masa depan (If + Simple Present, will + V1): 'If it rains, we will stay inside'."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Conditional Type 2 & Type 3",
+          "body": "Type 2 menyatakan pengandaian yang tidak nyata saat ini (If + Simple Past, would + V1): 'If I had a map, I would show you'. Type 3 menyatakan penyesalan masa lampau yang mustahil diubah (If + Past Perfect, would have + V3)."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Rangkuman Pola",
+          "body": "Ingat konsistensi tenses pada klausa 'if' dan klausa hasil. Pada Conditional Type 2 formal, kata kerja 'be' untuk semua subjek umumnya memakai 'were' (If I were you)."
+        }
+      ],
+      "vocabulary": [
+        {
+          "term": "Built",
+          "pronunciation": "/bɪlt/",
+          "meaning": "Dibangun (V3 dari build)",
+          "lang": "en-US"
+        },
+        {
+          "term": "Condition",
+          "pronunciation": "/kənˈdɪʃ.ən/",
+          "meaning": "Syarat / kondisi",
+          "lang": "en-US"
+        },
+        {
+          "term": "Worldwide",
+          "pronunciation": "/ˌwɜːldˈwaɪd/",
+          "meaning": "Di seluruh dunia",
+          "lang": "en-US"
+        },
+        {
+          "term": "Hypothetical",
+          "pronunciation": "/ˌhaɪ.pəˈθet.ɪ.kəl/",
+          "meaning": "Bersifat pengandaian / hipotesis",
+          "lang": "en-US"
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://en.wikipedia.org/wiki/English_conditional_sentences",
+          "https://dictionary.cambridge.org/grammar/british-grammar/passive-voice",
+          "https://english.stackexchange.com/questions/24750/how-do-you-quote-a-passage-that-has-used-sic-mistakenly",
+          "https://english.stackexchange.com/questions/9780/did-english-ever-have-a-formal-version-of-you"
+        ],
+        "wikipedia_url": "https://en.wikipedia.org/wiki/English_conditional_sentences",
+        "wikipedia_revision": "1272201371",
+        "forum_urls": [
+          "https://english.stackexchange.com/questions/24750/how-do-you-quote-a-passage-that-has-used-sic-mistakenly",
+          "https://english.stackexchange.com/questions/9780/did-english-ever-have-a-formal-version-of-you"
+        ],
+        "official_urls": [
+          "https://dictionary.cambridge.org/grammar/british-grammar/passive-voice"
+        ],
+        "reference_type": "grammar_reference",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-eng-academic-reported",
+      "subject_id": "sub-bahasa-inggris",
+      "title": "Modals, Reported Speech & Academic Reading",
+      "read_minutes": 5,
+      "education_levels": [
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Penggunaan modal verbs untuk keharusan dan probabilitas, aturan backshift pada kalimat tidak langsung, serta strategi membaca teks akademik.",
+      "audio_lang": "en-US",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Modal Verbs dalam Konteks Akademik",
+          "body": "Modal verbs (can, could, may, might, must, should) selalu diikuti bare infinitive (V1 tanpa 'to'). Dalam teks ilmiah, 'may' dan 'might' dipakai untuk kehati-hatian (hedging), sedangkan 'must' menyatakan kewajiban atau simpulan logis yang kuat."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Reported Speech (Indirect Speech)",
+          "body": "Saat melaporkan ucapan orang lain dengan kata kerja lampau seperti 'said' atau 'told', terjadi pergeseran tenses ke belakang (backshift): Simple Present menjadi Simple Past, 'will' menjadi 'would', dan penanda waktu berubah (today -> that day)."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Pengecualian Backshift",
+          "body": "Apabila pernyataan yang dilaporkan berupa fakta ilmiah yang masih berlaku atau reporting verb berbentuk present ('She says that...'), tenses di dalam klausa tidak wajib digeser ke lampau."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Skimming & Scanning Academic Reading",
+          "body": "Skimming adalah membaca cepat paragraf pembuka dan kalimat topik untuk menangkap ide pokok teks, sedangkan scanning adalah memindai kata kunci, angka, atau tanggal spesifik untuk menjawab pertanyaan faktual."
+        }
+      ],
+      "vocabulary": [
+        {
+          "term": "Backshift",
+          "pronunciation": "/ˈbæk.ʃɪft/",
+          "meaning": "Pergeseran tenses ke bentuk lampau pada reported speech",
+          "lang": "en-US"
+        },
+        {
+          "term": "Skimming",
+          "pronunciation": "/ˈskɪm.ɪŋ/",
+          "meaning": "Membaca cepat untuk menemukan gagasan utama",
+          "lang": "en-US"
+        },
+        {
+          "term": "Scanning",
+          "pronunciation": "/ˈskæn.ɪŋ/",
+          "meaning": "Memindai teks untuk mencari informasi spesifik",
+          "lang": "en-US"
+        },
+        {
+          "term": "Inference",
+          "pronunciation": "/ˈɪn.fər.əns/",
+          "meaning": "Simpulan tersirat berdasarkan bukti teks",
+          "lang": "en-US"
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://en.wikipedia.org/wiki/Indirect_speech",
+          "https://dictionary.cambridge.org/grammar/british-grammar/reported-speech-indirect-speech",
+          "https://english.stackexchange.com/questions/24750/how-do-you-quote-a-passage-that-has-used-sic-mistakenly",
+          "https://english.stackexchange.com/questions/9780/did-english-ever-have-a-formal-version-of-you"
+        ],
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Indirect_speech",
+        "wikipedia_revision": "1390053557",
+        "forum_urls": [
+          "https://english.stackexchange.com/questions/24750/how-do-you-quote-a-passage-that-has-used-sic-mistakenly",
+          "https://english.stackexchange.com/questions/9780/did-english-ever-have-a-formal-version-of-you"
+        ],
+        "official_urls": [
+          "https://dictionary.cambridge.org/grammar/british-grammar/reported-speech-indirect-speech"
+        ],
+        "reference_type": "grammar_reference",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-jpn-hiragana-katakana",
+      "subject_id": "sub-bahasa-jepang",
+      "title": "Aksara Hiragana, Katakana & Salam Dasar",
+      "read_minutes": 5,
+      "education_levels": [
+        "SD",
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Mengenal dua sistem aksara fonetis Jepang (46 huruf dasar Hiragana & Katakana), aturan dakuten, serta salam perkenalan sehari-hari.",
+      "audio_lang": "ja-JP",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Sistem Penulisan Bahasa Jepang",
+          "body": "Bahasa Jepang modern menggunakan tiga jenis aksara: Hiragana, Katakana, dan Kanji. Hiragana dan Katakana merupakan aksara silabis (mewakili satu suku kata/mora), masing-masing memiliki 46 karakter dasar gojuon (lima vokal a-i-u-e-o dan kombinasinya)."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Fungsi Hiragana vs Katakana",
+          "body": "Hiragana (berbentuk melengkung) digunakan untuk menulis kata asli bahasa Jepang, partikel tata bahasa, dan akhiran kata kerja (okurigana). Katakana (bergaris tegas dan bersudut) dipakai untuk kata serapan asing (gairaigo), nama negara non-Kanji, dan penekanan."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Tanda Dakuten & Handakuten",
+          "body": "Penambahan tanda dakuten (dua titik miring ゛) mengubah konsonan tak bersuara menjadi bersuara, misalnya ka (か) menjadi ga (が) dan sa (さ) menjadi za (ざ). Tanda handakuten (lingkaran kecil ゜) pada baris ha mengubah bunyi h menjadi p, seperti ha (は) menjadi pa (ぱ)."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Salam & Ungkapan Sopan",
+          "body": "Salam utama meliputi Ohayou gozaimasu (selamat pagi), Konnichiwa (selamat siang), Konbanwa (selamat malam), dan Arigatou gozaimasu (terima kasih). Saat berkenalan, ucapkan Hajimemashite dan akhiri dengan Yoroshiku onegaishimasu."
+        }
+      ],
+      "vocabulary": [
+        {
+          "term": "おはようございます",
+          "pronunciation": "Ohayou gozaimasu",
+          "meaning": "Selamat pagi (sopan)",
+          "lang": "ja-JP"
+        },
+        {
+          "term": "こんにちは",
+          "pronunciation": "Konnichiwa",
+          "meaning": "Selamat siang / halo",
+          "lang": "ja-JP"
+        },
+        {
+          "term": "ありがとうございます",
+          "pronunciation": "Arigatou gozaimasu",
+          "meaning": "Terima kasih (sopan)",
+          "lang": "ja-JP"
+        },
+        {
+          "term": "はじめまして",
+          "pronunciation": "Hajimemashite",
+          "meaning": "Senang bertemu Anda (perkenalan)",
+          "lang": "ja-JP"
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Hiragana",
+          "https://www.jlpt.jp/e/about/levelsummary.html",
+          "https://japanese.stackexchange.com/questions/1254/what-are-the-differences-between-%e3%81%98-and-%e3%81%a2-and-%e3%81%9a-and-%e3%81%a5",
+          "https://japanese.stackexchange.com/questions/88/why-were-%e3%82%90-and-%e3%82%91-eliminated"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Hiragana",
+        "wikipedia_revision": "28016548",
+        "forum_urls": [
+          "https://japanese.stackexchange.com/questions/1254/what-are-the-differences-between-%e3%81%98-and-%e3%81%a2-and-%e3%81%9a-and-%e3%81%a5",
+          "https://japanese.stackexchange.com/questions/88/why-were-%e3%82%90-and-%e3%82%91-eliminated"
+        ],
+        "official_urls": [
+          "https://www.jlpt.jp/e/about/levelsummary.html"
+        ],
+        "reference_type": "language_standard",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-jpn-struktur-partikel",
+      "subject_id": "sub-bahasa-jepang",
+      "title": "Pola Kalimat SOV & Partikel Dasar Bahasa Jepang",
+      "read_minutes": 5,
+      "education_levels": [
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Memahami urutan kalimat Subjek-Objek-Predikat (SOV) serta fungsi partikel wa, ga, o, ni, dan de dalam kalimat sopan.",
+      "audio_lang": "ja-JP",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Urutan Kalimat SOV",
+          "body": "Berbeda dari bahasa Indonesia atau Inggris yang berpola SVO, bahasa Jepang menempatkan predikat atau kata kerja di akhir kalimat (SOV). Contohnya: 'Watashi wa hon o yomimasu' (Saya buku membaca)."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Partikel Topik (wa) dan Subjek (ga)",
+          "body": "Partikel 'wa' (ditulis dengan huruf は) menandai topik pembicaraan, misalnya 'Watashi wa gakusei desu' (Saya adalah pelajar). Partikel 'ga' (が) menandai subjek baru atau penekanan pelaku spesifik sebelum predikat."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Partikel Objek (o) dan Tempat (ni / de)",
+          "body": "Partikel 'o' (ditulis dengan を) menandai objek langsung kata kerja transitif ('Mizu o nomimasu' = minum air). Partikel 'ni' (に) menunjukkan tujuan arah atau waktu spesifik, sedangkan 'de' (で) menandai lokasi terjadinya suatu aktivitas."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Bentuk Kalimat Tanya dengan Ka",
+          "body": "Untuk mengubah kalimat pernyataan sopan menjadi pertanyaan, cukup tambahkan partikel 'ka' (か) di akhir kalimat tanpa mengubah susunan kata, misalnya 'Gakusei desu ka?' (Apakah Anda pelajar?)."
+        }
+      ],
+      "vocabulary": [
+        {
+          "term": "わたしはがくせいです",
+          "pronunciation": "Watashi wa gakusei desu",
+          "meaning": "Saya adalah pelajar",
+          "lang": "ja-JP"
+        },
+        {
+          "term": "ほんをよみます",
+          "pronunciation": "Hon o yomimasu",
+          "meaning": "Membaca buku",
+          "lang": "ja-JP"
+        },
+        {
+          "term": "がっこうへいきます",
+          "pronunciation": "Gakkou e ikimasu",
+          "meaning": "Pergi ke sekolah",
+          "lang": "ja-JP"
+        },
+        {
+          "term": "としょかんでべんきょうします",
+          "pronunciation": "Toshokan de benkyou shimasu",
+          "meaning": "Belajar di perpustakaan",
+          "lang": "ja-JP"
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://en.wikipedia.org/wiki/Japanese_particles",
+          "https://www.jpf.go.jp/e/project/japanese/teach/ts/index.html",
+          "https://japanese.stackexchange.com/questions/22/whats-the-difference-between-wa-%e3%81%af-and-ga-%e3%81%8c",
+          "https://japanese.stackexchange.com/questions/1096/what-is-the-difference-between-%e3%81%ab-and-%e3%81%ab%e3%81%af"
+        ],
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Japanese_particles",
+        "wikipedia_revision": "1375463365",
+        "forum_urls": [
+          "https://japanese.stackexchange.com/questions/22/whats-the-difference-between-wa-%e3%81%af-and-ga-%e3%81%8c",
+          "https://japanese.stackexchange.com/questions/1096/what-is-the-difference-between-%e3%81%ab-and-%e3%81%ab%e3%81%af"
+        ],
+        "official_urls": [
+          "https://www.jpf.go.jp/e/project/japanese/teach/ts/index.html"
+        ],
+        "reference_type": "language_standard",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-jpn-bilangan-waktu",
+      "subject_id": "sub-bahasa-jepang",
+      "title": "Bilangan, Penyebutan Waktu & Percakapan Harian",
+      "read_minutes": 4,
+      "education_levels": [
+        "SD",
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Cara berhitung dari 1 sampai 100 dalam sistem Sino-Jepang, membaca jam dan menit, serta menanyakan harga atau waktu.",
+      "audio_lang": "ja-JP",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Bilangan Dasar 1–10",
+          "body": "Angka 1 sampai 10 dalam sistem bacaan Sino-Jepang (on'yomi) adalah ichi (1), ni (2), san (3), yon/shi (4), go (5), roku (6), nana/shichi (7), hachi (8), kyuu/ku (9), dan juu (10)."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Membentuk Puluhan & Ratusan",
+          "body": "Bilangan belasan dibentuk dari juu + satuan (11 = juu-ichi, 15 = juu-go). Puluhan dibentuk dari angka + juu (20 = ni-juu, 50 = go-juu). Seratus adalah hyaku, dan seribu adalah sen."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Penyebutan Jam (-ji) dan Menit (-fun/-pun)",
+          "body": "Untuk menyatakan pukul, tambahkan akhiran '-ji' (時): 01.00 = ichi-ji, 04.00 = yo-ji (bukan yon-ji), 09.00 = ku-ji. Setengah jam ditambahkan 'han', misalnya 07.30 = shichi-ji han."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Bertanya Jam dan Harga",
+          "body": "Untuk menanyakan waktu sekarang, ucapkan 'Ima nan-ji desu ka?' (Sekarang jam berapa?). Untuk menanyakan harga barang saat berbelanja, gunakan ungkapan 'Kore wa ikura desu ka?' (Ini harganya berapa?)."
+        }
+      ],
+      "vocabulary": [
+        {
+          "term": "いまなんじですか",
+          "pronunciation": "Ima nan-ji desu ka",
+          "meaning": "Sekarang jam berapa?",
+          "lang": "ja-JP"
+        },
+        {
+          "term": "いち、に、さん",
+          "pronunciation": "Ichi, ni, san",
+          "meaning": "Satu, dua, tiga",
+          "lang": "ja-JP"
+        },
+        {
+          "term": "はん",
+          "pronunciation": "Han",
+          "meaning": "Setengah (30 menit)",
+          "lang": "ja-JP"
+        },
+        {
+          "term": "いくらですか",
+          "pronunciation": "Ikura desu ka",
+          "meaning": "Berapa harganya?",
+          "lang": "ja-JP"
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://en.wikipedia.org/wiki/Japanese_numerals",
+          "https://www.jlpt.jp/e/about/levelsummary.html",
+          "https://japanese.stackexchange.com/questions/328/how-to-choose-between-%e3%82%88%e3%82%93-yon-vs-%e3%81%97-shi-for-%e5%9b%9b-4-and-%e3%81%97%e3%81%a1-shichi-vs"
+        ],
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Japanese_numerals",
+        "wikipedia_revision": "1390335000",
+        "forum_urls": [
+          "https://japanese.stackexchange.com/questions/328/how-to-choose-between-%e3%82%88%e3%82%93-yon-vs-%e3%81%97-shi-for-%e5%9b%9b-4-and-%e3%81%97%e3%81%a1-shichi-vs"
+        ],
+        "official_urls": [
+          "https://www.jlpt.jp/e/about/levelsummary.html"
+        ],
+        "reference_type": "language_standard",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-arb-hijaiyah-salam",
+      "subject_id": "sub-bahasa-arab",
+      "title": "Huruf Hijaiyah, Harakat & Ungkapan Salam",
+      "read_minutes": 5,
+      "education_levels": [
+        "SD",
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Mengenal 28 huruf abjad Arab (Hijaiyah), arah penulisan dari kanan ke kiri, tanda vokal pendek (harakat), serta salam sehari-hari.",
+      "audio_lang": "ar-SA",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Karakteristik Abjad Arab (Hijaiyah)",
+          "body": "Abjad Arab atau huruf Hijaiyah ditulis dan dibaca dari kanan ke kiri (right-to-left). Sistem ini terdiri atas 28 huruf konsonan dasar (atau 29 jika memasukkan hamzah secara terpisah) dan bersifat kursif, yaitu huruf-hurufnya bersambung dalam satu kata."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Posisi Huruf & Enam Huruf Non-Sambung Kiri",
+          "body": "Bentuk huruf Arab dapat berubah tergantung posisinya di awal, tengah, akhir, atau berdiri sendiri. Namun, enam huruf—alif (ا), dal (د), dzal (ذ), ra (ر), zai (ز), dan waw (و)—tidak dapat disambung dengan huruf sesudahnya di sebelah kiri."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Harakat (Tanda Baca Vokal Pendek)",
+          "body": "Penulisan Arab standar umumnya adalah abjad konsonantal. Untuk memudahkan pembacaan, dipakai harakat: fathah (garis di atas untuk bunyi 'a'), kasrah (garis di bawah untuk bunyi 'i'), dhammah (di atas untuk bunyi 'u'), serta sukun untuk konsonan mati."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Ungkapan Salam & Kesopanan",
+          "body": "Salam utama adalah 'As-salamu alaykum' (keselamatan atas kalian) yang dijawab 'Wa alaykumus-salam'. Ungkapan pagi hari menggunakan 'Shabahul khair' (selamat pagi), dan ucapan terima kasih adalah 'Syukran'."
+        }
+      ],
+      "vocabulary": [
+        {
+          "term": "السلام عليكم",
+          "pronunciation": "As-salamu alaykum",
+          "meaning": "Semoga keselamatan tercurah atas kalian",
+          "lang": "ar-SA"
+        },
+        {
+          "term": "صباح الخير",
+          "pronunciation": "Shabahul khair",
+          "meaning": "Selamat pagi",
+          "lang": "ar-SA"
+        },
+        {
+          "term": "شكرا",
+          "pronunciation": "Syukran",
+          "meaning": "Terima kasih",
+          "lang": "ar-SA"
+        },
+        {
+          "term": "عفوا",
+          "pronunciation": "Afwan",
+          "meaning": "Sama-sama / mohon maaf",
+          "lang": "ar-SA"
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Abjad_Arab",
+          "https://www.britannica.com/topic/Arabic-alphabet",
+          "https://linguistics.stackexchange.com/questions/33693/why-do-english-transliterations-of-arabic-names-have-so-many-qs-in-them"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Abjad_Arab",
+        "wikipedia_revision": "29966713",
+        "forum_urls": [
+          "https://linguistics.stackexchange.com/questions/33693/why-do-english-transliterations-of-arabic-names-have-so-many-qs-in-them"
+        ],
+        "official_urls": [
+          "https://www.britannica.com/topic/Arabic-alphabet"
+        ],
+        "reference_type": "linguistic_reference",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-arb-isim-fiil-harf",
+      "subject_id": "sub-bahasa-arab",
+      "title": "Pembagian Kata (Isim, Fi'il, Harf) & Pola Kalimat",
+      "read_minutes": 5,
+      "education_levels": [
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Memahami tiga kelas kata utama dalam tata bahasa Arab (Nahwu) serta perbedaan Jumlah Ismiyah dan Jumlah Fi'liyah.",
+      "audio_lang": "ar-SA",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Tiga Jenis Kata (Al-Kalimah)",
+          "body": "Dalam tata bahasa Arab (Nahwu), seluruh kata dikelompokkan menjadi tiga kategori: Isim (kata benda, sifat, nama orang/tempat), Fi'il (kata kerja yang terikat waktu), dan Harf (kata tugas/preposisi yang maknanya jelas jika dirangkai dengan kata lain)."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Isim & Penanda Alif-Lam (ال)",
+          "body": "Isim memiliki jenis kelamin gramatikal: mudzakkar (maskulin) dan muannats (feminin, umumnya ditandai ta marbuthah ة). Penambahan awalan 'al-' (ال) mengubah isim nakirah (umum) menjadi ma'rifah (tertentu), misalnya 'kitabun' (sebuah buku) menjadi 'al-kitabu' (buku itu)."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Fi'il Madhi, Mudhari' & Amr",
+          "body": "Kata kerja Arab terbagi menurut waktu: Fi'il Madhi (lampau, contoh: kataba = telah menulis), Fi'il Mudhari' (sedang/akan berlangsung, contoh: yaktubu = sedang menulis), dan Fi'il Amr (kata perintah, contoh: uktub = tulislah)."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Jumlah Ismiyah vs Jumlah Fi'liyah",
+          "body": "Kalimat yang diawali kata benda disebut Jumlah Ismiyah (Mubtada + Khabar), seperti 'At-talibu mujtahidun' (Siswa itu rajin). Kalimat yang diawali kata kerja disebut Jumlah Fi'liyah (Fi'il + Fa'il), seperti 'Qara'a at-talibu al-kitaba'."
+        }
+      ],
+      "vocabulary": [
+        {
+          "term": "كتاب",
+          "pronunciation": "Kitabun",
+          "meaning": "Sebuah buku (isim)",
+          "lang": "ar-SA"
+        },
+        {
+          "term": "كتب",
+          "pronunciation": "Kataba",
+          "meaning": "Telah menulis (fi'il madhi)",
+          "lang": "ar-SA"
+        },
+        {
+          "term": "يكتب",
+          "pronunciation": "Yaktubu",
+          "meaning": "Sedang/akan menulis (fi'il mudhari')",
+          "lang": "ar-SA"
+        },
+        {
+          "term": "الطالب مجتهد",
+          "pronunciation": "At-talibu mujtahidun",
+          "meaning": "Siswa itu rajin (jumlah ismiyah)",
+          "lang": "ar-SA"
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://en.wikipedia.org/wiki/Arabic_grammar",
+          "https://www.britannica.com/topic/Arabic-language",
+          "https://linguistics.stackexchange.com/questions/33693/why-do-english-transliterations-of-arabic-names-have-so-many-qs-in-them"
+        ],
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Arabic_grammar",
+        "wikipedia_revision": "1387428824",
+        "forum_urls": [
+          "https://linguistics.stackexchange.com/questions/33693/why-do-english-transliterations-of-arabic-names-have-so-many-qs-in-them"
+        ],
+        "official_urls": [
+          "https://www.britannica.com/topic/Arabic-language"
+        ],
+        "reference_type": "linguistic_reference",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-arb-dhamir-perkenalan",
+      "subject_id": "sub-bahasa-arab",
+      "title": "Kata Ganti (Dhamir) & Percakapan Ta'aruf",
+      "read_minutes": 4,
+      "education_levels": [
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Mengenal kata ganti orang (Ana, Anta, Anti, Huwa, Hiya) dan menerapkannya dalam dialog perkenalan diri sederhana.",
+      "audio_lang": "ar-SA",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Kata Ganti Tunggal (Dhamir Munfashil)",
+          "body": "Kata ganti orang terpisah (dhamir munfashil) untuk tunggal meliputi: Ana (أنا = saya), Anta (أنتَ = kamu laki-laki), Anti (أنتِ = kamu perempuan), Huwa (هو = dia laki-laki), dan Hiya (هي = dia perempuan)."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Kata Ganti Kepemilikan (Dhamir Muttashil)",
+          "body": "Untuk menyatakan kepemilikan, dhamir dirangkai di akhir isim: '-i' untuk milikku (ismi = namaku), '-ka' untuk milikmu laki-laki (ismuka), dan '-ki' untuk milikmu perempuan (ismuki)."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Kalimat Perkenalan Diri",
+          "body": "Dalam percakapan ta'aruf, kita menanyakan nama dengan 'Ma ismuka?' (untuk laki-laki) atau 'Ma ismuki?' (untuk perempuan). Jawabannya adalah 'Ismi Ahmad, ana talibun min Indonesia' (Namaku Ahmad, saya pelajar dari Indonesia)."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Menanyakan Kabar & Asal",
+          "body": "Untuk menanyakan kabar, gunakan 'Kaifa haluka/haluki?' dan jawab 'Bikhair, alhamdulillah' (Baik, segala puji bagi Allah). Untuk menanyakan asal, gunakan 'Min aina anta/anti?'."
+        }
+      ],
+      "vocabulary": [
+        {
+          "term": "أنا",
+          "pronunciation": "Ana",
+          "meaning": "Saya",
+          "lang": "ar-SA"
+        },
+        {
+          "term": "ما اسمك",
+          "pronunciation": "Ma ismuka / ismuki",
+          "meaning": "Siapa namamu?",
+          "lang": "ar-SA"
+        },
+        {
+          "term": "كيف حالك",
+          "pronunciation": "Kaifa haluka / haluki",
+          "meaning": "Bagaimana kabarmu?",
+          "lang": "ar-SA"
+        },
+        {
+          "term": "من أين أنت",
+          "pronunciation": "Min aina anta / anti",
+          "meaning": "Dari mana asalmu?",
+          "lang": "ar-SA"
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Bahasa_Arab",
+          "https://www.britannica.com/topic/Arabic-language",
+          "https://linguistics.stackexchange.com/questions/14438/is-there-any-language-that-uses-different-pronouns-for-we-depending-on-whether"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Bahasa_Arab",
+        "wikipedia_revision": "30201372",
+        "forum_urls": [
+          "https://linguistics.stackexchange.com/questions/14438/is-there-any-language-that-uses-different-pronouns-for-we-depending-on-whether"
+        ],
+        "official_urls": [
+          "https://www.britannica.com/topic/Arabic-language"
+        ],
+        "reference_type": "linguistic_reference",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-zh-pinyin-nada",
+      "subject_id": "sub-bahasa-mandarin",
+      "title": "Sistem Hanyu Pinyin & Empat Nada Dasar",
+      "read_minutes": 5,
+      "education_levels": [
+        "SD",
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Memahami sistem romanisasi Hanyu Pinyin, struktur suku kata (konsonan awal + vokal akhir), serta empat nada pembeda makna dalam bahasa Mandarin.",
+      "audio_lang": "zh-CN",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Apa Itu Hanyu Pinyin?",
+          "body": "Hanyu Pinyin (sering disingkat Pinyin) adalah sistem romanisasi resmi bahasa Mandarin standar menggunakan alfabet Latin yang disetujui di Tiongkok pada tahun 1958 dan diakui secara internasional (ISO 7098) sebagai alat bantu pelafalan aksara Hanzi."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Struktur Suku Kata: Shengmu & Yunmu",
+          "body": "Setiap suku kata Pinyin umumnya terdiri atas konsonan awal (shengmu, seperti b, p, m, f, zh, ch, sh), vokal akhir (yunmu, seperti a, o, e, ai, ang), dan penanda nada di atas vokal utama."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Empat Nada Dasar (Shengdiao)",
+          "body": "Bahasa Mandarin bersifat tonal; perubahan tinggi-rendah nada mengubah arti kata. Nada 1 (ā) datar tinggi, Nada 2 (á) naik dari tengah ke tinggi, Nada 3 (ǎ) turun lalu naik, dan Nada 4 (à) turun tegas. Contoh klasik suku kata 'ma': mā (ibu), má (rami), mǎ (kuda), mà (memarahi)."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Nada Netral (Qingsheng)",
+          "body": "Selain empat nada utama, terdapat nada netral (ringan dan singkat tanpa tanda diakritik di atas vokal), seperti pada partikel tanya 'ma' atau suku kata kedua kata berulang seperti 'māma' (ibu)."
+        }
+      ],
+      "vocabulary": [
+        {
+          "term": "妈 (mā)",
+          "pronunciation": "mā (nada 1 datar)",
+          "meaning": "Ibu",
+          "lang": "zh-CN"
+        },
+        {
+          "term": "麻 (má)",
+          "pronunciation": "má (nada 2 naik)",
+          "meaning": "Rami / kesemutan",
+          "lang": "zh-CN"
+        },
+        {
+          "term": "马 (mǎ)",
+          "pronunciation": "mǎ (nada 3 turun-naik)",
+          "meaning": "Kuda",
+          "lang": "zh-CN"
+        },
+        {
+          "term": "骂 (mà)",
+          "pronunciation": "mà (nada 4 turun tegas)",
+          "meaning": "Memarahi",
+          "lang": "zh-CN"
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Hanyu_Pinyin",
+          "https://www.britannica.com/topic/Pinyin-romanization",
+          "https://chinese.stackexchange.com/questions/1120/resources-for-learning-mandarin-chinese",
+          "https://chinese.stackexchange.com/questions/737/is-there-a-lot-of-value-in-learning-to-write-chinese-characters"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Hanyu_Pinyin",
+        "wikipedia_revision": "29830003",
+        "forum_urls": [
+          "https://chinese.stackexchange.com/questions/1120/resources-for-learning-mandarin-chinese",
+          "https://chinese.stackexchange.com/questions/737/is-there-a-lot-of-value-in-learning-to-write-chinese-characters"
+        ],
+        "official_urls": [
+          "https://www.britannica.com/topic/Pinyin-romanization"
+        ],
+        "reference_type": "language_standard",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-zh-svo-salam",
+      "subject_id": "sub-bahasa-mandarin",
+      "title": "Struktur Kalimat SVO, Kata Pengukur & Salam",
+      "read_minutes": 4,
+      "education_levels": [
+        "SMP",
+        "SMA/SMK",
+        "Mahasiswa"
+      ],
+      "summary": "Menyusun kalimat dasar Subjek-Predikat-Objek, mengenal fungsi kata pengukur (liangci), serta salam harian bahasa Mandarin.",
+      "audio_lang": "zh-CN",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Pola Kalimat SVO tanpa Konjugasi",
+          "body": "Tata bahasa Mandarin memiliki struktur dasar Subjek + Kata Kerja + Objek (SVO), mirip dengan bahasa Indonesia dan Inggris. Kata kerja Mandarin tidak mengalami perubahan bentuk (konjugasi) berdasarkan subjek maupun waktu."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Kata Ganti & Kalimat Tanya 'Ma'",
+          "body": "Kata ganti tunggal meliputi wǒ (saya), nǐ (kamu), dan tā (dia). Untuk membuat kalimat tanya ya/tidak, cukup tambahkan partikel 'ma' (吗) di akhir pernyataan, misalnya 'Nǐ hǎo ma?' (Apa kabar?)."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Kata Pengukur (Measure Words / Liangci)",
+          "body": "Saat menyebutkan jumlah benda sebelum kata benda, bahasa Mandarin mewajibkan kata pengukur di antara angka dan kata benda. Kata pengukur paling umum adalah 'gè' (个), sedangkan buku memakai 'běn' (本): 'yī běn shū' (sebuah buku)."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Ungkapan Salam Sehari-hari",
+          "body": "Salam standar meliputi Nǐ hǎo (Halo), Zǎoshang hǎo (Selamat pagi), Xièxie (Terima kasih), Bú kèqi (Sama-sama), dan Zàijiàn (Sampai jumpa)."
+        }
+      ],
+      "vocabulary": [
+        {
+          "term": "你好",
+          "pronunciation": "Nǐ hǎo",
+          "meaning": "Halo",
+          "lang": "zh-CN"
+        },
+        {
+          "term": "谢谢",
+          "pronunciation": "Xièxie",
+          "meaning": "Terima kasih",
+          "lang": "zh-CN"
+        },
+        {
+          "term": "再见",
+          "pronunciation": "Zàijiàn",
+          "meaning": "Sampai jumpa",
+          "lang": "zh-CN"
+        },
+        {
+          "term": "一本书",
+          "pronunciation": "Yī běn shū",
+          "meaning": "Satu buah buku",
+          "lang": "zh-CN"
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://en.wikipedia.org/wiki/Chinese_grammar",
+          "https://www.britannica.com/topic/Chinese-languages",
+          "https://chinese.stackexchange.com/questions/89/%e7%9a%84-%e5%9c%b0-%e5%be%97-when-do-you-use-which",
+          "https://chinese.stackexchange.com/questions/253/how-do-i-decide-whether-to-use-%e5%8f%af%e4%bb%a5-%e4%bc%9a-or-%e8%83%bd"
+        ],
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Chinese_grammar",
+        "wikipedia_revision": "1381309868",
+        "forum_urls": [
+          "https://chinese.stackexchange.com/questions/89/%e7%9a%84-%e5%9c%b0-%e5%be%97-when-do-you-use-which",
+          "https://chinese.stackexchange.com/questions/253/how-do-i-decide-whether-to-use-%e5%8f%af%e4%bb%a5-%e4%bc%9a-or-%e8%83%bd"
+        ],
+        "official_urls": [
+          "https://www.britannica.com/topic/Chinese-languages"
+        ],
+        "reference_type": "linguistic_reference",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-drh-bahasa-jawa",
+      "subject_id": "sub-bahasa-daerah",
+      "title": "Unggah-Ungguh Bahasa Jawa (Ngoko, Madya, Krama)",
+      "read_minutes": 4,
+      "education_levels": [
+        "SD",
+        "SMP",
+        "SMA/SMK"
+      ],
+      "summary": "Mengenal rumpun Austronesia Bahasa Jawa, sistem tingkatan tutur (unggah-ungguh basa) sebagai etika sosial, dan sekilas Aksara Jawa.",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Kedudukan Bahasa Jawa",
+          "body": "Bahasa Jawa termasuk dalam rumpun bahasa Austronesia dan merupakan bahasa daerah dengan jumlah penutur asli terbesar di Indonesia, terutama di Jawa Tengah, DI Yogyakarta, dan Jawa Timur."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Tiga Tingkatan Tutur (Unggah-Ungguh)",
+          "body": "Bahasa Jawa mengenal ragam tutur sesuai relasi pembicara: Ngoko dipakai kepada teman sebaya atau orang yang lebih muda; Madya dipakai dalam situasi semi-formal; sedangkan Krama (termasuk Krama Inggil) dipakai untuk menghormati orang yang lebih tua atau dalam acara resmi."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Contoh Perbandingan Kosakata",
+          "body": "Kata 'makan' dalam Ngoko adalah 'mangan', dalam Krama adalah 'nedha', dan dalam Krama Inggil adalah 'dhahar'. Kata 'rumah' dalam Ngoko adalah 'omah', sedangkan dalam Krama adalah 'griya' atau 'dalem'."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Aksara Jawa (Hanacaraka)",
+          "body": "Secara historis, bahasa Jawa ditulis menggunakan Aksara Jawa (Carakan) yang berjumlah 20 aksara dasar (Ha Na Ca Ra Ka) berjenis abugida, di mana setiap huruf konsonan secara bawaan mengandung vokal /a/ atau /ɔ/ sebelum diberi sandhangan."
+        }
+      ],
+      "vocabulary": [
+        {
+          "term": "Sugeng enjang",
+          "pronunciation": "/su-geng en-jang/",
+          "meaning": "Selamat pagi (Krama)",
+          "lang": "id-ID"
+        },
+        {
+          "term": "Matur nuwun",
+          "pronunciation": "/ma-tur nu-wun/",
+          "meaning": "Terima kasih (Krama)",
+          "lang": "id-ID"
+        },
+        {
+          "term": "Dhahar",
+          "pronunciation": "/dha-har/",
+          "meaning": "Makan (Krama Inggil)",
+          "lang": "id-ID"
+        },
+        {
+          "term": "Griya",
+          "pronunciation": "/gri-ya/",
+          "meaning": "Rumah (Krama)",
+          "lang": "id-ID"
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Bahasa_Jawa",
+          "https://badanbahasa.kemdikbud.go.id/",
+          "https://linguistics.stackexchange.com/questions/315/why-did-early-indo-european-languages-seem-to-be-morphologically-complex",
+          "https://linguistics.stackexchange.com/questions/127/languages-that-are-gaining-morphological-distinctions"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Bahasa_Jawa",
+        "wikipedia_revision": "29964404",
+        "forum_urls": [
+          "https://linguistics.stackexchange.com/questions/315/why-did-early-indo-european-languages-seem-to-be-morphologically-complex",
+          "https://linguistics.stackexchange.com/questions/127/languages-that-are-gaining-morphological-distinctions"
+        ],
+        "official_urls": [
+          "https://badanbahasa.kemdikbud.go.id/"
+        ],
+        "reference_type": "linguistic_reference",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    },
+    {
+      "id": "top-drh-bahasa-sunda",
+      "subject_id": "sub-bahasa-daerah",
+      "title": "Undak-Usuk Basa Sunda & Aksara Sunda Baku",
+      "read_minutes": 4,
+      "education_levels": [
+        "SD",
+        "SMP",
+        "SMA/SMK"
+      ],
+      "summary": "Memahami ragam kesopanan Undak-Usuk Basa Sunda (Loma dan Lemes) serta sistem Aksara Sunda Baku di Jawa Barat dan Banten.",
+      "audio_lang": "id-ID",
+      "sections": [
+        {
+          "id": "sec-1",
+          "heading": "Mengenal Bahasa Sunda",
+          "body": "Bahasa Sunda merupakan bagian dari cabang Melayu-Polinesia dalam rumpun Austronesia yang dituturkan secara luas di wilayah Provinsi Jawa Barat dan sebagian Banten."
+        },
+        {
+          "id": "sec-2",
+          "heading": "Undak-Usuk Basa: Loma dan Lemes",
+          "body": "Dalam tata krama berbahasa Sunda modern, ragam tutur dibagi menjadi Basa Loma (akrab/kasar, digunakan sesama teman dekat) dan Basa Lemes (halus, digunakan kepada orang tua, guru, atau situasi formal, dibedakan pula antara lemes keur sorangan dan lemes keur batur)."
+        },
+        {
+          "id": "sec-3",
+          "heading": "Contoh Ungkapan Sopan",
+          "body": "Kata 'pergi' dalam ragam Loma adalah 'indit', sedangkan dalam ragam Lemes untuk diri sendiri adalah 'mios' dan untuk orang lain 'angkat'. Ucapan terima kasih yang halus adalah 'Hatur nuhun', dan permisi adalah 'Punten'."
+        },
+        {
+          "id": "sec-4",
+          "heading": "Aksara Sunda Baku (Kaganga)",
+          "body": "Aksara Sunda Baku (Kaganga) merupakan sistem tulisan silabis yang distandarkan dari naskah-naskah kuno Sunda (abad ke-14 hingga ke-18), terdiri atas 7 aksara suara (vokal mandiri) dan 23 aksara ngalagena (konsonan)."
+        }
+      ],
+      "vocabulary": [
+        {
+          "term": "Wilujeng enjing",
+          "pronunciation": "/wi-lu-jeng en-jing/",
+          "meaning": "Selamat pagi (Lemes)",
+          "lang": "id-ID"
+        },
+        {
+          "term": "Hatur nuhun",
+          "pronunciation": "/ha-tur nu-hun/",
+          "meaning": "Terima kasih (Lemes)",
+          "lang": "id-ID"
+        },
+        {
+          "term": "Punten",
+          "pronunciation": "/pun-ten/",
+          "meaning": "Permisi / mohon maaf",
+          "lang": "id-ID"
+        },
+        {
+          "term": "Neda",
+          "pronunciation": "/ne-da/",
+          "meaning": "Makan (Lemes untuk diri sendiri)",
+          "lang": "id-ID"
+        }
+      ],
+      "version": "2.0.0",
+      "_audit": {
+        "source_urls": [
+          "https://id.wikipedia.org/wiki/Bahasa_Sunda",
+          "https://badanbahasa.kemdikbud.go.id/",
+          "https://linguistics.stackexchange.com/questions/315/why-did-early-indo-european-languages-seem-to-be-morphologically-complex",
+          "https://linguistics.stackexchange.com/questions/127/languages-that-are-gaining-morphological-distinctions"
+        ],
+        "wikipedia_url": "https://id.wikipedia.org/wiki/Bahasa_Sunda",
+        "wikipedia_revision": "30263003",
+        "forum_urls": [
+          "https://linguistics.stackexchange.com/questions/315/why-did-early-indo-european-languages-seem-to-be-morphologically-complex",
+          "https://linguistics.stackexchange.com/questions/127/languages-that-are-gaining-morphological-distinctions"
+        ],
+        "official_urls": [
+          "https://badanbahasa.kemdikbud.go.id/"
+        ],
+        "reference_type": "linguistic_reference",
+        "verified_by": "pipeline-fetch-facts-v2",
+        "verified_at": "2026-12-13"
+      }
+    }
+  ],
+  "quiz_items": [
+    {
+      "id": "q-ind-eyd-1",
+      "topic_id": "top-ind-eyd-kalimat-efektif",
+      "type": "fill_blank",
+      "prompt": "Berdasarkan EYD Edisi V (2022), penulisan bentuk terikat 'maha' yang merujuk pada sifat Tuhan yang benar adalah ____.",
+      "options": [
+        "Tuhan Yang Mahakuasa",
+        "Tuhan Yang Maha Kuasa",
+        "Tuhan yang Maha kuasa",
+        "Tuhan Yang maha Kuasa"
+      ],
+      "correct_answer": "Tuhan Yang Maha Kuasa",
+      "fact_explanation": "EYD Edisi V menetapkan bentuk terikat maha- yang diikuti kata yang merujuk pada nama atau sifat Tuhan ditulis terpisah dengan huruf awal kapital."
+    },
+    {
+      "id": "q-ind-eyd-2",
+      "topic_id": "top-ind-eyd-kalimat-efektif",
+      "type": "word_bank",
+      "prompt": "Susun kalimat efektif yang tepat tanpa kata depan di awal subjek:",
+      "options": [
+        "Semua",
+        "peserta",
+        "diharapkan",
+        "hadir",
+        "tepat",
+        "waktu",
+        "Bagi"
+      ],
+      "correct_answer": [
+        "Semua",
+        "peserta",
+        "diharapkan",
+        "hadir",
+        "tepat",
+        "waktu"
+      ],
+      "fact_explanation": "Menghapus kata depan 'Bagi' menjaga kesepadanan struktur agar 'Semua peserta' jelas berfungsi sebagai subjek."
+    },
+    {
+      "id": "q-ind-eyd-3",
+      "topic_id": "top-ind-eyd-kalimat-efektif",
+      "type": "matching",
+      "prompt": "Pasangkan istilah kebahasaan EYD V & kalimat efektif dengan artinya:",
+      "options": [
+        {
+          "left": "Monoftong eu",
+          "right": "Dua vokal satu bunyi"
+        },
+        {
+          "left": "Pleonasme",
+          "right": "Pengulangan kata berlebih"
+        },
+        {
+          "left": "Kesepadanan",
+          "right": "Kejelasan subjek & predikat"
+        }
+      ],
+      "correct_answer": {
+        "Monoftong eu": "Dua vokal satu bunyi",
+        "Pleonasme": "Pengulangan kata berlebih",
+        "Kesepadanan": "Kejelasan subjek & predikat"
+      },
+      "fact_explanation": "Monoftong eu ditambahkan di EYD V, sedangkan kejelasan subjek-predikat dan bebas pleonasme adalah syarat kalimat efektif."
+    },
+    {
+      "id": "q-ind-eks-1",
+      "topic_id": "top-ind-teks-eksposisi-argumentasi",
+      "type": "fill_blank",
+      "prompt": "Bagian pembuka teks eksposisi yang memuat pernyataan pendapat utama penulis disebut ____.",
+      "options": [
+        "Tesis",
+        "Orientasi",
+        "Resolusi",
+        "Koda"
+      ],
+      "correct_answer": "Tesis",
+      "fact_explanation": "Struktur teks eksposisi terdiri atas tesis (pernyataan pendapat), rangkaian argumen, dan penegasan ulang."
+    },
+    {
+      "id": "q-ind-eks-2",
+      "topic_id": "top-ind-teks-eksposisi-argumentasi",
+      "type": "matching",
+      "prompt": "Pasangkan jenis teks dengan tujuan utamanya:",
+      "options": [
+        {
+          "left": "Eksposisi",
+          "right": "Memaparkan informasi objektif"
+        },
+        {
+          "left": "Argumentasi",
+          "right": "Meyakinkan dengan bukti empiris"
+        },
+        {
+          "left": "Deskripsi",
+          "right": "Melukiskan objek lewat pancaindra"
+        }
+      ],
+      "correct_answer": {
+        "Eksposisi": "Memaparkan informasi objektif",
+        "Argumentasi": "Meyakinkan dengan bukti empiris",
+        "Deskripsi": "Melukiskan objek lewat pancaindra"
+      },
+      "fact_explanation": "Ketiga jenis teks dibedakan berdasarkan tujuan komunikatifnya."
+    },
+    {
+      "id": "q-ind-eks-3",
+      "topic_id": "top-ind-teks-eksposisi-argumentasi",
+      "type": "word_bank",
+      "prompt": "Urutkan tiga struktur utama teks eksposisi dari awal hingga akhir:",
+      "options": [
+        "Tesis",
+        "Rangkaian argumen",
+        "Penegasan ulang",
+        "Koda"
+      ],
+      "correct_answer": [
+        "Tesis",
+        "Rangkaian argumen",
+        "Penegasan ulang"
+      ],
+      "fact_explanation": "Teks eksposisi selalu bergerak dari tesis di awal, didukung argumen berbasis fakta, lalu ditutup penegasan ulang."
+    },
+    {
+      "id": "q-ind-maj-1",
+      "topic_id": "top-ind-majas-sastra",
+      "type": "fill_blank",
+      "prompt": "Kalimat 'Angin malam berbisik lembut di balik jendela' menggunakan majas ____.",
+      "options": [
+        "Personifikasi",
+        "Litotes",
+        "Ironi",
+        "Hiperbola"
+      ],
+      "correct_answer": "Personifikasi",
+      "fact_explanation": "Personifikasi menggambarkan benda mati atau gejala alam ('angin') seolah memiliki perilaku manusia ('berbisik')."
+    },
+    {
+      "id": "q-ind-maj-2",
+      "topic_id": "top-ind-majas-sastra",
+      "type": "matching",
+      "prompt": "Pasangkan majas dan idiom dengan maknanya:",
+      "options": [
+        {
+          "left": "Litotes",
+          "right": "Merendahkan diri secara halus"
+        },
+        {
+          "left": "Hiperbola",
+          "right": "Melebih-lebihkan kenyataan"
+        },
+        {
+          "left": "Buah tangan",
+          "right": "Idiom bermakna oleh-oleh"
+        }
+      ],
+      "correct_answer": {
+        "Litotes": "Merendahkan diri secara halus",
+        "Hiperbola": "Melebih-lebihkan kenyataan",
+        "Buah tangan": "Idiom bermakna oleh-oleh"
+      },
+      "fact_explanation": "Litotes dan hiperbola termasuk majas pertentangan, sedangkan buah tangan adalah idiom."
+    },
+    {
+      "id": "q-ind-maj-3",
+      "topic_id": "top-ind-majas-sastra",
+      "type": "fill_blank",
+      "prompt": "Gaya bahasa sindiran paling halus yang menggunakan kata-kata berlawanan dengan fakta disebut ____.",
+      "options": [
+        "Ironi",
+        "Sarkasme",
+        "Metafora",
+        "Repetisi"
+      ],
+      "correct_answer": "Ironi",
+      "fact_explanation": "Ironi menyindir secara halus melalui pernyataan yang bertolak belakang dengan keadaan sebenarnya."
+    },
+    {
+      "id": "q-ind-kar-1",
+      "topic_id": "top-ind-karya-ilmiah",
+      "type": "fill_blank",
+      "prompt": "Kepaduan hubungan makna dan kelogisan antaride dalam suatu paragraf akademik disebut ____.",
+      "options": [
+        "Koherensi",
+        "Abreviasi",
+        "Pleonasme",
+        "Diksi"
+      ],
+      "correct_answer": "Koherensi",
+      "fact_explanation": "Kohesi berkaitan dengan kepaduan bentuk gramatikal, sedangkan koherensi berkaitan dengan kepaduan makna logis antaride."
+    },
+    {
+      "id": "q-ind-kar-2",
+      "topic_id": "top-ind-karya-ilmiah",
+      "type": "word_bank",
+      "prompt": "Susun urutan bagian inti karya ilmiah secara logis:",
+      "options": [
+        "Abstrak",
+        "Pendahuluan",
+        "Metodologi",
+        "Simpulan",
+        "Prolog"
+      ],
+      "correct_answer": [
+        "Abstrak",
+        "Pendahuluan",
+        "Metodologi",
+        "Simpulan"
+      ],
+      "fact_explanation": "Karya ilmiah dimulai dari abstrak, dilanjutkan pendahuluan, metodologi penelitian, hasil pembahasan, dan simpulan."
+    },
+    {
+      "id": "q-ind-kar-3",
+      "topic_id": "top-ind-karya-ilmiah",
+      "type": "matching",
+      "prompt": "Pasangkan istilah penulisan ilmiah dengan fungsinya:",
+      "options": [
+        {
+          "left": "Abstrak",
+          "right": "Ringkasan tujuan, metode & hasil"
+        },
+        {
+          "left": "Parafrase",
+          "right": "Menulis ulang ide dengan kata sendiri"
+        },
+        {
+          "left": "Sitasi",
+          "right": "Mencantumkan sumber rujukan asli"
+        }
+      ],
+      "correct_answer": {
+        "Abstrak": "Ringkasan tujuan, metode & hasil",
+        "Parafrase": "Menulis ulang ide dengan kata sendiri",
+        "Sitasi": "Mencantumkan sumber rujukan asli"
+      },
+      "fact_explanation": "Parafrase disertai sitasi yang benar mencegah tindakan plagiarisme dalam karya ilmiah."
+    },
+    {
+      "id": "q-eng-pres-1",
+      "topic_id": "top-eng-present-tenses",
+      "type": "fill_blank",
+      "prompt": "Lengkapi fakta ilmiah berikut: Water ____ at 100 degrees Celsius.",
+      "options": [
+        "boil",
+        "boils",
+        "is boiling",
+        "boiled"
+      ],
+      "correct_answer": "boils",
+      "fact_explanation": "'Water' adalah subjek tunggal (setara 'it') pada Simple Present Tense untuk fakta umum, sehingga kata kerja ditambah -s."
+    },
+    {
+      "id": "q-eng-pres-2",
+      "topic_id": "top-eng-present-tenses",
+      "type": "word_bank",
+      "prompt": "Susun kalimat Present Continuous Tense untuk kejadian yang berlangsung sekarang:",
+      "options": [
+        "They",
+        "are",
+        "reading",
+        "a",
+        "book",
+        "now",
+        "reads"
+      ],
+      "correct_answer": [
+        "They",
+        "are",
+        "reading",
+        "a",
+        "book",
+        "now"
+      ],
+      "fact_explanation": "Present Continuous Tense menggunakan Subject + are + V-ing ('are reading') untuk aktivitas yang sedang terjadi sekarang."
+    },
+    {
+      "id": "q-eng-pres-3",
+      "topic_id": "top-eng-present-tenses",
+      "type": "audio_guess",
+      "prompt": "Dengarkan audio pelafalan bahasa Inggris, lalu pilih kalimat yang tepat:",
+      "audio_clip_text": "She studies science every morning.",
+      "audio_lang": "en-US",
+      "options": [
+        "She studies science every morning.",
+        "She is studying science right now.",
+        "They study science every week.",
+        "He studied science yesterday."
+      ],
+      "correct_answer": "She studies science every morning.",
+      "fact_explanation": "Subjek orang ketiga tunggal 'She' pada Simple Present Tense mengubah kata kerja 'study' menjadi 'studies'."
+    },
+    {
+      "id": "q-eng-past-1",
+      "topic_id": "top-eng-past-perfect",
+      "type": "fill_blank",
+      "prompt": "Pilih bentuk yang tepat karena ada penanda waktu spesifik: They ____ the museum in 2024.",
+      "options": [
+        "visit",
+        "visited",
+        "have visited",
+        "visiting"
+      ],
+      "correct_answer": "visited",
+      "fact_explanation": "Karena waktu lampau spesifik ('in 2024') disebutkan, gunakan Simple Past Tense ('visited')."
+    },
+    {
+      "id": "q-eng-past-2",
+      "topic_id": "top-eng-past-perfect",
+      "type": "matching",
+      "prompt": "Pasangkan kata kerja dasar (V1) dengan bentuk Past Participle (V3):",
+      "options": [
+        {
+          "left": "Write",
+          "right": "Written"
+        },
+        {
+          "left": "Go",
+          "right": "Gone"
+        },
+        {
+          "left": "Visit",
+          "right": "Visited"
+        }
+      ],
+      "correct_answer": {
+        "Write": "Written",
+        "Go": "Gone",
+        "Visit": "Visited"
+      },
+      "fact_explanation": "Write dan Go adalah irregular verbs (V3: written, gone), sedangkan Visit adalah regular verb (V3: visited)."
+    },
+    {
+      "id": "q-eng-past-3",
+      "topic_id": "top-eng-past-perfect",
+      "type": "word_bank",
+      "prompt": "Susun kalimat Present Perfect Tense yang tepat:",
+      "options": [
+        "I",
+        "have",
+        "finished",
+        "my",
+        "homework",
+        "yesterday"
+      ],
+      "correct_answer": [
+        "I",
+        "have",
+        "finished",
+        "my",
+        "homework"
+      ],
+      "fact_explanation": "Present Perfect Tense memakai pola Subject + have/has + V3 tanpa penanda waktu lampau spesifik seperti yesterday."
+    },
+    {
+      "id": "q-eng-pass-1",
+      "topic_id": "top-eng-passive-conditional",
+      "type": "fill_blank",
+      "prompt": "Bentuk Passive Voice yang benar untuk 'The bridge ____ in 1995' adalah ____.",
+      "options": [
+        "built",
+        "was built",
+        "is build",
+        "building"
+      ],
+      "correct_answer": "was built",
+      "fact_explanation": "Kalimat pasif masa lampau menggunakan pola was/were + Past Participle (V3), yaitu 'was built'."
+    },
+    {
+      "id": "q-eng-pass-2",
+      "topic_id": "top-eng-passive-conditional",
+      "type": "fill_blank",
+      "prompt": "Lengkapi Conditional Type 0 (fakta ilmiah): If you heat ice, it ____.",
+      "options": [
+        "melts",
+        "will melt",
+        "melted",
+        "would melt"
+      ],
+      "correct_answer": "melts",
+      "fact_explanation": "Conditional Type 0 memakai Simple Present pada kedua klausa karena menyatakan kebenaran ilmiah."
+    },
+    {
+      "id": "q-eng-pass-3",
+      "topic_id": "top-eng-passive-conditional",
+      "type": "matching",
+      "prompt": "Pasangkan tipe Conditional Sentence dengan fungsinya:",
+      "options": [
+        {
+          "left": "Type 0",
+          "right": "Fakta ilmiah umum"
+        },
+        {
+          "left": "Type 1",
+          "right": "Kemungkinan nyata masa depan"
+        },
+        {
+          "left": "Type 2",
+          "right": "Pengandaian tidak nyata saat ini"
+        }
+      ],
+      "correct_answer": {
+        "Type 0": "Fakta ilmiah umum",
+        "Type 1": "Kemungkinan nyata masa depan",
+        "Type 2": "Pengandaian tidak nyata saat ini"
+      },
+      "fact_explanation": "Setiap tipe Conditional memiliki fungsi makna dan pasangan tenses yang berbeda."
+    },
+    {
+      "id": "q-eng-acad-1",
+      "topic_id": "top-eng-academic-reported",
+      "type": "fill_blank",
+      "prompt": "Ubah ke Reported Speech: Anna said, 'I am tired.' -> Anna said that she ____ tired.",
+      "options": [
+        "is",
+        "was",
+        "will be",
+        "were"
+      ],
+      "correct_answer": "was",
+      "fact_explanation": "Dengan reporting verb lampau 'said', kata kerja 'am' mengalami backshift menjadi 'was'."
+    },
+    {
+      "id": "q-eng-acad-2",
+      "topic_id": "top-eng-academic-reported",
+      "type": "matching",
+      "prompt": "Pasangkan teknik membaca akademik dengan tujuannya:",
+      "options": [
+        {
+          "left": "Skimming",
+          "right": "Menemukan gagasan utama cepat"
+        },
+        {
+          "left": "Scanning",
+          "right": "Mencari angka atau nama spesifik"
+        },
+        {
+          "left": "Inference",
+          "right": "Menarik simpulan tersirat"
+        }
+      ],
+      "correct_answer": {
+        "Skimming": "Menemukan gagasan utama cepat",
+        "Scanning": "Mencari angka atau nama spesifik",
+        "Inference": "Menarik simpulan tersirat"
+      },
+      "fact_explanation": "Skimming, scanning, dan inference adalah keterampilan inti dalam academic reading."
+    },
+    {
+      "id": "q-eng-acad-3",
+      "topic_id": "top-eng-academic-reported",
+      "type": "audio_guess",
+      "prompt": "Dengarkan kalimat modal verb berikut, lalu pilih transkripsi yang tepat:",
+      "audio_clip_text": "Students must verify facts before citing them.",
+      "audio_lang": "en-US",
+      "options": [
+        "Students must verify facts before citing them.",
+        "Students might ignore facts after reading them.",
+        "Teachers can write facts without sources.",
+        "Students should memorize every sentence."
+      ],
+      "correct_answer": "Students must verify facts before citing them.",
+      "fact_explanation": "Modal verb 'must' diikuti kata kerja dasar 'verify' untuk menyatakan kewajiban."
+    },
+    {
+      "id": "q-jpn-hira-1",
+      "topic_id": "top-jpn-hiragana-katakana",
+      "type": "fill_blank",
+      "prompt": "Aksara Jepang yang digunakan terutama untuk menulis kata serapan dari bahasa asing (gairaigo) adalah ____.",
+      "options": [
+        "Katakana",
+        "Hiragana",
+        "Dakuten",
+        "Romaji"
+      ],
+      "correct_answer": "Katakana",
+      "fact_explanation": "Katakana dipakai untuk kata serapan asing dan nama negara luar Jepang, sedangkan Hiragana untuk kata asli Jepang dan partikel."
+    },
+    {
+      "id": "q-jpn-hira-2",
+      "topic_id": "top-jpn-hiragana-katakana",
+      "type": "matching",
+      "prompt": "Pasangkan ungkapan salam bahasa Jepang dengan artinya:",
+      "options": [
+        {
+          "left": "Ohayou gozaimasu",
+          "right": "Selamat pagi"
+        },
+        {
+          "left": "Konnichiwa",
+          "right": "Selamat siang"
+        },
+        {
+          "left": "Arigatou gozaimasu",
+          "right": "Terima kasih"
+        }
+      ],
+      "correct_answer": {
+        "Ohayou gozaimasu": "Selamat pagi",
+        "Konnichiwa": "Selamat siang",
+        "Arigatou gozaimasu": "Terima kasih"
+      },
+      "fact_explanation": "Ketiganya merupakan ungkapan dasar paling sering digunakan dalam percakapan sopan bahasa Jepang."
+    },
+    {
+      "id": "q-jpn-hira-3",
+      "topic_id": "top-jpn-hiragana-katakana",
+      "type": "audio_guess",
+      "prompt": "Dengarkan audio salam bahasa Jepang, lalu pilih ungkapan yang tepat:",
+      "audio_clip_text": "おはようございます",
+      "audio_lang": "ja-JP",
+      "options": [
+        "Ohayou gozaimasu (Selamat pagi)",
+        "Konbanwa (Selamat malam)",
+        "Hajimemashite (Perkenalan)",
+        "Sayounara (Selamat tinggal)"
+      ],
+      "correct_answer": "Ohayou gozaimasu (Selamat pagi)",
+      "fact_explanation": "おはようございます (Ohayou gozaimasu) diucapkan untuk menyapa pada pagi hari secara sopan."
+    },
+    {
+      "id": "q-jpn-part-1",
+      "topic_id": "top-jpn-struktur-partikel",
+      "type": "word_bank",
+      "prompt": "Susun kalimat SOV bahasa Jepang untuk 'Saya membaca buku':",
+      "options": [
+        "Watashi",
+        "wa",
+        "hon",
+        "o",
+        "yomimasu",
+        "desu"
+      ],
+      "correct_answer": [
+        "Watashi",
+        "wa",
+        "hon",
+        "o",
+        "yomimasu"
+      ],
+      "fact_explanation": "Bahasa Jepang berpola SOV: Watashi (Subjek) + wa + hon (Objek) + o + yomimasu (Predikat/kata kerja)."
+    },
+    {
+      "id": "q-jpn-part-2",
+      "topic_id": "top-jpn-struktur-partikel",
+      "type": "fill_blank",
+      "prompt": "Partikel yang menandai tempat dilakukannya suatu aktivitas (seperti belajar di perpustakaan) adalah ____.",
+      "options": [
+        "de (で)",
+        "o (を)",
+        "ka (か)",
+        "wa (は)"
+      ],
+      "correct_answer": "de (で)",
+      "fact_explanation": "Partikel 'de' menunjukkan lokasi terjadinya aksi aktif, contohnya 'Toshokan de benkyou shimasu'."
+    },
+    {
+      "id": "q-jpn-part-3",
+      "topic_id": "top-jpn-struktur-partikel",
+      "type": "matching",
+      "prompt": "Pasangkan partikel bahasa Jepang dengan fungsinya:",
+      "options": [
+        {
+          "left": "wa (は)",
+          "right": "Penanda topik kalimat"
+        },
+        {
+          "left": "o (を)",
+          "right": "Penanda objek langsung"
+        },
+        {
+          "left": "ka (か)",
+          "right": "Penanda kalimat tanya"
+        }
+      ],
+      "correct_answer": {
+        "wa (は)": "Penanda topik kalimat",
+        "o (を)": "Penanda objek langsung",
+        "ka (か)": "Penanda kalimat tanya"
+      },
+      "fact_explanation": "Partikel (joshi) menentukan peran tata bahasa setiap kata dalam kalimat Jepang."
+    },
+    {
+      "id": "q-jpn-bil-1",
+      "topic_id": "top-jpn-bilangan-waktu",
+      "type": "fill_blank",
+      "prompt": "Bilangan 25 dalam sistem Sino-Jepang dilafalkan ____.",
+      "options": [
+        "ni-juu go",
+        "go-juu ni",
+        "juu-ni go",
+        "hyaku ni"
+      ],
+      "correct_answer": "ni-juu go",
+      "fact_explanation": "Puluhan dibentuk dari angka puluhan + juu + satuan: 2 (ni) + 10 (juu) + 5 (go) = ni-juu go."
+    },
+    {
+      "id": "q-jpn-bil-2",
+      "topic_id": "top-jpn-bilangan-waktu",
+      "type": "matching",
+      "prompt": "Pasangkan penyebutan jam bahasa Jepang dengan waktunya:",
+      "options": [
+        {
+          "left": "Ichi-ji",
+          "right": "Pukul 01.00"
+        },
+        {
+          "left": "Yo-ji",
+          "right": "Pukul 04.00"
+        },
+        {
+          "left": "Ku-ji",
+          "right": "Pukul 09.00"
+        }
+      ],
+      "correct_answer": {
+        "Ichi-ji": "Pukul 01.00",
+        "Yo-ji": "Pukul 04.00",
+        "Ku-ji": "Pukul 09.00"
+      },
+      "fact_explanation": "Pukul 4 dan pukul 9 menggunakan pelafalan khusus yo-ji dan ku-ji."
+    },
+    {
+      "id": "q-jpn-bil-3",
+      "topic_id": "top-jpn-bilangan-waktu",
+      "type": "audio_guess",
+      "prompt": "Dengarkan audio pertanyaan dalam bahasa Jepang, lalu pilih artinya:",
+      "audio_clip_text": "いまなんじですか",
+      "audio_lang": "ja-JP",
+      "options": [
+        "Sekarang jam berapa?",
+        "Berapa harganya?",
+        "Siapa namamu?",
+        "Di mana sekolahmu?"
+      ],
+      "correct_answer": "Sekarang jam berapa?",
+      "fact_explanation": "'Ima nan-ji desu ka?' berarti 'Sekarang pukul berapa?'."
+    },
+    {
+      "id": "q-arb-hij-1",
+      "topic_id": "top-arb-hijaiyah-salam",
+      "type": "fill_blank",
+      "prompt": "Tanda baca harakat berupa garis kecil di bawah huruf Arab yang menghasilkan bunyi vokal 'i' disebut ____.",
+      "options": [
+        "Kasrah",
+        "Fathah",
+        "Dhammah",
+        "Sukun"
+      ],
+      "correct_answer": "Kasrah",
+      "fact_explanation": "Fathah berbunyi 'a', Kasrah di bawah huruf berbunyi 'i', dan Dhammah berbunyi 'u'."
+    },
+    {
+      "id": "q-arb-hij-2",
+      "topic_id": "top-arb-hijaiyah-salam",
+      "type": "matching",
+      "prompt": "Pasangkan ungkapan bahasa Arab dengan maknanya:",
+      "options": [
+        {
+          "left": "Shabahul khair",
+          "right": "Selamat pagi"
+        },
+        {
+          "left": "Syukran",
+          "right": "Terima kasih"
+        },
+        {
+          "left": "Afwan",
+          "right": "Sama-sama / maaf"
+        }
+      ],
+      "correct_answer": {
+        "Shabahul khair": "Selamat pagi",
+        "Syukran": "Terima kasih",
+        "Afwan": "Sama-sama / maaf"
+      },
+      "fact_explanation": "Ungkapan sopan tersebut umum dipakai dalam percakapan bahasa Arab standar."
+    },
+    {
+      "id": "q-arb-hij-3",
+      "topic_id": "top-arb-hijaiyah-salam",
+      "type": "audio_guess",
+      "prompt": "Dengarkan salam bahasa Arab berikut, lalu pilih arti yang tepat:",
+      "audio_clip_text": "صباح الخير",
+      "audio_lang": "ar-SA",
+      "options": [
+        "Selamat pagi (Shabahul khair)",
+        "Terima kasih (Syukran)",
+        "Sampai jumpa (Ma'as salamah)",
+        "Apa kabar (Kaifa haluka)"
+      ],
+      "correct_answer": "Selamat pagi (Shabahul khair)",
+      "fact_explanation": "صباح الخير (Shabahul khair) adalah sapaan selamat pagi dalam bahasa Arab."
+    },
+    {
+      "id": "q-arb-nah-1",
+      "topic_id": "top-arb-isim-fiil-harf",
+      "type": "matching",
+      "prompt": "Pasangkan tiga kategori kata dalam tata bahasa Arab dengan artinya:",
+      "options": [
+        {
+          "left": "Isim",
+          "right": "Kata benda atau sifat"
+        },
+        {
+          "left": "Fi'il",
+          "right": "Kata kerja terikat waktu"
+        },
+        {
+          "left": "Harf",
+          "right": "Kata tugas / preposisi"
+        }
+      ],
+      "correct_answer": {
+        "Isim": "Kata benda atau sifat",
+        "Fi'il": "Kata kerja terikat waktu",
+        "Harf": "Kata tugas / preposisi"
+      },
+      "fact_explanation": "Setiap kata dalam bahasa Arab diklasifikasikan ke dalam Isim, Fi'il, atau Harf."
+    },
+    {
+      "id": "q-arb-nah-2",
+      "topic_id": "top-arb-isim-fiil-harf",
+      "type": "fill_blank",
+      "prompt": "Kalimat dalam bahasa Arab yang diawali oleh kata benda (Mubtada dan Khabar) disebut ____.",
+      "options": [
+        "Jumlah Ismiyah",
+        "Jumlah Fi'liyah",
+        "Fi'il Amr",
+        "Isim Nakirah"
+      ],
+      "correct_answer": "Jumlah Ismiyah",
+      "fact_explanation": "Jumlah Ismiyah dimulai dengan isim (kata benda), sedangkan Jumlah Fi'liyah dimulai dengan fi'il (kata kerja)."
+    },
+    {
+      "id": "q-arb-nah-3",
+      "topic_id": "top-arb-isim-fiil-harf",
+      "type": "fill_blank",
+      "prompt": "Kata kerja yang menunjukkan perintah dalam bahasa Arab disebut ____.",
+      "options": [
+        "Fi'il Amr",
+        "Fi'il Madhi",
+        "Fi'il Mudhari'",
+        "Alif Lam"
+      ],
+      "correct_answer": "Fi'il Amr",
+      "fact_explanation": "Fi'il Madhi untuk masa lampau, Mudhari' untuk sedang/akan datang, dan Fi'il Amr untuk kalimat perintah."
+    },
+    {
+      "id": "q-arb-dha-1",
+      "topic_id": "top-arb-dhamir-perkenalan",
+      "type": "matching",
+      "prompt": "Pasangkan kata ganti (dhamir) bahasa Arab dengan artinya:",
+      "options": [
+        {
+          "left": "Ana (أنا)",
+          "right": "Saya"
+        },
+        {
+          "left": "Anta (أنتَ)",
+          "right": "Kamu laki-laki"
+        },
+        {
+          "left": "Hiya (هي)",
+          "right": "Dia perempuan"
+        }
+      ],
+      "correct_answer": {
+        "Ana (أنا)": "Saya",
+        "Anta (أنتَ)": "Kamu laki-laki",
+        "Hiya (هي)": "Dia perempuan"
+      },
+      "fact_explanation": "Bahasa Arab membedakan kata ganti orang kedua dan ketiga berdasarkan jenis kelamin gramatikal."
+    },
+    {
+      "id": "q-arb-dha-2",
+      "topic_id": "top-arb-dhamir-perkenalan",
+      "type": "fill_blank",
+      "prompt": "Untuk menanyakan 'Siapa namamu?' kepada teman perempuan dalam bahasa Arab, digunakan kalimat ____.",
+      "options": [
+        "Ma ismuki?",
+        "Ma ismuka?",
+        "Min aina huwa?",
+        "Kaifa haluhu?"
+      ],
+      "correct_answer": "Ma ismuki?",
+      "fact_explanation": "Akhiran '-ki' merujuk kepada kepemilikan orang kedua perempuan ('namamu' perempuan)."
+    },
+    {
+      "id": "q-arb-dha-3",
+      "topic_id": "top-arb-dhamir-perkenalan",
+      "type": "audio_guess",
+      "prompt": "Dengarkan audio pertanyaan ta'aruf bahasa Arab, lalu pilih artinya:",
+      "audio_clip_text": "كيف حالك",
+      "audio_lang": "ar-SA",
+      "options": [
+        "Bagaimana kabarmu?",
+        "Dari mana asalmu?",
+        "Berapa umurmu?",
+        "Di mana rumahmu?"
+      ],
+      "correct_answer": "Bagaimana kabarmu?",
+      "fact_explanation": "'Kaifa haluka/haluki?' digunakan untuk menanyakan kabar seseorang."
+    },
+    {
+      "id": "q-zh-pin-1",
+      "topic_id": "top-zh-pinyin-nada",
+      "type": "matching",
+      "prompt": "Pasangkan empat nada Mandarin pada suku kata 'ma' dengan maknanya:",
+      "options": [
+        {
+          "left": "mā (nada 1)",
+          "right": "Ibu"
+        },
+        {
+          "left": "mǎ (nada 3)",
+          "right": "Kuda"
+        },
+        {
+          "left": "mà (nada 4)",
+          "right": "Memarahi"
+        }
+      ],
+      "correct_answer": {
+        "mā (nada 1)": "Ibu",
+        "mǎ (nada 3)": "Kuda",
+        "mà (nada 4)": "Memarahi"
+      },
+      "fact_explanation": "Perbedaan kontur nada pada Pinyin menentukan arti kata meskipun huruf Latinnya sama."
+    },
+    {
+      "id": "q-zh-pin-2",
+      "topic_id": "top-zh-pinyin-nada",
+      "type": "fill_blank",
+      "prompt": "Dalam sistem Hanyu Pinyin, bagian konsonan awal sebuah suku kata disebut ____.",
+      "options": [
+        "Shengmu",
+        "Yunmu",
+        "Hanzi",
+        "Liangci"
+      ],
+      "correct_answer": "Shengmu",
+      "fact_explanation": "Suku kata Pinyin tersusun atas shengmu (konsonan awal), yunmu (vokal akhir), dan shengdiao (nada)."
+    },
+    {
+      "id": "q-zh-pin-3",
+      "topic_id": "top-zh-pinyin-nada",
+      "type": "fill_blank",
+      "prompt": "Kontur suara pada Nada 2 (seperti pada 'má') bergerak ____.",
+      "options": [
+        "naik dari tengah ke tinggi",
+        "datar tinggi",
+        "turun tegas",
+        "turun lalu naik"
+      ],
+      "correct_answer": "naik dari tengah ke tinggi",
+      "fact_explanation": "Nada 1 datar tinggi, Nada 2 naik, Nada 3 turun-naik, dan Nada 4 turun tajam."
+    },
+    {
+      "id": "q-zh-svo-1",
+      "topic_id": "top-zh-svo-salam",
+      "type": "word_bank",
+      "prompt": "Susun kalimat tanya 'Apa kabar?' dalam Pinyin:",
+      "options": [
+        "Nǐ",
+        "hǎo",
+        "ma",
+        "Xièxie"
+      ],
+      "correct_answer": [
+        "Nǐ",
+        "hǎo",
+        "ma"
+      ],
+      "fact_explanation": "Menambahkan partikel 'ma' di akhir 'Nǐ hǎo' membentuk pertanyaan 'Apa kabar?'."
+    },
+    {
+      "id": "q-zh-svo-2",
+      "topic_id": "top-zh-svo-salam",
+      "type": "fill_blank",
+      "prompt": "Kata pengukur (measure word) yang khusus digunakan untuk buku dalam bahasa Mandarin adalah ____.",
+      "options": [
+        "běn (本)",
+        "gè (个)",
+        "ma (吗)",
+        "tā (他)"
+      ],
+      "correct_answer": "běn (本)",
+      "fact_explanation": "Buku memakai kata pengukur 'běn', sehingga 'satu buku' adalah 'yī běn shū'."
+    },
+    {
+      "id": "q-zh-svo-3",
+      "topic_id": "top-zh-svo-salam",
+      "type": "audio_guess",
+      "prompt": "Dengarkan audio bahasa Mandarin berikut, lalu pilih arti yang tepat:",
+      "audio_clip_text": "谢谢",
+      "audio_lang": "zh-CN",
+      "options": [
+        "Terima kasih (Xièxie)",
+        "Halo (Nǐ hǎo)",
+        "Sampai jumpa (Zàijiàn)",
+        "Sama-sama (Bú kèqi)"
+      ],
+      "correct_answer": "Terima kasih (Xièxie)",
+      "fact_explanation": "谢谢 (Xièxie) adalah ungkapan terima kasih dalam bahasa Mandarin."
+    },
+    {
+      "id": "q-drh-jaw-1",
+      "topic_id": "top-drh-bahasa-jawa",
+      "type": "fill_blank",
+      "prompt": "Ragam tutur bahasa Jawa yang digunakan untuk menghormati orang yang lebih tua atau dalam situasi resmi adalah ____.",
+      "options": [
+        "Krama",
+        "Ngoko",
+        "Loma",
+        "Slang"
+      ],
+      "correct_answer": "Krama",
+      "fact_explanation": "Dalam unggah-ungguh basa Jawa, Ngoko bersifat akrab, Madya semi-formal, dan Krama bersifat hormat."
+    },
+    {
+      "id": "q-drh-jaw-2",
+      "topic_id": "top-drh-bahasa-jawa",
+      "type": "matching",
+      "prompt": "Pasangkan kosakata Bahasa Jawa Krama dengan artinya:",
+      "options": [
+        {
+          "left": "Sugeng enjang",
+          "right": "Selamat pagi"
+        },
+        {
+          "left": "Matur nuwun",
+          "right": "Terima kasih"
+        },
+        {
+          "left": "Griya",
+          "right": "Rumah"
+        }
+      ],
+      "correct_answer": {
+        "Sugeng enjang": "Selamat pagi",
+        "Matur nuwun": "Terima kasih",
+        "Griya": "Rumah"
+      },
+      "fact_explanation": "Sugeng enjang, matur nuwun, dan griya adalah kosakata ragam Krama."
+    },
+    {
+      "id": "q-drh-jaw-3",
+      "topic_id": "top-drh-bahasa-jawa",
+      "type": "fill_blank",
+      "prompt": "Aksara Jawa (Hanacaraka) memiliki jumlah aksara dasar sebanyak ____ huruf.",
+      "options": [
+        "20",
+        "26",
+        "28",
+        "46"
+      ],
+      "correct_answer": "20",
+      "fact_explanation": "Aksara Jawa dasar terdiri dari 20 huruf konsonan bersuku kata dari Ha hingga Nga."
+    },
+    {
+      "id": "q-drh-sun-1",
+      "topic_id": "top-drh-bahasa-sunda",
+      "type": "fill_blank",
+      "prompt": "Dalam Undak-Usuk Basa Sunda, ragam bahasa halus yang digunakan untuk menghormati lawan bicara disebut ____.",
+      "options": [
+        "Basa Lemes",
+        "Basa Loma",
+        "Ngoko",
+        "Krama"
+      ],
+      "correct_answer": "Basa Lemes",
+      "fact_explanation": "Undak-Usuk Basa Sunda modern membedakan Basa Loma (akrab) dan Basa Lemes (halus/sopan)."
+    },
+    {
+      "id": "q-drh-sun-2",
+      "topic_id": "top-drh-bahasa-sunda",
+      "type": "matching",
+      "prompt": "Pasangkan ungkapan Basa Sunda dengan artinya:",
+      "options": [
+        {
+          "left": "Wilujeng enjing",
+          "right": "Selamat pagi"
+        },
+        {
+          "left": "Hatur nuhun",
+          "right": "Terima kasih"
+        },
+        {
+          "left": "Punten",
+          "right": "Permisi / maaf"
+        }
+      ],
+      "correct_answer": {
+        "Wilujeng enjing": "Selamat pagi",
+        "Hatur nuhun": "Terima kasih",
+        "Punten": "Permisi / maaf"
+      },
+      "fact_explanation": "Ketiga ungkapan tersebut merupakan sapaan sopan dasar dalam Basa Sunda."
+    },
+    {
+      "id": "q-drh-sun-3",
+      "topic_id": "top-drh-bahasa-sunda",
+      "type": "word_bank",
+      "prompt": "Susun ungkapan terima kasih dan salam pagi dalam Basa Sunda:",
+      "options": [
+        "Wilujeng",
+        "enjing,",
+        "hatur",
+        "nuhun",
+        "Sugeng"
+      ],
+      "correct_answer": [
+        "Wilujeng",
+        "enjing,",
+        "hatur",
+        "nuhun"
+      ],
+      "fact_explanation": "'Wilujeng enjing' berarti selamat pagi, dan 'hatur nuhun' berarti terima kasih."
+    }
+  ]
+}

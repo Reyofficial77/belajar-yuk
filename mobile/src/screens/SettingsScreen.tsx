@@ -3,13 +3,19 @@ import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-nati
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import Constants from 'expo-constants';
 import { Ionicons } from '@expo/vector-icons';
 import { Avatar } from '../components/Avatar';
 import { Button } from '../components/Button';
 import { Card } from '../components/Card';
 import { useAudioPlayer } from '../context/AudioContext';
 import { useUser } from '../context/UserContext';
-import { getCatalogVersion, upsertCatalogBundle } from '../db/database';
+import {
+  getCatalogCounts,
+  getCatalogVersion,
+  resetAllProgress,
+  upsertCatalogBundle,
+} from '../db/database';
 import type { RootStackParamList } from '../navigation/types';
 import {
   apiFetchCatalogDelta,
@@ -17,25 +23,29 @@ import {
   isApiConfigured,
 } from '../services/api';
 import { colors, radius, spacing, typography } from '../theme/tokens';
+import type { CatalogCounts } from '../types';
 
 export const SettingsScreen: React.FC = () => {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { profile, token, logoutAccount, syncCloudNow } = useUser();
   const { currentTopic } = useAudioPlayer();
 
-  const [catalogVersion, setCatalogVersion] = useState<string>('1.0.0');
+  const [catalogVersion, setCatalogVersion] = useState<string>('2.0.0');
+  const [counts, setCounts] = useState<CatalogCounts>({ subjects: 0, topics: 0, quizzes: 0 });
   const [checkingUpdate, setCheckingUpdate] = useState(false);
   const [syncingCloud, setSyncingCloud] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
+  const loadCatalogMeta = useCallback(async () => {
+    const [v, c] = await Promise.all([getCatalogVersion(), getCatalogCounts()]);
+    if (v) setCatalogVersion(v);
+    setCounts(c);
+  }, []);
+
   useFocusEffect(
     useCallback(() => {
-      getCatalogVersion()
-        .then((v) => {
-          if (v) setCatalogVersion(v);
-        })
-        .catch(() => undefined);
-    }, [])
+      loadCatalogMeta().catch(() => undefined);
+    }, [loadCatalogMeta])
   );
 
   const handleCheckCatalogUpdate = async () => {
@@ -44,9 +54,7 @@ export const SettingsScreen: React.FC = () => {
     try {
       if (!isApiConfigured()) {
         setStatusMessage(
-          'Server pembaruan belum dikonfigurasi. Seluruh katalog lokal versi ' +
-            catalogVersion +
-            ' siap digunakan secara offline.'
+          `Server pembaruan belum dikonfigurasi. Katalog lokal v${catalogVersion} (${counts.subjects} bidang, ${counts.topics} materi, ${counts.quizzes} kuis) siap digunakan offline.`
         );
         return;
       }
@@ -59,7 +67,7 @@ export const SettingsScreen: React.FC = () => {
 
       const bundle = await apiFetchCatalogDelta();
       await upsertCatalogBundle(bundle);
-      setCatalogVersion(bundle.version);
+      await loadCatalogMeta();
       setStatusMessage(
         `Pembaruan berhasil diunduh! Katalog kini versi v${bundle.version} (${bundle.topics.length} topik siap offline).`
       );
@@ -85,6 +93,24 @@ export const SettingsScreen: React.FC = () => {
     }
   };
 
+  const handleResetProgress = () => {
+    Alert.alert(
+      'Reset Progres Belajar?',
+      'Semua riwayat baca, bookmark, dan skor kuis lokal di perangkat ini akan dihapus. Materi tetap tersimpan offline.',
+      [
+        { text: 'Batal', style: 'cancel' },
+        {
+          text: 'Reset Progres',
+          style: 'destructive',
+          onPress: async () => {
+            await resetAllProgress();
+            setStatusMessage('Seluruh progres belajar lokal telah direset.');
+          },
+        },
+      ]
+    );
+  };
+
   const handleLogout = () => {
     Alert.alert(
       'Keluar dari Akun?',
@@ -95,6 +121,8 @@ export const SettingsScreen: React.FC = () => {
       ]
     );
   };
+
+  const appVersion = Constants.expoConfig?.version || '1.0.0';
 
   return (
     <SafeAreaView edges={['top']} style={styles.safe}>
@@ -132,11 +160,13 @@ export const SettingsScreen: React.FC = () => {
         <Card style={styles.cardBlock}>
           <View style={styles.cardHeaderRow}>
             <Ionicons name="cloud-download-outline" size={20} color={colors.accent.primary} />
-            <Text style={styles.cardTitle}>Pembaruan Materi Offline</Text>
+            <Text style={styles.cardTitle}>Katalog Materi Offline</Text>
           </View>
           <Text style={styles.cardDesc}>
-            Versi katalog lokal saat ini: <Text style={styles.bold}>v{catalogVersion}</Text>.
-            Unduh pembaruan saat terhubung internet untuk menambah bab & kuis baru.
+            Versi katalog: <Text style={styles.bold}>v{catalogVersion}</Text>. Tersimpan di
+            SQLite lokal: <Text style={styles.bold}>{counts.subjects} Mata Pelajaran</Text> •{' '}
+            <Text style={styles.bold}>{counts.topics} Topik</Text> •{' '}
+            <Text style={styles.bold}>{counts.quizzes} Soal Kuis</Text>.
           </Text>
           <Button
             title="Cek Pembaruan Materi"
@@ -174,7 +204,8 @@ export const SettingsScreen: React.FC = () => {
           ) : (
             <>
               <Text style={styles.cardDesc}>
-                Anda sedang menggunakan mode lokal (tanpa akun). Masuk atau daftar akun secara opsional jika ingin mencadangkan progres ke cloud.
+                Anda sedang menggunakan mode lokal (tanpa akun). Masuk atau daftar akun secara
+                opsional jika ingin mencadangkan progres ke cloud.
               </Text>
               <Button
                 title="Masuk / Daftar Akun"
@@ -184,6 +215,23 @@ export const SettingsScreen: React.FC = () => {
           )}
         </Card>
 
+        {/* Manajemen Data Lokal */}
+        <Card style={styles.cardBlock}>
+          <View style={styles.cardHeaderRow}>
+            <Ionicons name="trash-outline" size={20} color={colors.status.error} />
+            <Text style={styles.cardTitle}>Data Progres Lokal</Text>
+          </View>
+          <Text style={styles.cardDesc}>
+            Hapus riwayat baca, bookmark, dan nilai kuis yang tersimpan di perangkat ini jika
+            ingin mengulang dari awal.
+          </Text>
+          <Button
+            title="Reset Progres Belajar Lokal"
+            variant="secondary"
+            onPress={handleResetProgress}
+          />
+        </Card>
+
         {statusMessage ? (
           <Card surface style={styles.statusBox}>
             <Text style={styles.statusText}>{statusMessage}</Text>
@@ -191,7 +239,7 @@ export const SettingsScreen: React.FC = () => {
         ) : null}
 
         <Text style={styles.footerInfo}>
-          Belajar Yuk! v1.0.0 • Open-Source (Apache-2.0 / MIT & CC BY-SA 4.0)
+          Belajar Yuk! v{appVersion} (Katalog v{catalogVersion}) • Open-Source (Apache-2.0 / MIT & CC BY-SA 4.0)
         </Text>
       </ScrollView>
     </SafeAreaView>
