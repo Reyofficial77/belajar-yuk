@@ -1,0 +1,83 @@
+name: Publish Catalog Update (update.pck)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'curation/**'
+      - 'mobile/src/assets/data/**'
+      - '.github/workflows/catalog-update.yml'
+  workflow_dispatch:
+    inputs:
+      changelog:
+        description: 'Catatan pembaruan materi (ditampilkan di Pengaturan aplikasi)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-publish-pck:
+    name: Build & Publish update.pck
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Kompilasi Katalog & Bersihkan Metadata _audit
+        run: node curation/strip-sources.js
+
+      - name: Verifikasi Tidak Ada Kebocoran _audit di Data Publik
+        run: |
+          if grep -rn '"_audit"' mobile/src/assets/data backend/data 2>/dev/null; then
+            echo "ERROR: Field _audit ditemukan di data publik!"
+            exit 1
+          fi
+          echo "Audit data publik lolos."
+
+      - name: Bangun Paket update.pck & update-manifest.json
+        env:
+          UPDATE_CHANGELOG: ${{ github.event.inputs.changelog }}
+          PCK_DOWNLOAD_URL: https://github.com/${{ github.repository }}/releases/download/catalog-latest/update.pck
+        run: node curation/build-pck.js
+
+      - name: Verifikasi Kebersihan Paket update.pck
+        run: |
+          if grep -q '"_audit"' dist/update/update.pck; then
+            echo "ERROR: Field _audit ditemukan di dalam update.pck!"
+            exit 1
+          fi
+          head -n 2 dist/update/update.pck
+          cat dist/update/update-manifest.json
+
+      - name: Upload update.pck ke GitHub Actions Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: belajar-yuk-update-pck
+          path: |
+            dist/update/update.pck
+            dist/update/update-manifest.json
+          retention-days: 90
+
+      - name: Publikasikan update.pck ke GitHub Release (catalog-latest)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION=$(node -e "console.log(require('./dist/update/update-manifest.json').version)")
+          NOTES=$(node -e "const m=require('./dist/update/update-manifest.json'); console.log('Katalog Belajar Yuk! v' + m.version + '\n\n' + m.changelog + '\n\nSHA-256 Payload: ' + m.payload_sha256)")
+          if gh release view catalog-latest >/dev/null 2>&1; then
+            gh release edit catalog-latest --title "Katalog Materi Terbaru (v${VERSION})" --notes "${NOTES}"
+            gh release upload catalog-latest dist/update/update.pck dist/update/update-manifest.json --clobber
+          else
+            gh release create catalog-latest dist/update/update.pck dist/update/update-manifest.json \
+              --title "Katalog Materi Terbaru (v${VERSION})" \
+              --notes "${NOTES}" \
+              --latest=false
+          fi

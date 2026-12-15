@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
- * Belajar Yuk! — Curation Source Stripper & Catalog Compiler (v2.0.0)
+ * Belajar Yuk! — Curation Source Stripper & Catalog Compiler (v3.0.0)
  *
  * Menggabungkan file kurasi modular (`bahasa.raw.json`, `mapel.raw.json`, `sejarah.raw.json`),
- * memvalidasi integritas materi, kuis, dan metadata `_audit`,
- * lalu menghapus seluruh key `_audit` sebelum menulis `catalog.json` & `manifest.json`
- * ke `mobile/src/assets/data/` dan `backend/data/`.
+ * memvalidasi integritas materi, jenjang/kelas, latihan soal, kuis (opsional per topik),
+ * dan metadata `_audit`, lalu menghapus seluruh key `_audit` sebelum menulis
+ * `catalog.json` & `manifest.json` ke `mobile/src/assets/data/` dan `backend/data/`.
  */
 
 const fs = require('fs');
@@ -43,7 +43,7 @@ function loadRawSources() {
 
   if (existingModular.length === PILLAR_FILES.length) {
     const merged = {
-      version: '2.0.0',
+      version: '3.0.0',
       updated_at: new Date().toISOString(),
       subjects: [],
       topics: [],
@@ -68,6 +68,9 @@ function loadRawSources() {
   process.exit(1);
 }
 
+const LEVEL_ORDER = ['SD', 'SMP', 'SMA/SMK', 'Mahasiswa'];
+const VALID_DIFFICULTIES = new Set(['mudah', 'sedang', 'menantang']);
+
 function computeAudioTiming(sections) {
   const counts = sections.map((sec) => {
     const text = `${sec.heading} ${sec.body}`.trim();
@@ -86,7 +89,7 @@ function computeAudioTiming(sections) {
     timestamps.push([sections[i].id, cursor, cursor + slice]);
     cursor += slice;
   }
-  return { totalSec, timestamps };
+  return { totalSec, timestamps, totalWords };
 }
 
 function validateAndNormalize(rawData) {
@@ -105,6 +108,8 @@ function validateAndNormalize(rawData) {
 
   const topicIds = new Set();
   const topicCountBySubject = {};
+  const levelsBySubject = {};
+  let totalPractice = 0;
 
   for (const t of rawData.topics || []) {
     if (!t.id || !subjectIds.has(t.subject_id)) {
@@ -116,24 +121,73 @@ function validateAndNormalize(rawData) {
     topicIds.add(t.id);
     topicCountBySubject[t.subject_id] = (topicCountBySubject[t.subject_id] || 0) + 1;
 
-    if (!Array.isArray(t.sections) || t.sections.length < 3) {
-      errors.push(`Topik ${t.id} harus memiliki minimal 3 sections.`);
+    if (!Array.isArray(t.sections) || t.sections.length < 4) {
+      errors.push(`Topik ${t.id} harus memiliki minimal 4 sections.`);
     }
     if (!Array.isArray(t.education_levels) || t.education_levels.length === 0) {
       errors.push(`Topik ${t.id} wajib memiliki education_levels.`);
+    } else {
+      if (!levelsBySubject[t.subject_id]) {
+        levelsBySubject[t.subject_id] = new Set();
+      }
+      for (const lvl of t.education_levels) {
+        levelsBySubject[t.subject_id].add(lvl);
+      }
+    }
+    if (!Array.isArray(t.grades) || t.grades.length === 0) {
+      errors.push(`Topik ${t.id} wajib memiliki grades (daftar kelas/semester).`);
+    }
+    if (!t.grade_label || typeof t.grade_label !== 'string') {
+      errors.push(`Topik ${t.id} wajib memiliki grade_label.`);
     }
     if (!t._audit || !Array.isArray(t._audit.source_urls) || t._audit.source_urls.length === 0) {
       errors.push(`Topik ${t.id} tidak memiliki _audit.source_urls yang valid.`);
     }
 
-    // Hitung durasi dan timestamp proporsional bila belum diset akurat
+    if (t.practice_problems !== undefined) {
+      if (!Array.isArray(t.practice_problems)) {
+        errors.push(`Topik ${t.id} practice_problems harus berupa array.`);
+      } else {
+        const practiceIds = new Set();
+        for (const p of t.practice_problems) {
+          totalPractice += 1;
+          if (!p.id || !p.question || !p.answer) {
+            errors.push(`Latihan soal tidak lengkap pada topik ${t.id}: ${JSON.stringify(p)}`);
+          }
+          if (practiceIds.has(p.id)) {
+            errors.push(`Duplikat practice_problems.id ${p.id} pada topik ${t.id}`);
+          }
+          practiceIds.add(p.id);
+          if (!VALID_DIFFICULTIES.has(p.difficulty)) {
+            errors.push(`Latihan soal ${p.id} (${t.id}) difficulty tidak valid: ${p.difficulty}`);
+          }
+          if (p.input_type !== 'numeric' && p.input_type !== 'choice') {
+            errors.push(`Latihan soal ${p.id} (${t.id}) input_type harus numeric atau choice.`);
+          }
+          if (p.input_type === 'choice') {
+            if (!Array.isArray(p.options) || p.options.length < 2 || !p.options.includes(p.answer)) {
+              errors.push(`Latihan soal choice ${p.id} (${t.id}) options harus berisi answer.`);
+            }
+          }
+          if (!Array.isArray(p.steps) || p.steps.length === 0) {
+            errors.push(`Latihan soal ${p.id} (${t.id}) wajib memiliki pembahasan steps.`);
+          }
+        }
+      }
+    }
+
+    // Hitung durasi baca & audio timestamp proporsional dari seluruh sections
     if (Array.isArray(t.sections) && t.sections.length > 0) {
-      const { totalSec, timestamps } = computeAudioTiming(t.sections);
+      const { totalSec, timestamps, totalWords } = computeAudioTiming(t.sections);
       t.audio_duration = totalSec;
       t.audio_timestamps = timestamps;
+      t.read_minutes = Math.max(4, Math.round(totalWords / 130));
     }
     if (!t.audio_lang) {
       t.audio_lang = 'id-ID';
+    }
+    if (!t.version) {
+      t.version = rawData.version || '3.0.0';
     }
   }
 
@@ -141,6 +195,10 @@ function validateAndNormalize(rawData) {
     s.total_topics = topicCountBySubject[s.id] || 0;
     if (s.total_topics === 0) {
       errors.push(`Subjek ${s.id} tidak memiliki topik sama sekali.`);
+    }
+    const unionLevels = levelsBySubject[s.id];
+    if (unionLevels && unionLevels.size > 0) {
+      s.education_levels = LEVEL_ORDER.filter((lvl) => unionLevels.has(lvl));
     }
   }
 
@@ -185,10 +243,9 @@ function validateAndNormalize(rawData) {
     }
   }
 
+  // Tidak semua topik wajib punya kuis: set has_quiz secara eksplisit
   for (const t of rawData.topics || []) {
-    if ((quizCountByTopic[t.id] || 0) < 3) {
-      errors.push(`Topik ${t.id} baru memiliki ${quizCountByTopic[t.id] || 0} kuis (minimal 3).`);
-    }
+    t.has_quiz = (quizCountByTopic[t.id] || 0) > 0;
   }
 
   if (errors.length > 0) {
@@ -198,11 +255,13 @@ function validateAndNormalize(rawData) {
     }
     process.exit(1);
   }
+
+  return { totalPractice };
 }
 
 function main() {
   const rawData = loadRawSources();
-  validateAndNormalize(rawData);
+  const { totalPractice } = validateAndNormalize(rawData);
 
   const cleanCatalog = stripAuditKeys(rawData);
   const serialized = JSON.stringify(cleanCatalog, null, 2);
@@ -214,11 +273,12 @@ function main() {
 
   const sha256 = crypto.createHash('sha256').update(serialized).digest('hex');
   const manifest = {
-    version: cleanCatalog.version || '2.0.0',
+    version: cleanCatalog.version || '3.0.0',
     updated_at: cleanCatalog.updated_at || new Date().toISOString(),
     total_subjects: (cleanCatalog.subjects || []).length,
     total_topics: (cleanCatalog.topics || []).length,
     total_quizzes: (cleanCatalog.quiz_items || []).length,
+    total_practice: totalPractice,
     checksum_sha256: sha256,
   };
   const serializedManifest = JSON.stringify(manifest, null, 2);
@@ -229,13 +289,19 @@ function main() {
     fs.writeFileSync(path.join(dir, 'manifest.json'), serializedManifest + '\n', 'utf8');
   }
 
+  const quizTopics = (cleanCatalog.topics || []).filter((t) => t.has_quiz).length;
+  const practiceTopics = (cleanCatalog.topics || []).filter(
+    (t) => Array.isArray(t.practice_problems) && t.practice_problems.length > 0
+  ).length;
+
   console.log('[OK] Metadata _audit berhasil dibersihkan dan diverifikasi (0 kebocoran).');
-  console.log(`     Versi Katalog : ${manifest.version}`);
-  console.log(`     Total Subjek  : ${manifest.total_subjects}`);
-  console.log(`     Total Topik   : ${manifest.total_topics}`);
-  console.log(`     Total Kuis    : ${manifest.total_quizzes}`);
-  console.log(`     Output Mobile : ${path.relative(ROOT, MOBILE_DATA_DIR)}`);
-  console.log(`     Output Backend: ${path.relative(ROOT, BACKEND_DATA_DIR)}`);
+  console.log(`     Versi Katalog   : ${manifest.version}`);
+  console.log(`     Total Subjek    : ${manifest.total_subjects}`);
+  console.log(`     Total Topik     : ${manifest.total_topics} (${quizTopics} berkuis, ${practiceTopics} berlatihan soal)`);
+  console.log(`     Total Kuis      : ${manifest.total_quizzes}`);
+  console.log(`     Total Latihan   : ${manifest.total_practice}`);
+  console.log(`     Output Mobile   : ${path.relative(ROOT, MOBILE_DATA_DIR)}`);
+  console.log(`     Output Backend  : ${path.relative(ROOT, BACKEND_DATA_DIR)}`);
 }
 
 main();

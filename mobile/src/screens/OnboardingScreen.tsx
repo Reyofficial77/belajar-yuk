@@ -13,6 +13,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { Button } from '../components/Button';
+import { FadeInView } from '../components/FadeInView';
 import { FormInput } from '../components/FormInput';
 import { useUser } from '../context/UserContext';
 import type { RootStackParamList } from '../navigation/types';
@@ -22,10 +23,13 @@ import {
   layout,
   radius,
   spacing,
-  touchTarget,
   typography,
 } from '../theme/tokens';
-import type { EducationLevel } from '../types';
+import {
+  EducationLevel,
+  GRADE_OPTIONS_BY_LEVEL,
+  getDefaultGradeForLevel,
+} from '../types';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Onboarding'>;
 
@@ -35,12 +39,19 @@ export const OnboardingScreen: React.FC<Props> = ({ navigation }) => {
   const { saveProfile } = useUser();
   const [name, setName] = useState('');
   const [educationLevel, setEducationLevel] = useState<EducationLevel>('SMP');
+  const [grade, setGrade] = useState<string>(getDefaultGradeForLevel('SMP'));
   const [age, setAge] = useState('');
   const [nameError, setNameError] = useState<string | null>(null);
   const [ageError, setAgeError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
   const ageInputRef = useRef<TextInput>(null);
+  const gradeOptions = GRADE_OPTIONS_BY_LEVEL[educationLevel];
+
+  const handleSelectLevel = (lvl: EducationLevel) => {
+    setEducationLevel(lvl);
+    setGrade(getDefaultGradeForLevel(lvl));
+  };
 
   const handleStart = async () => {
     const trimmedName = name.trim();
@@ -70,6 +81,7 @@ export const OnboardingScreen: React.FC<Props> = ({ navigation }) => {
         email: null,
         name: trimmedName,
         education_level: educationLevel,
+        grade,
         age: parsedAge,
         avatar_type: 'preset',
         avatar_uri: 'male_1',
@@ -91,98 +103,141 @@ export const OnboardingScreen: React.FC<Props> = ({ navigation }) => {
           keyboardShouldPersistTaps="handled"
         >
           <View style={styles.inner}>
-            <View style={styles.brandBadge}>
-              <Ionicons name="book-outline" size={26} color={colors.accent.primary} />
-            </View>
-
-            <Text style={styles.title}>Selamat Datang di Belajar Yuk!</Text>
-            <Text style={styles.subtitle}>
-              Lengkapi profil singkat agar materi Bahasa, Mata Pelajaran, dan Sejarah
-              langsung menyesuaikan jenjang belajar Anda — 100% bisa dipakai offline.
-            </Text>
-
-            <FormInput
-              label="Nama Lengkap"
-              value={name}
-              onChangeText={(t) => {
-                setName(t);
-                if (nameError) setNameError(null);
-              }}
-              placeholder="Contoh: Raka Pratama"
-              returnKeyType="next"
-              onSubmitEditing={() => ageInputRef.current?.focus()}
-              error={nameError}
-              leftIcon="person-outline"
-            />
-
-            <View style={styles.fieldGroup}>
-              <Text style={styles.label}>Tingkat Pendidikan</Text>
-              <View style={styles.chipRow}>
-                {LEVELS.map((lvl) => {
-                  const active = lvl === educationLevel;
-                  return (
-                    <Pressable
-                      key={lvl}
-                      onPress={() => setEducationLevel(lvl)}
-                      accessibilityRole="button"
-                      accessibilityLabel={`Jenjang ${lvl}`}
-                      accessibilityState={{ selected: active }}
-                      hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
-                      style={({ pressed }) => [
-                        styles.chip,
-                        active && styles.chipActive,
-                        pressed && !active && styles.chipPressed,
-                      ]}
-                    >
-                      <Text
-                        numberOfLines={1}
-                        style={[styles.chipText, active && styles.chipTextActive]}
-                      >
-                        {lvl}
-                      </Text>
-                    </Pressable>
-                  );
-                })}
+            <FadeInView delay={0} distance={12}>
+              <View style={styles.brandBadge}>
+                <Ionicons name="book-outline" size={26} color={colors.accent.primary} />
               </View>
-            </View>
 
-            <FormInput
-              ref={ageInputRef}
-              label="Umur (Tahun)"
-              value={age}
-              onChangeText={(t) => {
-                setAge(t.replace(/[^0-9]/g, ''));
-                if (ageError) setAgeError(null);
-              }}
-              placeholder="Contoh: 14"
-              keyboardType="number-pad"
-              maxLength={3}
-              error={ageError}
-              leftIcon="calendar-outline"
-            />
+              <Text style={styles.title}>Selamat Datang di Belajar Yuk!</Text>
+              <Text style={styles.subtitle}>
+                Lengkapi profil singkat agar materi Bahasa, Mata Pelajaran, dan Sejarah
+                langsung menyesuaikan jenjang dan kelas Anda — 100% bisa dipakai offline.
+              </Text>
+            </FadeInView>
+
+            <FadeInView delay={80} distance={14}>
+              <FormInput
+                label="Nama Lengkap"
+                value={name}
+                onChangeText={(t) => {
+                  setName(t);
+                  if (nameError) setNameError(null);
+                }}
+                placeholder="Contoh: Raka Pratama"
+                returnKeyType="next"
+                onSubmitEditing={() => ageInputRef.current?.focus()}
+                error={nameError}
+                leftIcon="person-outline"
+              />
+
+              <View style={styles.fieldGroup}>
+                <Text style={styles.label}>Tingkat Pendidikan</Text>
+                <View style={styles.chipRow}>
+                  {LEVELS.map((lvl) => {
+                    const active = lvl === educationLevel;
+                    return (
+                      <Pressable
+                        key={lvl}
+                        onPress={() => handleSelectLevel(lvl)}
+                        accessibilityRole="button"
+                        accessibilityLabel={`Jenjang ${lvl}`}
+                        accessibilityState={{ selected: active }}
+                        hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
+                        style={({ pressed }) => [
+                          styles.chip,
+                          active && styles.chipActive,
+                          pressed && !active && styles.chipPressed,
+                        ]}
+                      >
+                        <Text
+                          numberOfLines={1}
+                          style={[styles.chipText, active && styles.chipTextActive]}
+                        >
+                          {lvl}
+                        </Text>
+                      </Pressable>
+                    );
+                  })}
+                </View>
+              </View>
+
+              <FadeInView triggerKey={educationLevel} distance={8} duration={200}>
+                <View style={styles.fieldGroup}>
+                  <Text style={styles.label}>
+                    {educationLevel === 'Mahasiswa' ? 'Semester Saat Ini' : 'Kelas Saat Ini'}
+                  </Text>
+                  <View style={styles.chipRow}>
+                    {gradeOptions.map((g) => {
+                      const active = g === grade;
+                      return (
+                        <Pressable
+                          key={g}
+                          onPress={() => setGrade(g)}
+                          accessibilityRole="button"
+                          accessibilityLabel={`Pilih ${g}`}
+                          accessibilityState={{ selected: active }}
+                          hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
+                          style={({ pressed }) => [
+                            styles.chip,
+                            active && styles.chipActive,
+                            pressed && !active && styles.chipPressed,
+                          ]}
+                        >
+                          <Text
+                            numberOfLines={1}
+                            style={[styles.chipText, active && styles.chipTextActive]}
+                          >
+                            {g}
+                          </Text>
+                        </Pressable>
+                      );
+                    })}
+                  </View>
+                </View>
+              </FadeInView>
+
+              <FormInput
+                ref={ageInputRef}
+                label="Umur (Tahun)"
+                value={age}
+                onChangeText={(t) => {
+                  setAge(t.replace(/[^0-9]/g, ''));
+                  if (ageError) setAgeError(null);
+                }}
+                placeholder="Contoh: 14"
+                keyboardType="number-pad"
+                maxLength={3}
+                error={ageError}
+                leftIcon="calendar-outline"
+              />
+            </FadeInView>
 
             {nameError || ageError ? (
-              <View accessibilityRole="alert" style={styles.alertBanner}>
-                <Ionicons name="alert-circle" size={iconSize.sm} color={colors.status.error} />
-                <Text style={styles.alertText}>
-                  Periksa kembali kolom yang ditandai sebelum melanjutkan.
-                </Text>
-              </View>
+              <FadeInView distance={8} duration={180}>
+                <View accessibilityRole="alert" style={styles.alertBanner}>
+                  <Ionicons name="alert-circle" size={iconSize.sm} color={colors.status.error} />
+                  <Text style={styles.alertText}>
+                    Periksa kembali kolom yang ditandai sebelum melanjutkan.
+                  </Text>
+                </View>
+              </FadeInView>
             ) : null}
 
-            <View style={styles.actions}>
-              <Button
-                title="Mulai Belajar"
-                onPress={handleStart}
-                loading={saving}
-              />
+            <FadeInView delay={150} distance={14}>
+              <View style={styles.actions}>
+                <Button
+                  title="Mulai Belajar"
+                  onPress={handleStart}
+                  loading={saving}
+                />
 
-              <Button
-                title="Sudah punya akun? Masuk / Daftar"
-                variant="secondary"
-                onPress={() => navigation.navigate('Auth', { mode: 'login' })}
-              />
-            </View>
+                <Button
+                  title="Sudah punya akun? Masuk / Daftar"
+                  variant="secondary"
+                  onPress={() => navigation.navigate('Auth', { mode: 'login' })}
+                />
+              </View>
+            </FadeInView>
           </View>
         </ScrollView>
       </KeyboardAvoidingView>

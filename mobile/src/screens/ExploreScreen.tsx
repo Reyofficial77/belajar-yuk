@@ -12,6 +12,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Ionicons } from '@expo/vector-icons';
+import { FadeInView } from '../components/FadeInView';
 import { useAudioPlayer } from '../context/AudioContext';
 import { searchTopicsLocal } from '../db/database';
 import type { RootStackParamList } from '../navigation/types';
@@ -67,32 +68,42 @@ export const ExploreScreen: React.FC = () => {
   const keyExtractor = useCallback((item: SearchResultItem) => item.id, []);
 
   const renderItem = useCallback(
-    ({ item }: { item: SearchResultItem }) => (
-      <Pressable
-        onPress={() => navigation.navigate('LearnDetail', { topicId: item.id })}
-        accessibilityRole="button"
-        accessibilityLabel={`${item.title}, ${item.subject_title}`}
-        style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}
-      >
-        <View style={styles.cardTop}>
-          <View style={styles.badge}>
-            <Text numberOfLines={1} style={styles.badgeText}>
-              {item.subject_title}
+    ({ item, index }: { item: SearchResultItem; index: number }) => {
+      const hasPractice = Boolean(item.practice_problems && item.practice_problems.length > 0);
+      const activityLabel = hasPractice
+        ? `Latihan (${item.practice_problems?.length})`
+        : item.has_quiz
+        ? 'Kuis'
+        : 'Bacaan';
+      return (
+        <FadeInView delay={index < 8 ? index * 35 : 0} distance={10} duration={220}>
+          <Pressable
+            onPress={() => navigation.navigate('LearnDetail', { topicId: item.id })}
+            accessibilityRole="button"
+            accessibilityLabel={`${item.title}, ${item.subject_title}`}
+            style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}
+          >
+            <View style={styles.cardTop}>
+              <View style={styles.badge}>
+                <Text numberOfLines={1} style={styles.badgeText}>
+                  {item.subject_title}
+                </Text>
+              </View>
+              <Text numberOfLines={1} style={styles.meta}>
+                {item.read_minutes} mnt baca • {activityLabel}
+              </Text>
+            </View>
+            <Text style={styles.cardTitle}>{item.title}</Text>
+            <Text numberOfLines={2} style={styles.cardSummary}>
+              {item.summary}
             </Text>
-          </View>
-          <Text numberOfLines={1} style={styles.meta}>
-            {item.read_minutes} mnt baca
-          </Text>
-        </View>
-        <Text style={styles.cardTitle}>{item.title}</Text>
-        <Text numberOfLines={2} style={styles.cardSummary}>
-          {item.summary}
-        </Text>
-        <Text style={styles.cardLevels}>
-          {item.education_levels.join(' • ')} • {item.sections.length} bagian
-        </Text>
-      </Pressable>
-    ),
+            <Text style={styles.cardLevels}>
+              {item.grade_label || item.education_levels.join(' • ')} • {item.sections.length} bagian
+            </Text>
+          </Pressable>
+        </FadeInView>
+      );
+    },
     [navigation]
   );
 

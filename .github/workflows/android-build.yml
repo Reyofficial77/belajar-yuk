@@ -39,6 +39,15 @@ jobs:
           fi
           echo "Audit keamanan lolos: tidak ada kredensial database di mobile/."
 
+      - name: Verifikasi Kompilasi Katalog & Build update.pck
+        run: |
+          node curation/strip-sources.js
+          node curation/build-pck.js
+          if grep -q '"_audit"' dist/update/update.pck; then
+            echo "ERROR: Field _audit ditemukan di update.pck!"
+            exit 1
+          fi
+
       - name: Verifikasi Sumber Kurasi (_audit) Tidak Bocor ke Data Publik
         run: |
           if [ -d "mobile/src/assets/data" ] && grep -rn '"_audit"' mobile/src/assets/data 2>/dev/null; then

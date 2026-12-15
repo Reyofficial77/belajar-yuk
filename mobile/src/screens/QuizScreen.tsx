@@ -13,6 +13,7 @@ import * as Speech from 'expo-speech';
 import { Ionicons } from '@expo/vector-icons';
 import { Button } from '../components/Button';
 import { Card } from '../components/Card';
+import { AnimatedProgressBar, FadeInView } from '../components/FadeInView';
 import {
   getQuizItemsByTopic,
   getTopicById,
@@ -254,7 +255,7 @@ export const QuizScreen: React.FC<Props> = ({ navigation, route }) => {
     return (
       <SafeAreaView style={styles.safe}>
         <View style={styles.summaryWrap}>
-          <View style={styles.summaryInner}>
+          <FadeInView distance={16} duration={280} style={styles.summaryInner}>
             <View style={styles.summaryIcon}>
               <Ionicons
                 name={accuracy >= 70 ? 'trophy-outline' : 'refresh-outline'}
@@ -299,7 +300,7 @@ export const QuizScreen: React.FC<Props> = ({ navigation, route }) => {
                 onPress={() => navigation.goBack()}
               />
             </View>
-          </View>
+          </FadeInView>
         </View>
       </SafeAreaView>
     );
@@ -328,13 +329,12 @@ export const QuizScreen: React.FC<Props> = ({ navigation, route }) => {
             max: 100,
             now: Math.round(progressRatio * 100),
           }}
-          style={styles.progressTrack}
+          style={{ flex: 1 }}
         >
-          <View
-            style={[
-              styles.progressFill,
-              { width: `${Math.round(progressRatio * 100)}%` },
-            ]}
+          <AnimatedProgressBar
+            progress={Math.round(progressRatio * 100)}
+            height={10}
+            trackColor={colors.border.default}
           />
         </View>
 
@@ -345,25 +345,26 @@ export const QuizScreen: React.FC<Props> = ({ navigation, route }) => {
       </View>
 
       <ScrollView contentContainerStyle={styles.body}>
-        <View style={styles.inner}>
-          <View style={styles.badgeRow}>
-            <View style={styles.typeBadge}>
-              <Text numberOfLines={1} style={styles.typeBadgeText}>
-                {currentQuestion.type === 'word_bank'
-                  ? 'Susun Kata'
-                  : currentQuestion.type === 'fill_blank'
-                  ? 'Lengkapi Kalimat'
-                  : currentQuestion.type === 'matching'
-                  ? 'Pasangkan Kartu'
-                  : 'Tebak Audio'}
+        <FadeInView triggerKey={currentQuestion.id} distance={12} duration={240}>
+          <View style={styles.inner}>
+            <View style={styles.badgeRow}>
+              <View style={styles.typeBadge}>
+                <Text numberOfLines={1} style={styles.typeBadgeText}>
+                  {currentQuestion.type === 'word_bank'
+                    ? 'Susun Kata'
+                    : currentQuestion.type === 'fill_blank'
+                    ? 'Lengkapi Kalimat'
+                    : currentQuestion.type === 'matching'
+                    ? 'Pasangkan Kartu'
+                    : 'Tebak Audio'}
+                </Text>
+              </View>
+              <Text style={styles.questionCounter}>
+                Soal {currentIndex + 1} / {questions.length}
               </Text>
             </View>
-            <Text style={styles.questionCounter}>
-              Soal {currentIndex + 1} / {questions.length}
-            </Text>
-          </View>
 
-          <Text style={styles.prompt}>{currentQuestion.prompt}</Text>
+            <Text style={styles.prompt}>{currentQuestion.prompt}</Text>
 
           {/* Tombol Putar Audio */}
           {currentQuestion.audio_clip_text || currentQuestion.audio_clip_url ? (
@@ -575,49 +576,52 @@ export const QuizScreen: React.FC<Props> = ({ navigation, route }) => {
               </View>
             </View>
           ) : null}
-        </View>
+          </View>
+        </FadeInView>
       </ScrollView>
 
       {/* Footer: Tombol Periksa ATAU Panel Umpan Balik Instan */}
       {feedback ? (
-        <View
-          accessibilityLiveRegion="polite"
-          style={[
-            styles.feedbackPanel,
-            feedback.isCorrect ? styles.feedbackSuccess : styles.feedbackError,
-          ]}
-        >
-          <View style={styles.inner}>
-            <View style={styles.feedbackHead}>
-              <Ionicons
-                name={feedback.isCorrect ? 'checkmark-circle' : 'close-circle'}
-                size={22}
-                color={feedback.isCorrect ? colors.status.success : colors.status.error}
+        <FadeInView distance={18} duration={220}>
+          <View
+            accessibilityLiveRegion="polite"
+            style={[
+              styles.feedbackPanel,
+              feedback.isCorrect ? styles.feedbackSuccess : styles.feedbackError,
+            ]}
+          >
+            <View style={styles.inner}>
+              <View style={styles.feedbackHead}>
+                <Ionicons
+                  name={feedback.isCorrect ? 'checkmark-circle' : 'close-circle'}
+                  size={22}
+                  color={feedback.isCorrect ? colors.status.success : colors.status.error}
+                />
+                <Text
+                  style={[
+                    styles.feedbackTitle,
+                    {
+                      color: feedback.isCorrect
+                        ? colors.status.success
+                        : colors.status.error,
+                    },
+                  ]}
+                >
+                  {feedback.isCorrect ? 'Jawaban Tepat!' : 'Belum Tepat'}
+                </Text>
+              </View>
+              <Text style={styles.feedbackText}>{feedback.explanation}</Text>
+              <Button
+                title={
+                  currentIndex + 1 >= questions.length || hearts === 0
+                    ? 'Lihat Ringkasan'
+                    : 'Lanjut'
+                }
+                onPress={handleNext}
               />
-              <Text
-                style={[
-                  styles.feedbackTitle,
-                  {
-                    color: feedback.isCorrect
-                      ? colors.status.success
-                      : colors.status.error,
-                  },
-                ]}
-              >
-                {feedback.isCorrect ? 'Jawaban Tepat!' : 'Belum Tepat'}
-              </Text>
             </View>
-            <Text style={styles.feedbackText}>{feedback.explanation}</Text>
-            <Button
-              title={
-                currentIndex + 1 >= questions.length || hearts === 0
-                  ? 'Lihat Ringkasan'
-                  : 'Lanjut'
-              }
-              onPress={handleNext}
-            />
           </View>
-        </View>
+        </FadeInView>
       ) : (
         <View style={styles.footerBar}>
           <View style={styles.inner}>

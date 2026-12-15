@@ -26,6 +26,9 @@ mobile/web-build/
 .vercel/
 backend/dist/
 
+# Build artifacts & update packages
+dist/
+
 # Logs & OS files
 npm-debug.*
 yarn-debug.*

@@ -8,6 +8,7 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Ionicons } from '@expo/vector-icons';
 import { Avatar } from '../components/Avatar';
 import { Card } from '../components/Card';
+import { AnimatedProgressBar, FadeInView } from '../components/FadeInView';
 import { useAudioPlayer } from '../context/AudioContext';
 import { useUser } from '../context/UserContext';
 import {
@@ -85,15 +86,20 @@ export const HomeScreen: React.FC = () => {
     subject: Subject;
   } | null>(null);
   const [pillarStats, setPillarStats] = useState<PillarStat[]>([]);
-  const [counts, setCounts] = useState<CatalogCounts>({ subjects: 0, topics: 0, quizzes: 0 });
+  const [counts, setCounts] = useState<CatalogCounts>({
+    subjects: 0,
+    topics: 0,
+    quizzes: 0,
+    practiceProblems: 0,
+  });
 
   useFocusEffect(
     useCallback(() => {
       let active = true;
       Promise.all([
         getLastReadTopic(),
-        getRecommendedTopic(profile?.education_level),
-        getPillarStats(profile?.education_level),
+        getRecommendedTopic(profile?.education_level, profile?.grade),
+        getPillarStats(profile?.education_level, profile?.grade),
         getCatalogCounts(),
       ])
         .then(([lr, rec, stats, c]) => {
@@ -107,7 +113,7 @@ export const HomeScreen: React.FC = () => {
       return () => {
         active = false;
       };
-    }, [profile?.education_level])
+    }, [profile?.education_level, profile?.grade])
   );
 
   // Hitung progres nyata berdasarkan bagian terbaca & skor kuis dari SQLite
@@ -124,7 +130,12 @@ export const HomeScreen: React.FC = () => {
   if (lastRead) {
     if (lastRead.progress.is_completed) {
       progressPct = 100;
-      progressLabel = quizScore > 0 ? `Selesai • Kuis ${quizScore}%` : 'Selesai';
+      progressLabel =
+        lastRead.topic.has_quiz && quizScore > 0 ? `Selesai • Kuis ${quizScore}%` : 'Selesai';
+    } else if (!lastRead.topic.has_quiz) {
+      const readRatio = totalSections > 0 ? readCount / totalSections : 0;
+      progressPct = Math.min(99, Math.round(readRatio * 100));
+      progressLabel = `${readCount}/${totalSections} bagian dibaca`;
     } else {
       const readRatio = totalSections > 0 ? readCount / totalSections : 0;
       const readScore = Math.round(readRatio * 70);
@@ -148,165 +159,177 @@ export const HomeScreen: React.FC = () => {
       >
         <View style={styles.inner}>
           {/* Header Sapaan & Badge Katalog Offline Nyata */}
-          <View style={styles.topRow}>
-            <Pressable
-              onPress={() => navigation.navigate('EditProfile')}
-              accessibilityRole="button"
-              accessibilityLabel={`Edit profil ${profile?.name || 'Pelajar'}`}
-              style={({ pressed }) => [styles.userGreeting, pressed && styles.pressedSoft]}
-            >
-              <Avatar
-                type={profile?.avatar_type || 'preset'}
-                uri={profile?.avatar_uri || 'male_1'}
-                size={46}
-              />
-              <View style={{ flex: 1 }}>
-                <Text numberOfLines={1} style={styles.greetingTitle}>
-                  Halo, {profile?.name || 'Pelajar'}!
-                </Text>
-                <Text numberOfLines={1} style={styles.greetingSub}>
-                  Jenjang {profile?.education_level || 'SMP'} • Siap belajar
-                </Text>
-              </View>
-            </Pressable>
+          <FadeInView delay={0} distance={10}>
+            <View style={styles.topRow}>
+              <Pressable
+                onPress={() => navigation.navigate('EditProfile')}
+                accessibilityRole="button"
+                accessibilityLabel={`Edit profil ${profile?.name || 'Pelajar'}`}
+                style={({ pressed }) => [styles.userGreeting, pressed && styles.pressedSoft]}
+              >
+                <Avatar
+                  type={profile?.avatar_type || 'preset'}
+                  uri={profile?.avatar_uri || 'male_1'}
+                  size={46}
+                />
+                <View style={{ flex: 1 }}>
+                  <Text numberOfLines={1} style={styles.greetingTitle}>
+                    Halo, {profile?.name || 'Pelajar'}!
+                  </Text>
+                  <Text numberOfLines={1} style={styles.greetingSub}>
+                    {profile?.education_level || 'SMP'}
+                    {profile?.grade ? ` • ${profile.grade}` : ''} • Siap belajar
+                  </Text>
+                </View>
+              </Pressable>
 
-            <Pressable
-              onPress={() => navigation.navigate('Pengaturan')}
-              accessibilityRole="button"
-              accessibilityLabel={`Status offline, ${counts.topics} materi tersedia`}
-              hitSlop={touchTarget.hitSlop}
-              style={({ pressed }) => [
-                styles.offlineBadge,
-                pressed && styles.offlineBadgePressed,
-              ]}
-            >
-              <Ionicons name="cloud-done-outline" size={iconSize.xs} color={colors.accent.primary} />
-              <Text numberOfLines={1} style={styles.offlineText}>
-                Offline • {counts.topics}
-              </Text>
-            </Pressable>
-          </View>
+              <Pressable
+                onPress={() => navigation.navigate('Pengaturan')}
+                accessibilityRole="button"
+                accessibilityLabel={`Status offline, ${counts.topics} materi tersedia`}
+                hitSlop={touchTarget.hitSlop}
+                style={({ pressed }) => [
+                  styles.offlineBadge,
+                  pressed && styles.offlineBadgePressed,
+                ]}
+              >
+                <Ionicons name="cloud-done-outline" size={iconSize.xs} color={colors.accent.primary} />
+                <Text numberOfLines={1} style={styles.offlineText}>
+                  Offline • {counts.topics}
+                </Text>
+              </Pressable>
+            </View>
+          </FadeInView>
 
           {/* Kartu Lanjutkan Belajar (nyata) ATAU Rekomendasi Mulai Belajar untuk pengguna baru */}
           {lastRead ? (
-            <Card style={styles.continueCard}>
-              <View style={styles.continueHeader}>
-                <Ionicons name="book-outline" size={iconSize.sm} color={colors.accent.primary} />
-                <Text style={styles.continueTag}>Lanjutkan Belajar</Text>
-              </View>
+            <FadeInView delay={70} distance={14}>
+              <Card style={styles.continueCard}>
+                <View style={styles.continueHeader}>
+                  <Ionicons name="book-outline" size={iconSize.sm} color={colors.accent.primary} />
+                  <Text style={styles.continueTag}>Lanjutkan Belajar</Text>
+                </View>
 
-              <Text style={styles.continueTitle}>{lastRead.subject.title}</Text>
-              <Text style={styles.continueSub}>
-                {lastRead.topic.title} • {progressLabel} ({progressPct}%)
-              </Text>
-
-              <View style={styles.progressTrack}>
-                <View style={[styles.progressFill, { width: `${progressPct}%` }]} />
-              </View>
-
-              <Pressable
-                onPress={() =>
-                  navigation.navigate('LearnDetail', { topicId: lastRead.topic.id })
-                }
-                accessibilityRole="button"
-                accessibilityLabel={`Lanjutkan materi ${lastRead.topic.title}`}
-                style={({ pressed }) => [
-                  styles.continueAction,
-                  pressed && styles.continueActionPressed,
-                ]}
-              >
-                <Text style={styles.continueActionText}>Lanjutkan Materi</Text>
-                <Ionicons name="arrow-forward" size={iconSize.sm} color={colors.accent.primary} />
-              </Pressable>
-            </Card>
-          ) : recommended ? (
-            <Card style={styles.continueCard}>
-              <View style={styles.continueHeader}>
-                <Ionicons name="sparkles-outline" size={iconSize.sm} color={colors.accent.primary} />
-                <Text style={styles.continueTag}>
-                  Rekomendasi Jenjang {profile?.education_level || 'Anda'}
+                <Text style={styles.continueTitle}>{lastRead.subject.title}</Text>
+                <Text style={styles.continueSub}>
+                  {lastRead.topic.title} • {progressLabel} ({progressPct}%)
                 </Text>
-              </View>
 
-              <Text style={styles.continueTitle}>{recommended.subject.title}</Text>
-              <Text style={styles.continueSub}>
-                {recommended.topic.title} • {recommended.topic.read_minutes} mnt baca •{' '}
-                {recommended.topic.sections.length} bagian
-              </Text>
+                <AnimatedProgressBar
+                  progress={progressPct}
+                  height={8}
+                  style={{ marginBottom: 12 }}
+                />
 
-              <Pressable
-                onPress={() =>
-                  navigation.navigate('LearnDetail', { topicId: recommended.topic.id })
-                }
-                accessibilityRole="button"
-                accessibilityLabel={`Mulai belajar ${recommended.topic.title}`}
-                style={({ pressed }) => [
-                  styles.continueAction,
-                  pressed && styles.continueActionPressed,
-                ]}
-              >
-                <Text style={styles.continueActionText}>Mulai Belajar</Text>
-                <Ionicons name="arrow-forward" size={iconSize.sm} color={colors.accent.primary} />
-              </Pressable>
-            </Card>
+                <Pressable
+                  onPress={() =>
+                    navigation.navigate('LearnDetail', { topicId: lastRead.topic.id })
+                  }
+                  accessibilityRole="button"
+                  accessibilityLabel={`Lanjutkan materi ${lastRead.topic.title}`}
+                  style={({ pressed }) => [
+                    styles.continueAction,
+                    pressed && styles.continueActionPressed,
+                  ]}
+                >
+                  <Text style={styles.continueActionText}>Lanjutkan Materi</Text>
+                  <Ionicons name="arrow-forward" size={iconSize.sm} color={colors.accent.primary} />
+                </Pressable>
+              </Card>
+            </FadeInView>
+          ) : recommended ? (
+            <FadeInView delay={70} distance={14}>
+              <Card style={styles.continueCard}>
+                <View style={styles.continueHeader}>
+                  <Ionicons name="sparkles-outline" size={iconSize.sm} color={colors.accent.primary} />
+                  <Text style={styles.continueTag}>
+                    Rekomendasi {profile?.education_level || 'Anda'}
+                    {profile?.grade ? ` (${profile.grade})` : ''}
+                  </Text>
+                </View>
+
+                <Text style={styles.continueTitle}>{recommended.subject.title}</Text>
+                <Text style={styles.continueSub}>
+                  {recommended.topic.title} • {recommended.topic.read_minutes} mnt baca •{' '}
+                  {recommended.topic.sections.length} bagian
+                </Text>
+
+                <Pressable
+                  onPress={() =>
+                    navigation.navigate('LearnDetail', { topicId: recommended.topic.id })
+                  }
+                  accessibilityRole="button"
+                  accessibilityLabel={`Mulai belajar ${recommended.topic.title}`}
+                  style={({ pressed }) => [
+                    styles.continueAction,
+                    pressed && styles.continueActionPressed,
+                  ]}
+                >
+                  <Text style={styles.continueActionText}>Mulai Belajar</Text>
+                  <Ionicons name="arrow-forward" size={iconSize.sm} color={colors.accent.primary} />
+                </Pressable>
+              </Card>
+            </FadeInView>
           ) : null}
 
           {/* 3 Pilar Belajar dengan metrik nyata dari SQLite */}
-          <View style={styles.sectionHeader}>
-            <Text style={styles.sectionTitle}>Pilar Belajar</Text>
-            <Text style={styles.sectionSub}>
-              {counts.subjects} mata pelajaran & bahasa • {counts.topics} materi •{' '}
-              {counts.quizzes} kuis offline
-            </Text>
-          </View>
+          <FadeInView delay={120} distance={12}>
+            <View style={styles.sectionHeader}>
+              <Text style={styles.sectionTitle}>Pilar Belajar</Text>
+              <Text style={styles.sectionSub}>
+                {counts.subjects} bidang • {counts.topics} materi • {counts.practiceProblems} latihan soal • {counts.quizzes} kuis
+              </Text>
+            </View>
+          </FadeInView>
 
           <View style={styles.pillarList}>
-            {PILLAR_META.map((pillar) => {
+            {PILLAR_META.map((pillar, idx) => {
               const stat = pillarStats.find((s) => s.pillar === pillar.id);
               return (
-                <Pressable
-                  key={pillar.id}
-                  onPress={() =>
-                    navigation.navigate('SubjectDetail', {
-                      pillar: pillar.id,
-                      title: pillar.title,
-                    })
-                  }
-                  accessibilityRole="button"
-                  accessibilityLabel={`Buka pilar ${pillar.title}`}
-                  style={({ pressed }) => [
-                    styles.pillarCard,
-                    pressed && styles.pillarCardPressed,
-                  ]}
-                >
-                  <View style={styles.pillarIconBox}>
-                    <Ionicons name={pillar.icon} size={22} color={colors.accent.primary} />
-                  </View>
-                  <View style={{ flex: 1 }}>
-                    <Text style={styles.pillarTitle}>{pillar.title}</Text>
-                    <Text style={styles.pillarSub}>{pillar.subtitle}</Text>
-                    {stat ? (
-                      <View style={styles.statChipRow}>
-                        <Text style={styles.statChipText}>
-                          {stat.subjectCount} {pillar.unitLabel} • {stat.topicCount} materi
-                        </Text>
-                        {stat.completedCount > 0 ? (
-                          <View style={styles.doneBadge}>
-                            <Ionicons
-                              name="checkmark-circle"
-                              size={12}
-                              color={colors.status.success}
-                            />
-                            <Text numberOfLines={1} style={styles.doneBadgeText}>
-                              {stat.completedCount} selesai
-                            </Text>
-                          </View>
-                        ) : null}
-                      </View>
-                    ) : null}
-                  </View>
-                  <Ionicons name="chevron-forward" size={iconSize.md} color={colors.text.muted} />
-                </Pressable>
+                <FadeInView key={pillar.id} delay={150 + idx * 65} distance={14}>
+                  <Pressable
+                    onPress={() =>
+                      navigation.navigate('SubjectDetail', {
+                        pillar: pillar.id,
+                        title: pillar.title,
+                      })
+                    }
+                    accessibilityRole="button"
+                    accessibilityLabel={`Buka pilar ${pillar.title}`}
+                    style={({ pressed }) => [
+                      styles.pillarCard,
+                      pressed && styles.pillarCardPressed,
+                    ]}
+                  >
+                    <View style={styles.pillarIconBox}>
+                      <Ionicons name={pillar.icon} size={22} color={colors.accent.primary} />
+                    </View>
+                    <View style={{ flex: 1 }}>
+                      <Text style={styles.pillarTitle}>{pillar.title}</Text>
+                      <Text style={styles.pillarSub}>{pillar.subtitle}</Text>
+                      {stat ? (
+                        <View style={styles.statChipRow}>
+                          <Text style={styles.statChipText}>
+                            {stat.subjectCount} {pillar.unitLabel} • {stat.topicCount} materi
+                          </Text>
+                          {stat.completedCount > 0 ? (
+                            <View style={styles.doneBadge}>
+                              <Ionicons
+                                name="checkmark-circle"
+                                size={12}
+                                color={colors.status.success}
+                              />
+                              <Text numberOfLines={1} style={styles.doneBadgeText}>
+                                {stat.completedCount} selesai
+                              </Text>
+                            </View>
+                          ) : null}
+                        </View>
+                      ) : null}
+                    </View>
+                    <Ionicons name="chevron-forward" size={iconSize.md} color={colors.text.muted} />
+                  </Pressable>
+                </FadeInView>
               );
             })}
           </View>

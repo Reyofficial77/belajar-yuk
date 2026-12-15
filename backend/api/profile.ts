@@ -6,6 +6,7 @@ import { applyCors, checkRateLimit, getUserIdFromRequest } from '../lib/auth';
 const updateProfileSchema = z.object({
   name: z.string().trim().min(1).max(80),
   education_level: z.enum(['SD', 'SMP', 'SMA/SMK', 'Mahasiswa']),
+  grade: z.string().trim().max(40).nullable().optional(),
   age: z.number().int().min(5).max(100),
   avatar_type: z.enum(['preset', 'gallery']).default('preset'),
   avatar_uri: z.string().max(255).default('male_1'),

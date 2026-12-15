@@ -9,6 +9,7 @@ CREATE TABLE IF NOT EXISTS users (
   password_hash TEXT NOT NULL,
   name TEXT NOT NULL,
   education_level TEXT NOT NULL CHECK (education_level IN ('SD', 'SMP', 'SMA/SMK', 'Mahasiswa')),
+  grade TEXT,
   age INTEGER NOT NULL CHECK (age >= 5 AND age <= 100),
   avatar_type TEXT NOT NULL DEFAULT 'preset' CHECK (avatar_type IN ('preset', 'gallery')),
   avatar_uri TEXT NOT NULL DEFAULT 'male_1',

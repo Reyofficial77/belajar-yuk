@@ -1,5 +1,16 @@
 export type EducationLevel = 'SD' | 'SMP' | 'SMA/SMK' | 'Mahasiswa';
 
+export const GRADE_OPTIONS_BY_LEVEL: Record<EducationLevel, string[]> = {
+  SD: ['Kelas 1', 'Kelas 2', 'Kelas 3', 'Kelas 4', 'Kelas 5', 'Kelas 6'],
+  SMP: ['Kelas 7', 'Kelas 8', 'Kelas 9'],
+  'SMA/SMK': ['Kelas 10', 'Kelas 11', 'Kelas 12'],
+  Mahasiswa: ['Semester 1–2', 'Semester 3–4', 'Semester 5+'],
+};
+
+export function getDefaultGradeForLevel(level: EducationLevel): string {
+  return GRADE_OPTIONS_BY_LEVEL[level][0];
+}
+
 export type PillarType = 'bahasa' | 'mapel' | 'sejarah';
 
 export type PresetAvatarId =
@@ -15,6 +26,7 @@ export interface UserProfile {
   email?: string | null;
   name: string;
   education_level: EducationLevel;
+  grade?: string | null;
   age: number;
   avatar_type: 'preset' | 'gallery';
   avatar_uri: string;
@@ -48,16 +60,36 @@ export interface VocabularyEntry {
   lang?: string;
 }
 
+export type PracticeDifficulty = 'mudah' | 'sedang' | 'menantang';
+
+export type PracticeInputType = 'numeric' | 'choice';
+
+export interface PracticeProblem {
+  id: string;
+  question: string;
+  difficulty: PracticeDifficulty;
+  hint?: string;
+  input_type: PracticeInputType;
+  options?: string[];
+  answer: string;
+  acceptable_answers?: string[];
+  steps: string[];
+}
+
 export interface Topic {
   id: string;
   subject_id: string;
   title: string;
   read_minutes: number;
   education_levels: EducationLevel[];
+  grades: string[];
+  grade_label: string;
   summary: string;
   sections: TopicSection[];
   timeline?: TimelineEntry[];
   vocabulary?: VocabularyEntry[];
+  practice_problems?: PracticeProblem[];
+  has_quiz: boolean;
   audio_url: string;
   audio_duration: number;
   audio_timestamps: [string, number, number][];
@@ -106,6 +138,7 @@ export interface CatalogCounts {
   subjects: number;
   topics: number;
   quizzes: number;
+  practiceProblems: number;
 }
 
 export interface CatalogBundle {
@@ -122,5 +155,21 @@ export interface CatalogManifest {
   total_subjects: number;
   total_topics: number;
   total_quizzes: number;
+  total_practice?: number;
   checksum_sha256: string;
+}
+
+export interface UpdateManifest {
+  version: string;
+  built_at: string;
+  pck_filename: string;
+  pck_url: string;
+  pck_size_bytes: number;
+  pck_sha256: string;
+  payload_sha256: string;
+  total_subjects: number;
+  total_topics: number;
+  total_quizzes: number;
+  total_practice: number;
+  changelog: string;
 }

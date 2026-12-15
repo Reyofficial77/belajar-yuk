@@ -4,6 +4,9 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { Ionicons } from '@expo/vector-icons';
+import { Button } from '../components/Button';
+import { Card } from '../components/Card';
+import { AnimatedProgressBar, FadeInView } from '../components/FadeInView';
 import { Header } from '../components/Header';
 import { useAudioPlayer } from '../context/AudioContext';
 import { useUser } from '../context/UserContext';
@@ -18,6 +21,15 @@ import { colors, iconSize, layout, radius, spacing, typography } from '../theme/
 import type { Subject, Topic, UserProgress } from '../types';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'SubjectDetail'>;
+type FilterMode = 'grade' | 'level' | 'all';
+
+function getActivityTag(topic: Topic): string {
+  const hasPractice = Boolean(topic.practice_problems && topic.practice_problems.length > 0);
+  if (hasPractice && topic.has_quiz) return 'Latihan & Kuis';
+  if (hasPractice) return `Latihan (${topic.practice_problems?.length})`;
+  if (topic.has_quiz) return 'Kuis';
+  return 'Bacaan';
+}
 
 export const SubjectDetailScreen: React.FC<Props> = ({ navigation, route }) => {
   const { subjectId, pillar, title } = route.params;
@@ -27,46 +39,56 @@ export const SubjectDetailScreen: React.FC<Props> = ({ navigation, route }) => {
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
   const [topics, setTopics] = useState<Array<{ topic: Topic; progress: UserProgress }>>([]);
-  const [filterByMyLevel, setFilterByMyLevel] = useState(false);
+  const [filterMode, setFilterMode] = useState<FilterMode>(
+    profile?.education_level ? 'level' : 'all'
+  );
+
+  const resolveFilterParams = useCallback(
+    (mode: FilterMode) => {
+      if (mode === 'grade' && profile?.education_level) {
+        return { level: profile.education_level, grade: profile.grade || null };
+      }
+      if (mode === 'level' && profile?.education_level) {
+        return { level: profile.education_level, grade: null };
+      }
+      return { level: undefined, grade: null };
+    },
+    [profile?.education_level, profile?.grade]
+  );
 
   const loadTopicsForSubject = useCallback(
-    async (sub: Subject, onlyMyLevel: boolean) => {
+    async (sub: Subject, mode: FilterMode) => {
       setSelectedSubject(sub);
-      const list = await getTopicsBySubject(
-        sub.id,
-        onlyMyLevel ? profile?.education_level : undefined
-      );
-      const finalList = list.length > 0 ? list : await getTopicsBySubject(sub.id);
+      const { level, grade } = resolveFilterParams(mode);
+      const list = await getTopicsBySubject(sub.id, level, grade);
       const enriched = await Promise.all(
-        finalList.map(async (t) => ({
+        list.map(async (t) => ({
           topic: t,
           progress: await getTopicProgress(t.id),
         }))
       );
       setTopics(enriched);
     },
-    [profile?.education_level]
+    [resolveFilterParams]
   );
 
   useFocusEffect(
     useCallback(() => {
       async function load() {
+        const { level, grade } = resolveFilterParams(filterMode);
         if (subjectId) {
           const sub = await getSubjectById(subjectId);
           if (sub) {
             setSubjects([sub]);
-            await loadTopicsForSubject(sub, filterByMyLevel);
+            await loadTopicsForSubject(sub, filterMode);
           }
           return;
         }
-        const subs = await getSubjectsByPillar(
-          pillar,
-          filterByMyLevel ? profile?.education_level : undefined
-        );
+        const subs = await getSubjectsByPillar(pillar, level, grade);
         setSubjects(subs);
         if (subs.length > 0) {
           const stillExists = subs.find((s) => s.id === selectedSubject?.id);
-          await loadTopicsForSubject(stillExists || subs[0], filterByMyLevel);
+          await loadTopicsForSubject(stillExists || subs[0], filterMode);
         } else {
           setSelectedSubject(null);
           setTopics([]);
@@ -74,10 +96,10 @@ export const SubjectDetailScreen: React.FC<Props> = ({ navigation, route }) => {
       }
       load().catch(() => undefined);
     }, [
-      filterByMyLevel,
+      filterMode,
       loadTopicsForSubject,
       pillar,
-      profile?.education_level,
+      resolveFilterParams,
       selectedSubject?.id,
       subjectId,
     ])
@@ -102,52 +124,82 @@ export const SubjectDetailScreen: React.FC<Props> = ({ navigation, route }) => {
       >
         <View style={styles.inner}>
           {profile?.education_level ? (
-            <View style={styles.levelFilterRow}>
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={styles.levelFilterRow}
+            >
+              {profile.grade ? (
+                <Pressable
+                  onPress={() => setFilterMode('grade')}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Filter kelas ${profile.grade}`}
+                  accessibilityState={{ selected: filterMode === 'grade' }}
+                  hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
+                  style={({ pressed }) => [
+                    styles.levelToggle,
+                    filterMode === 'grade' && styles.levelToggleActive,
+                    pressed && filterMode !== 'grade' && styles.pillPressed,
+                  ]}
+                >
+                  <Text
+                    numberOfLines={1}
+                    style={[
+                      styles.levelToggleText,
+                      filterMode === 'grade' && styles.levelToggleTextActive,
+                    ]}
+                  >
+                    {profile.grade} ({profile.education_level})
+                  </Text>
+                </Pressable>
+              ) : null}
+
               <Pressable
-                onPress={() => setFilterByMyLevel(false)}
+                onPress={() => setFilterMode('level')}
                 accessibilityRole="button"
-                accessibilityLabel="Tampilkan semua jenjang"
-                accessibilityState={{ selected: !filterByMyLevel }}
+                accessibilityLabel={`Filter jenjang ${profile.education_level}`}
+                accessibilityState={{ selected: filterMode === 'level' }}
                 hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
                 style={({ pressed }) => [
                   styles.levelToggle,
-                  !filterByMyLevel && styles.levelToggleActive,
-                  pressed && filterByMyLevel && styles.pillPressed,
+                  filterMode === 'level' && styles.levelToggleActive,
+                  pressed && filterMode !== 'level' && styles.pillPressed,
                 ]}
               >
                 <Text
                   numberOfLines={1}
                   style={[
                     styles.levelToggleText,
-                    !filterByMyLevel && styles.levelToggleTextActive,
+                    filterMode === 'level' && styles.levelToggleTextActive,
+                  ]}
+                >
+                  Jenjang {profile.education_level}
+                </Text>
+              </Pressable>
+
+              <Pressable
+                onPress={() => setFilterMode('all')}
+                accessibilityRole="button"
+                accessibilityLabel="Tampilkan semua jenjang"
+                accessibilityState={{ selected: filterMode === 'all' }}
+                hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
+                style={({ pressed }) => [
+                  styles.levelToggle,
+                  filterMode === 'all' && styles.levelToggleActive,
+                  pressed && filterMode !== 'all' && styles.pillPressed,
+                ]}
+              >
+                <Text
+                  numberOfLines={1}
+                  style={[
+                    styles.levelToggleText,
+                    filterMode === 'all' && styles.levelToggleTextActive,
                   ]}
                 >
                   Semua Jenjang
                 </Text>
               </Pressable>
-              <Pressable
-                onPress={() => setFilterByMyLevel(true)}
-                accessibilityRole="button"
-                accessibilityLabel={`Filter jenjang ${profile.education_level}`}
-                accessibilityState={{ selected: filterByMyLevel }}
-                hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
-                style={({ pressed }) => [
-                  styles.levelToggle,
-                  filterByMyLevel && styles.levelToggleActive,
-                  pressed && !filterByMyLevel && styles.pillPressed,
-                ]}
-              >
-                <Text
-                  numberOfLines={1}
-                  style={[
-                    styles.levelToggleText,
-                    filterByMyLevel && styles.levelToggleTextActive,
-                  ]}
-                >
-                  Sesuai Jenjang ({profile.education_level})
-                </Text>
-              </Pressable>
-            </View>
+            </ScrollView>
           ) : null}
 
           {subjects.length > 1 ? (
@@ -161,7 +213,7 @@ export const SubjectDetailScreen: React.FC<Props> = ({ navigation, route }) => {
                 return (
                   <Pressable
                     key={sub.id}
-                    onPress={() => loadTopicsForSubject(sub, filterByMyLevel)}
+                    onPress={() => loadTopicsForSubject(sub, filterMode)}
                     accessibilityRole="button"
                     accessibilityLabel={sub.title}
                     accessibilityState={{ selected: active }}
@@ -185,61 +237,106 @@ export const SubjectDetailScreen: React.FC<Props> = ({ navigation, route }) => {
           ) : null}
 
           {selectedSubject ? (
-            <View style={styles.subjectBanner}>
-              <Text style={styles.subjectTitle}>{selectedSubject.title}</Text>
-              <Text style={styles.subjectSub}>{selectedSubject.subtitle}</Text>
-              <View style={styles.progressWrap}>
-                <View style={styles.progressTrack}>
-                  <View style={[styles.progressFill, { width: `${completionPct}%` }]} />
+            <FadeInView
+              triggerKey={`${selectedSubject.id}-${filterMode}`}
+              distance={10}
+              duration={220}
+            >
+              <View style={styles.subjectBanner}>
+                <Text style={styles.subjectTitle}>{selectedSubject.title}</Text>
+                <Text style={styles.subjectSub}>{selectedSubject.subtitle}</Text>
+                <View style={styles.progressWrap}>
+                  <AnimatedProgressBar
+                    progress={completionPct}
+                    height={6}
+                    trackColor={colors.bg.canvas}
+                  />
+                  <Text style={styles.progressCaption}>
+                    {completedInSubject} dari {topics.length} materi selesai ({completionPct}%)
+                  </Text>
                 </View>
-                <Text style={styles.progressCaption}>
-                  {completedInSubject} dari {topics.length} materi selesai ({completionPct}%)
-                </Text>
               </View>
-            </View>
+            </FadeInView>
           ) : null}
 
-          <View style={styles.topicList}>
-            {topics.map(({ topic, progress }, index) => (
-              <Pressable
-                key={topic.id}
-                onPress={() => navigation.navigate('LearnDetail', { topicId: topic.id })}
-                accessibilityRole="button"
-                accessibilityLabel={`Bab ${index + 1}: ${topic.title}`}
-                style={({ pressed }) => [styles.topicCard, pressed && styles.topicCardPressed]}
-              >
-                <View style={styles.topicNum}>
-                  <Text style={styles.topicNumText}>{index + 1}</Text>
-                </View>
-                <View style={{ flex: 1 }}>
-                  <Text style={styles.topicTitle}>{topic.title}</Text>
-                  <Text numberOfLines={2} style={styles.topicSummary}>
-                    {topic.summary}
-                  </Text>
-                  <View style={styles.metaRow}>
-                    <Text style={styles.metaText}>
-                      {topic.read_minutes} mnt • {topic.sections.length} bagian
-                    </Text>
-                    <Text style={styles.metaText}>{topic.education_levels.join(', ')}</Text>
-                    {progress.is_completed ? (
-                      <View style={styles.doneBadge}>
-                        <Ionicons
-                          name="checkmark-circle"
-                          size={iconSize.xs}
-                          color={colors.status.success}
-                        />
-                        <Text style={styles.doneText}>Selesai</Text>
+          {topics.length === 0 ? (
+            <FadeInView distance={10} duration={220}>
+              <Card surface style={styles.emptyBox}>
+                <Ionicons name="school-outline" size={28} color={colors.text.muted} />
+                <Text style={styles.emptyTitle}>
+                  Belum ada materi khusus untuk filter ini
+                </Text>
+                <Text style={styles.emptySub}>
+                  Beberapa mata pelajaran baru tersedia untuk jenjang atau kelas lainnya.
+                  Kamu tetap bisa menjelajahi seluruh jenjang kapan saja.
+                </Text>
+                {filterMode !== 'all' ? (
+                  <Button
+                    title={
+                      filterMode === 'grade' && profile?.education_level
+                        ? `Lihat Jenjang ${profile.education_level}`
+                        : 'Tampilkan Semua Jenjang'
+                    }
+                    variant="secondary"
+                    onPress={() =>
+                      setFilterMode(filterMode === 'grade' ? 'level' : 'all')
+                    }
+                  />
+                ) : null}
+              </Card>
+            </FadeInView>
+          ) : (
+            <View style={styles.topicList}>
+              {topics.map(({ topic, progress }, index) => (
+                <FadeInView
+                  key={topic.id}
+                  triggerKey={`${selectedSubject?.id}-${filterMode}-${topic.id}`}
+                  delay={Math.min(index * 45, 240)}
+                  distance={12}
+                >
+                  <Pressable
+                    onPress={() => navigation.navigate('LearnDetail', { topicId: topic.id })}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Bab ${index + 1}: ${topic.title}`}
+                    style={({ pressed }) => [styles.topicCard, pressed && styles.topicCardPressed]}
+                  >
+                    <View style={styles.topicNum}>
+                      <Text style={styles.topicNumText}>{index + 1}</Text>
+                    </View>
+                    <View style={{ flex: 1 }}>
+                      <Text style={styles.topicTitle}>{topic.title}</Text>
+                      <Text numberOfLines={2} style={styles.topicSummary}>
+                        {topic.summary}
+                      </Text>
+                      <View style={styles.metaRow}>
+                        <Text style={styles.metaText}>
+                          {topic.read_minutes} mnt • {topic.sections.length} bagian
+                        </Text>
+                        <View style={styles.activityBadge}>
+                          <Text style={styles.activityText}>{getActivityTag(topic)}</Text>
+                        </View>
+                        <Text style={styles.metaText}>{topic.grade_label}</Text>
+                        {progress.is_completed ? (
+                          <View style={styles.doneBadge}>
+                            <Ionicons
+                              name="checkmark-circle"
+                              size={iconSize.xs}
+                              color={colors.status.success}
+                            />
+                            <Text style={styles.doneText}>Selesai</Text>
+                          </View>
+                        ) : null}
+                        {topic.has_quiz && progress.quiz_best_score > 0 ? (
+                          <Text style={styles.scoreText}>Kuis: {progress.quiz_best_score}%</Text>
+                        ) : null}
                       </View>
-                    ) : null}
-                    {progress.quiz_best_score > 0 ? (
-                      <Text style={styles.scoreText}>Skor Kuis: {progress.quiz_best_score}%</Text>
-                    ) : null}
-                  </View>
-                </View>
-                <Ionicons name="chevron-forward" size={iconSize.md} color={colors.text.muted} />
-              </Pressable>
-            ))}
-          </View>
+                    </View>
+                    <Ionicons name="chevron-forward" size={iconSize.md} color={colors.text.muted} />
+                  </Pressable>
+                </FadeInView>
+              ))}
+            </View>
+          )}
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -261,12 +358,10 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   levelFilterRow: {
-    flexDirection: 'row',
     gap: 8,
-    marginBottom: 14,
+    paddingBottom: 14,
   },
   levelToggle: {
-    flex: 1,
     minHeight: 42,
     borderRadius: radius.pill,
     borderWidth: 1.5,
@@ -274,7 +369,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.bg.surface,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 10,
+    paddingHorizontal: 14,
   },
   levelToggleActive: {
     backgroundColor: colors.accent.soft,
@@ -336,23 +431,24 @@ const styles = StyleSheet.create({
     marginTop: 12,
     gap: 6,
   },
-  progressTrack: {
-    height: 6,
-    borderRadius: radius.pill,
-    backgroundColor: colors.bg.canvas,
-    borderWidth: 1,
-    borderColor: colors.border.default,
-    overflow: 'hidden',
-  },
-  progressFill: {
-    height: '100%',
-    backgroundColor: colors.accent.primary,
-    borderRadius: radius.pill,
-  },
   progressCaption: {
     fontSize: 12,
     fontWeight: '600',
     color: colors.accent.primary,
+  },
+  emptyBox: {
+    alignItems: 'center',
+    gap: 10,
+    paddingVertical: 28,
+  },
+  emptyTitle: {
+    ...typography.h3,
+    textAlign: 'center',
+  },
+  emptySub: {
+    ...typography.caption,
+    textAlign: 'center',
+    lineHeight: 19,
   },
   topicList: {
     gap: spacing.md,
@@ -398,10 +494,23 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     flexWrap: 'wrap',
-    gap: 10,
+    gap: 8,
   },
   metaText: {
     ...typography.caption,
+  },
+  activityBadge: {
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    borderRadius: radius.pill,
+    backgroundColor: colors.accent.soft,
+    borderWidth: 1,
+    borderColor: colors.border.default,
+  },
+  activityText: {
+    fontSize: 11,
+    fontWeight: '600',
+    color: colors.accent.primary,
   },
   doneBadge: {
     flexDirection: 'row',

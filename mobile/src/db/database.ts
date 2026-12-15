@@ -6,6 +6,7 @@ import type {
   EducationLevel,
   PillarStat,
   PillarType,
+  PracticeProblem,
   QuizItem,
   Subject,
   Topic,
@@ -33,6 +34,19 @@ async function ensureColumn(
   }
 }
 
+export function compareSemver(a: string, b: string): number {
+  const pa = a.split('.').map((n) => parseInt(n.replace(/[^0-9]/g, ''), 10) || 0);
+  const pb = b.split('.').map((n) => parseInt(n.replace(/[^0-9]/g, ''), 10) || 0);
+  const len = Math.max(pa.length, pb.length, 3);
+  for (let i = 0; i < len; i += 1) {
+    const va = pa[i] || 0;
+    const vb = pb[i] || 0;
+    if (va > vb) return 1;
+    if (va < vb) return -1;
+  }
+  return 0;
+}
+
 export async function initDatabase(): Promise<void> {
   const db = await getDb();
 
@@ -56,10 +70,14 @@ export async function initDatabase(): Promise<void> {
       title TEXT NOT NULL,
       read_minutes INTEGER NOT NULL DEFAULT 4,
       education_levels TEXT NOT NULL,
+      grades_json TEXT NOT NULL DEFAULT '[]',
+      grade_label TEXT NOT NULL DEFAULT '',
       summary TEXT NOT NULL,
       sections_json TEXT NOT NULL,
       timeline_json TEXT,
       vocabulary_json TEXT,
+      practice_problems_json TEXT,
+      has_quiz INTEGER NOT NULL DEFAULT 0,
       audio_url TEXT NOT NULL DEFAULT '',
       audio_duration INTEGER NOT NULL DEFAULT 60,
       audio_timestamps_json TEXT NOT NULL DEFAULT '[]',
@@ -93,13 +111,17 @@ export async function initDatabase(): Promise<void> {
 
   // Migrasi aman untuk perangkat yang sudah terpasang versi katalog sebelumnya
   await ensureColumn(db, 'topics', `audio_lang TEXT NOT NULL DEFAULT 'id-ID'`);
+  await ensureColumn(db, 'topics', `grades_json TEXT NOT NULL DEFAULT '[]'`);
+  await ensureColumn(db, 'topics', `grade_label TEXT NOT NULL DEFAULT ''`);
+  await ensureColumn(db, 'topics', `practice_problems_json TEXT`);
+  await ensureColumn(db, 'topics', `has_quiz INTEGER NOT NULL DEFAULT 0`);
   await ensureColumn(db, 'quiz_items', `audio_lang TEXT`);
   await ensureColumn(db, 'user_progress', `read_sections_json TEXT NOT NULL DEFAULT '[]'`);
 
   const existingVersion = await getCatalogVersion();
   const bundle = initialCatalog as unknown as CatalogBundle;
-  if (existingVersion !== bundle.version) {
-    await upsertCatalogBundle(bundle);
+  if (!existingVersion || compareSemver(bundle.version, existingVersion) > 0) {
+    await upsertCatalogBundle(bundle, { source: 'bundled' });
   }
 }
 
@@ -112,8 +134,43 @@ export async function getCatalogVersion(): Promise<string | null> {
   return row ? row.value : null;
 }
 
-export async function upsertCatalogBundle(bundle: CatalogBundle): Promise<void> {
+export async function getCatalogMeta(): Promise<{
+  version: string;
+  updatedAt: string | null;
+  source: string;
+  pckSha256: string | null;
+  lastCheckedAt: string | null;
+}> {
   const db = await getDb();
+  const rows = await db.getAllAsync<{ key: string; value: string }>(
+    `SELECT key, value FROM meta WHERE key IN (
+      'catalog_version', 'catalog_updated_at', 'catalog_source', 'catalog_pck_sha256', 'catalog_last_checked_at'
+    )`
+  );
+  const map: Record<string, string> = {};
+  for (const r of rows) {
+    map[r.key] = r.value;
+  }
+  return {
+    version: map.catalog_version || '3.0.0',
+    updatedAt: map.catalog_updated_at || null,
+    source: map.catalog_source || 'bundled',
+    pckSha256: map.catalog_pck_sha256 || null,
+    lastCheckedAt: map.catalog_last_checked_at || null,
+  };
+}
+
+export async function setCatalogMeta(key: string, value: string): Promise<void> {
+  const db = await getDb();
+  await db.runAsync('INSERT OR REPLACE INTO meta (key, value) VALUES (?, ?)', [key, value]);
+}
+
+export async function upsertCatalogBundle(
+  bundle: CatalogBundle,
+  options?: { source?: string; pckSha256?: string }
+): Promise<void> {
+  const db = await getDb();
+  const quizTopicSet = new Set((bundle.quiz_items || []).map((q) => q.topic_id));
 
   await db.withTransactionAsync(async () => {
     // Bersihkan katalog lama tanpa menyentuh tabel user_progress
@@ -139,22 +196,27 @@ export async function upsertCatalogBundle(bundle: CatalogBundle): Promise<void> 
     }
 
     for (const t of bundle.topics) {
+      const hasQuiz = typeof t.has_quiz === 'boolean' ? t.has_quiz : quizTopicSet.has(t.id);
       await db.runAsync(
         `INSERT OR REPLACE INTO topics (
-          id, subject_id, title, read_minutes, education_levels, summary,
-          sections_json, timeline_json, vocabulary_json,
+          id, subject_id, title, read_minutes, education_levels, grades_json, grade_label, summary,
+          sections_json, timeline_json, vocabulary_json, practice_problems_json, has_quiz,
           audio_url, audio_duration, audio_timestamps_json, audio_lang, version
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
           t.id,
           t.subject_id,
           t.title,
           t.read_minutes,
           JSON.stringify(t.education_levels),
+          JSON.stringify(t.grades || []),
+          t.grade_label || t.education_levels.join(', '),
           t.summary,
           JSON.stringify(t.sections),
           t.timeline ? JSON.stringify(t.timeline) : null,
           t.vocabulary ? JSON.stringify(t.vocabulary) : null,
+          t.practice_problems ? JSON.stringify(t.practice_problems) : null,
+          hasQuiz ? 1 : 0,
           t.audio_url || '',
           t.audio_duration || 60,
           JSON.stringify(t.audio_timestamps || []),
@@ -193,6 +255,18 @@ export async function upsertCatalogBundle(bundle: CatalogBundle): Promise<void> 
       'INSERT OR REPLACE INTO meta (key, value) VALUES (?, ?)',
       ['catalog_updated_at', bundle.updated_at]
     );
+    if (options?.source) {
+      await db.runAsync(
+        'INSERT OR REPLACE INTO meta (key, value) VALUES (?, ?)',
+        ['catalog_source', options.source]
+      );
+    }
+    if (options?.pckSha256) {
+      await db.runAsync(
+        'INSERT OR REPLACE INTO meta (key, value) VALUES (?, ?)',
+        ['catalog_pck_sha256', options.pckSha256]
+      );
+    }
   });
 }
 
@@ -229,26 +303,38 @@ function mapTopicRow(row: {
   title: string;
   read_minutes: number;
   education_levels: string;
+  grades_json?: string | null;
+  grade_label?: string | null;
   summary: string;
   sections_json: string;
   timeline_json: string | null;
   vocabulary_json: string | null;
+  practice_problems_json?: string | null;
+  has_quiz?: number;
   audio_url: string;
   audio_duration: number;
   audio_timestamps_json: string;
   audio_lang?: string | null;
   version: string;
 }): Topic {
+  const levels = safeParseJson<EducationLevel[]>(row.education_levels, []);
+  const grades = safeParseJson<string[]>(row.grades_json, []);
   return {
     id: row.id,
     subject_id: row.subject_id,
     title: row.title,
     read_minutes: row.read_minutes,
-    education_levels: safeParseJson<EducationLevel[]>(row.education_levels, []),
+    education_levels: levels,
+    grades,
+    grade_label: row.grade_label || levels.join(', '),
     summary: row.summary,
     sections: safeParseJson(row.sections_json, []),
     timeline: row.timeline_json ? safeParseJson(row.timeline_json, undefined) : undefined,
     vocabulary: row.vocabulary_json ? safeParseJson(row.vocabulary_json, undefined) : undefined,
+    practice_problems: row.practice_problems_json
+      ? safeParseJson<PracticeProblem[]>(row.practice_problems_json, [])
+      : undefined,
+    has_quiz: row.has_quiz === 1,
     audio_url: row.audio_url,
     audio_duration: row.audio_duration,
     audio_timestamps: safeParseJson(row.audio_timestamps_json, []),
@@ -277,9 +363,24 @@ function mapProgressRow(row: {
   };
 }
 
+function matchesLevelAndGrade(
+  topic: Pick<Topic, 'education_levels' | 'grades'>,
+  educationLevel?: EducationLevel,
+  grade?: string | null
+): boolean {
+  if (educationLevel && !topic.education_levels.includes(educationLevel)) {
+    return false;
+  }
+  if (grade && topic.grades.length > 0 && !topic.grades.includes(grade)) {
+    return false;
+  }
+  return true;
+}
+
 export async function getSubjectsByPillar(
   pillar?: PillarType,
-  educationLevel?: EducationLevel
+  educationLevel?: EducationLevel,
+  grade?: string | null
 ): Promise<Subject[]> {
   const db = await getDb();
   const rows = pillar
@@ -287,9 +388,21 @@ export async function getSubjectsByPillar(
     : await db.getAllAsync<any>('SELECT * FROM subjects ORDER BY pillar ASC, rowid ASC');
 
   const subjects = rows.map(mapSubjectRow);
-  if (!educationLevel) return subjects;
-  const filtered = subjects.filter((s) => s.education_levels.includes(educationLevel));
-  return filtered.length > 0 ? filtered : subjects;
+  if (!educationLevel && !grade) return subjects;
+
+  const topicRows = await db.getAllAsync<any>(
+    'SELECT subject_id, education_levels, grades_json FROM topics'
+  );
+  const matchingSubjectIds = new Set<string>();
+  for (const r of topicRows) {
+    const levels = safeParseJson<EducationLevel[]>(r.education_levels, []);
+    const grades = safeParseJson<string[]>(r.grades_json, []);
+    if (matchesLevelAndGrade({ education_levels: levels, grades }, educationLevel, grade)) {
+      matchingSubjectIds.add(r.subject_id as string);
+    }
+  }
+
+  return subjects.filter((s) => matchingSubjectIds.has(s.id));
 }
 
 export async function getSubjectById(subjectId: string): Promise<Subject | null> {
@@ -300,7 +413,8 @@ export async function getSubjectById(subjectId: string): Promise<Subject | null>
 
 export async function getTopicsBySubject(
   subjectId: string,
-  educationLevel?: EducationLevel
+  educationLevel?: EducationLevel,
+  grade?: string | null
 ): Promise<Topic[]> {
   const db = await getDb();
   const rows = await db.getAllAsync<any>(
@@ -308,8 +422,8 @@ export async function getTopicsBySubject(
     [subjectId]
   );
   const topics = rows.map(mapTopicRow);
-  if (!educationLevel) return topics;
-  return topics.filter((t) => t.education_levels.includes(educationLevel));
+  if (!educationLevel && !grade) return topics;
+  return topics.filter((t) => matchesLevelAndGrade(t, educationLevel, grade));
 }
 
 export async function getTopicById(topicId: string): Promise<Topic | null> {
@@ -331,7 +445,8 @@ export async function getNextTopicInSubject(
 export async function searchTopicsLocal(
   keyword: string,
   pillar?: PillarType | 'all',
-  educationLevel?: EducationLevel | 'all'
+  educationLevel?: EducationLevel | 'all',
+  grade?: string | null
 ): Promise<Array<Topic & { subject_title: string; pillar: PillarType }>> {
   const db = await getDb();
   const trimmed = keyword.trim();
@@ -346,8 +461,8 @@ export async function searchTopicsLocal(
   `;
 
   if (trimmed.length > 0) {
-    sql += ` AND (t.title LIKE ? OR t.summary LIKE ? OR t.sections_json LIKE ? OR s.title LIKE ?)`;
-    params.push(pattern, pattern, pattern, pattern);
+    sql += ` AND (t.title LIKE ? OR t.summary LIKE ? OR t.sections_json LIKE ? OR t.grade_label LIKE ? OR s.title LIKE ?)`;
+    params.push(pattern, pattern, pattern, pattern, pattern);
   }
   if (pillar && pillar !== 'all') {
     sql += ` AND s.pillar = ?`;
@@ -362,10 +477,9 @@ export async function searchTopicsLocal(
     pillar: r.subject_pillar as PillarType,
   }));
 
-  if (educationLevel && educationLevel !== 'all') {
-    return mapped.filter((item) => item.education_levels.includes(educationLevel));
-  }
-  return mapped;
+  const lvlFilter = educationLevel && educationLevel !== 'all' ? educationLevel : undefined;
+  if (!lvlFilter && !grade) return mapped;
+  return mapped.filter((item) => matchesLevelAndGrade(item, lvlFilter, grade));
 }
 
 export async function getQuizItemsByTopic(topicId: string): Promise<QuizItem[]> {
@@ -495,7 +609,8 @@ export async function getLastReadTopic(): Promise<{
 }
 
 export async function getRecommendedTopic(
-  educationLevel?: EducationLevel
+  educationLevel?: EducationLevel,
+  grade?: string | null
 ): Promise<{ topic: Topic; subject: Subject } | null> {
   const db = await getDb();
   const rows = await db.getAllAsync<any>(
@@ -510,11 +625,14 @@ export async function getRecommendedTopic(
     isCompleted: r.is_completed === 1,
   }));
 
-  const levelUnfinished = educationLevel
+  const exactMatch = mapped.find(
+    (m) => !m.isCompleted && matchesLevelAndGrade(m.topic, educationLevel, grade)
+  );
+  const levelMatch = educationLevel
     ? mapped.find((m) => !m.isCompleted && m.topic.education_levels.includes(educationLevel))
     : undefined;
   const anyUnfinished = mapped.find((m) => !m.isCompleted);
-  const chosen = levelUnfinished || anyUnfinished || mapped[0];
+  const chosen = exactMatch || levelMatch || anyUnfinished || mapped[0];
   if (!chosen) return null;
 
   const subject = await getSubjectById(chosen.topic.subject_id);
@@ -523,12 +641,12 @@ export async function getRecommendedTopic(
 }
 
 export async function getPillarStats(
-  educationLevel?: EducationLevel
+  educationLevel?: EducationLevel,
+  grade?: string | null
 ): Promise<PillarStat[]> {
   const db = await getDb();
-  const subjectRows = await db.getAllAsync<any>('SELECT * FROM subjects');
   const topicRows = await db.getAllAsync<any>(
-    `SELECT t.id, t.subject_id, t.education_levels, s.pillar, COALESCE(p.is_completed, 0) AS is_completed
+    `SELECT t.id, t.subject_id, t.education_levels, t.grades_json, s.pillar, COALESCE(p.is_completed, 0) AS is_completed
      FROM topics t
      JOIN subjects s ON s.id = t.subject_id
      LEFT JOIN user_progress p ON p.topic_id = t.id`
@@ -536,21 +654,22 @@ export async function getPillarStats(
 
   const pillars: PillarType[] = ['bahasa', 'mapel', 'sejarah'];
   return pillars.map((pillar) => {
-    const subs = subjectRows.map(mapSubjectRow).filter((s) => s.pillar === pillar);
-    const matchingSubs = educationLevel
-      ? subs.filter((s) => s.education_levels.includes(educationLevel))
-      : subs;
-    const effectiveSubs = matchingSubs.length > 0 ? matchingSubs : subs;
-
     const tops = topicRows.filter((r) => r.pillar === pillar);
-    const matchingTops = educationLevel
-      ? tops.filter((r) => safeParseJson<EducationLevel[]>(r.education_levels, []).includes(educationLevel))
-      : tops;
-    const effectiveTops = matchingTops.length > 0 ? matchingTops : tops;
+    const matchingTops = tops.filter((r) => {
+      const levels = safeParseJson<EducationLevel[]>(r.education_levels, []);
+      const grades = safeParseJson<string[]>(r.grades_json, []);
+      return matchesLevelAndGrade({ education_levels: levels, grades }, educationLevel, grade);
+    });
+    const effectiveTops = matchingTops.length > 0 ? matchingTops : tops.filter((r) => {
+      if (!educationLevel) return true;
+      const levels = safeParseJson<EducationLevel[]>(r.education_levels, []);
+      return levels.includes(educationLevel);
+    });
+    const subjectIds = new Set(effectiveTops.map((r) => r.subject_id as string));
 
     return {
       pillar,
-      subjectCount: effectiveSubs.length,
+      subjectCount: subjectIds.size,
       topicCount: effectiveTops.length,
       completedCount: effectiveTops.filter((r) => r.is_completed === 1).length,
     };
@@ -559,15 +678,24 @@ export async function getPillarStats(
 
 export async function getCatalogCounts(): Promise<CatalogCounts> {
   const db = await getDb();
-  const [subRow, topRow, quizRow] = await Promise.all([
+  const [subRow, topRow, quizRow, practiceRows] = await Promise.all([
     db.getFirstAsync<{ cnt: number }>('SELECT COUNT(*) AS cnt FROM subjects'),
     db.getFirstAsync<{ cnt: number }>('SELECT COUNT(*) AS cnt FROM topics'),
     db.getFirstAsync<{ cnt: number }>('SELECT COUNT(*) AS cnt FROM quiz_items'),
+    db.getAllAsync<{ practice_problems_json: string | null }>(
+      'SELECT practice_problems_json FROM topics WHERE practice_problems_json IS NOT NULL'
+    ),
   ]);
+  let practiceProblems = 0;
+  for (const r of practiceRows) {
+    const parsed = safeParseJson<PracticeProblem[]>(r.practice_problems_json, []);
+    practiceProblems += parsed.length;
+  }
   return {
     subjects: subRow?.cnt ?? 0,
     topics: topRow?.cnt ?? 0,
     quizzes: quizRow?.cnt ?? 0,
+    practiceProblems,
   };
 }
 

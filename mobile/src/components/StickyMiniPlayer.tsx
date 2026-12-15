@@ -4,6 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useAudioPlayer } from '../context/AudioContext';
 import { colors, flatStyle, iconSize, radius, spacing, touchTarget, typography } from '../theme/tokens';
+import { FadeInView } from './FadeInView';
 
 function formatTime(sec: number): string {
   const safe = Math.max(0, Math.floor(sec));
@@ -55,7 +56,8 @@ export const StickyMiniPlayer: React.FC<StickyMiniPlayerProps> = ({
   const bottomPad = withBottomSafeArea ? insets.bottom : 0;
 
   return (
-    <View style={[styles.container, { paddingBottom: bottomPad }]}>
+    <FadeInView triggerKey={currentTopic.id} distance={16} duration={220}>
+      <View style={[styles.container, { paddingBottom: bottomPad }]}>
       {/* Seekbar / progress bar nyata 3dp di tepi atas */}
       <View style={styles.seekTrack}>
         <View style={[styles.seekFill, { width: `${Math.round(ratio * 100)}%` }]} />
@@ -179,6 +181,7 @@ export const StickyMiniPlayer: React.FC<StickyMiniPlayerProps> = ({
         </Pressable>
       </View>
     </View>
+    </FadeInView>
   );
 };
 

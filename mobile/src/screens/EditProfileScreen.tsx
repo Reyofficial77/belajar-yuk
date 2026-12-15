@@ -13,13 +13,18 @@ import * as ImagePicker from 'expo-image-picker';
 import { Ionicons } from '@expo/vector-icons';
 import { Avatar, PRESET_AVATARS } from '../components/Avatar';
 import { Button } from '../components/Button';
+import { FadeInView } from '../components/FadeInView';
 import { FormInput } from '../components/FormInput';
 import { Header } from '../components/Header';
 import { useUser } from '../context/UserContext';
 import type { RootStackParamList } from '../navigation/types';
 import { persistGalleryAvatar } from '../services/storage';
 import { colors, iconSize, layout, radius, spacing, touchTarget, typography } from '../theme/tokens';
-import type { EducationLevel } from '../types';
+import {
+  EducationLevel,
+  GRADE_OPTIONS_BY_LEVEL,
+  getDefaultGradeForLevel,
+} from '../types';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'EditProfile'>;
 
@@ -28,9 +33,13 @@ const LEVELS: EducationLevel[] = ['SD', 'SMP', 'SMA/SMK', 'Mahasiswa'];
 export const EditProfileScreen: React.FC<Props> = ({ navigation }) => {
   const { profile, saveProfile } = useUser();
 
+  const initialLevel = profile?.education_level ?? 'SMP';
   const [name, setName] = useState(profile?.name ?? '');
-  const [educationLevel, setEducationLevel] = useState<EducationLevel>(
-    profile?.education_level ?? 'SMP'
+  const [educationLevel, setEducationLevel] = useState<EducationLevel>(initialLevel);
+  const [grade, setGrade] = useState<string>(
+    profile?.grade && GRADE_OPTIONS_BY_LEVEL[initialLevel].includes(profile.grade)
+      ? profile.grade
+      : getDefaultGradeForLevel(initialLevel)
   );
   const [age, setAge] = useState(String(profile?.age ?? 14));
   const [avatarType, setAvatarType] = useState<'preset' | 'gallery'>(
@@ -40,6 +49,13 @@ export const EditProfileScreen: React.FC<Props> = ({ navigation }) => {
   const [nameError, setNameError] = useState<string | null>(null);
   const [ageError, setAgeError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+
+  const gradeOptions = GRADE_OPTIONS_BY_LEVEL[educationLevel];
+
+  const handleSelectLevel = (lvl: EducationLevel) => {
+    setEducationLevel(lvl);
+    setGrade(getDefaultGradeForLevel(lvl));
+  };
 
   const handlePickFromGallery = async () => {
     const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
@@ -93,6 +109,7 @@ export const EditProfileScreen: React.FC<Props> = ({ navigation }) => {
         email: profile?.email ?? null,
         name: trimmedName,
         education_level: educationLevel,
+        grade,
         age: parsedAge,
         avatar_type: avatarType,
         avatar_uri: avatarUri,
@@ -187,7 +204,7 @@ export const EditProfileScreen: React.FC<Props> = ({ navigation }) => {
                 return (
                   <Pressable
                     key={lvl}
-                    onPress={() => setEducationLevel(lvl)}
+                    onPress={() => handleSelectLevel(lvl)}
                     accessibilityRole="button"
                     accessibilityLabel={`Jenjang ${lvl}`}
                     accessibilityState={{ selected: active }}
@@ -209,6 +226,41 @@ export const EditProfileScreen: React.FC<Props> = ({ navigation }) => {
               })}
             </View>
           </View>
+
+          <FadeInView triggerKey={educationLevel} distance={8} duration={200}>
+            <View style={styles.field}>
+              <Text style={styles.label}>
+                {educationLevel === 'Mahasiswa' ? 'Semester Saat Ini' : 'Kelas Saat Ini'}
+              </Text>
+              <View style={styles.levelRow}>
+                {gradeOptions.map((g) => {
+                  const active = g === grade;
+                  return (
+                    <Pressable
+                      key={g}
+                      onPress={() => setGrade(g)}
+                      accessibilityRole="button"
+                      accessibilityLabel={`Pilih ${g}`}
+                      accessibilityState={{ selected: active }}
+                      hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
+                      style={({ pressed }) => [
+                        styles.levelPill,
+                        active && styles.levelPillActive,
+                        pressed && !active && styles.levelPillPressed,
+                      ]}
+                    >
+                      <Text
+                        numberOfLines={1}
+                        style={[styles.levelPillText, active && styles.levelPillTextActive]}
+                      >
+                        {g}
+                      </Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
+            </View>
+          </FadeInView>
 
           <FormInput
             label="Umur (Tahun)"
